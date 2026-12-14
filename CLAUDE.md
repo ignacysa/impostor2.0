@@ -139,6 +139,7 @@ Orchestrator sam dobiera agenta do zadania. Agenci z wtyczek mają `subagent_typ
 - **Kolejność typowa:** najpierw `core` i jego testy, potem UI, które z nich korzysta, na końcu audyt.
 - **Większe etapy:** gdy etap wymaga wielu agentów w kilku fazach (np. kodowanie, potem weryfikacja każdego wyniku), orchestrator może użyć narzędzia Workflow. Zapowiada to w jednym zdaniu przed startem.
 - **Drobne poprawki** (literówka, jedna linia) orchestrator robi sam, bez delegowania.
+- **Gdy agentów z wtyczek nie ma w sesji** (np. Claude Code uruchomiono poza folderem projektu, a wtyczki są w zakresie projektu), orchestrator uruchamia `general-purpose` i każe mu najpierw wczytać plik agenta z `~/.claude/plugins/cache/claude-code-workflows/<wtyczka>/<wersja>/agents/<agent>.md` oraz potrzebne `skills/*/SKILL.md`. Najlepiej jednak uruchamiać Claude Code w folderze projektu.
 
 ### Dobór wtyczek i narzędzi
 
@@ -159,4 +160,7 @@ Orchestrator sam dobiera agenta do zadania. Agenci z wtyczek mają `subagent_typ
 - **2026-12-14:** Dystrybucja jako APK na Androida przez GitHub Releases. Bez GitHub Pages i bez hostingu.
 - **2026-12-14:** Stos to Svelte 5 + TypeScript + Vite + Capacitor (Android), Vitest i czysty CSS.
 - **2026-12-14:** Agenci z wshobson/agents: `javascript-typescript`, `frontend-mobile-development`, `unit-testing` i `ui-design`.
+- **2026-12-14:** Styl karciany zaakceptowany: stół z orzecha, karton, Texturina + Alegreya Sans, logo trzech błaznów (`docs/design/`).
+- **2026-12-14:** Ekrany: Główny → Losowanie (karty w 2 kolumnach, odkrycie raz, potem blokada) → Głosowanie (zasady v1, tablica głosów ukryta) → Wyniki. Szczegóły w `docs/plan/02-projekt-gry.md`.
+- **2026-12-14:** Gracze: min. 3, bez górnego limitu. Baza haseł ≥ 500 w ~10 kategoriach, bez 18+ i bez SGGW (`docs/plan/02a-hasla.md`).
 - **2026-12-14:** Zasada orchestratora: główna sesja planuje etapy w `docs/plan/` i deleguje realizację do agentów, maksymalnie 4 równolegle, na rozłącznych plikach.

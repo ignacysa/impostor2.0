@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 660" role="img">
+  <title>Impostor 2.0 – logo</title>
+  <desc>Emblemat z napisem IMPOSTOR na wstędze i 2.0. Litery narysowane jako ścieżki, bez zależności od fontów.</desc>
+  <style>
+    .pa{fill:#F2E3C2}
+    .ink{fill:#2E1F17;stroke:#2E1F17}
+    .ox{fill:#8B2A1F;stroke:#8B2A1F}
+    .go{fill:#C8902C;stroke:#C8902C}
+    .gr{fill:#4A5E3A;stroke:#4A5E3A}
+    .k{stroke:#2E1F17;stroke-width:7;stroke-linejoin:round;stroke-linecap:round}
+    .lk{fill:none;stroke:#2E1F17;stroke-width:31;stroke-linecap:round;stroke-linejoin:round}
+    .lc{fill:none;stroke-width:19;stroke-linecap:round;stroke-linejoin:round}
+    .ak{fill:none;stroke:#2E1F17;stroke-width:29;stroke-linecap:round;stroke-linejoin:round}
+    .ac{fill:none;stroke-width:17;stroke-linecap:round;stroke-linejoin:round}
+    .ln{fill:none;stroke:#2E1F17;stroke-width:5;stroke-linecap:round}
+    .t{fill:none;stroke-linejoin:round}
+    .rc{stroke-linecap:round}
+    .w8{stroke-width:8}
+    .w13{stroke-width:13}
+    .w14{stroke-width:14}
+    .w15{stroke-width:15}
+    .w16{stroke-width:16}
+    .w17{stroke-width:17}
+    .w18{stroke-width:18}
+    .w20{stroke-width:20}
+    .w25{stroke-width:25}
+    .w26{stroke-width:26}
+    .w27{stroke-width:27}
+    .w28{stroke-width:28}
+    .w29{stroke-width:29}
+    .w30{stroke-width:30}
+    .w32{stroke-width:32}
+  </style>
+  <g transform="translate(48 0) scale(.9375)">
+    <defs>
+      <g id="j">
+        <path class="lk" d="M-12 -84 Q-13 -64 -9 -48"/>
+        <path class="lc gr" d="M-12 -84 Q-13 -64 -9 -48"/>
+        <path class="lk" d="M12 -84 Q32 -84 40 -74 Q43 -64 37 -56"/>
+        <path class="lc ox" d="M12 -84 Q32 -84 40 -74 Q43 -64 37 -56"/>
+        <path class="ink k" d="M-2 -48 Q0 -37 -10 -35 L-34 -35 Q-48 -37 -48 -50 Q-47 -58 -40 -56 Q-42 -47 -34 -47 Z"/>
+        <path class="ink k" d="M30 -58 Q33 -48 42 -48 L54 -50 Q66 -54 66 -66 Q64 -73 58 -69 Q57 -61 48 -61 L38 -62 Z"/>
+        <path class="ak" d="M-41.5 -120 Q-81.3 -101.3 -95.8 -51.1"/>
+        <path class="ac gr" d="M-41.5 -120 Q-81.3 -101.3 -95.8 -51.1"/>
+        <path class="ak" d="M25.7 -133.1 Q64.2 -117.3 84.9 -69"/>
+        <path class="ac ox" d="M25.7 -133.1 Q64.2 -117.3 84.9 -69"/>
+        <circle class="pa k" cx="-95.8" cy="-51.1" r="10"/>
+        <circle class="pa k" cx="84.9" cy="-69" r="10"/>
+        <g transform="translate(0 -86) rotate(-11) scale(1.18) translate(0 86)">
+          <path class="ox k" d="M0 -128 L-30 -124 Q-23 -104 -22 -96 L-34 -76 L-21 -81 L-11 -72 L0 -80 Z"/>
+          <path class="gr k" d="M0 -128 L30 -124 Q23 -104 22 -96 L34 -76 L21 -81 L11 -72 L0 -80 Z"/>
+          <path class="go k" d="M-42 -128 L-30 -118 L-22 -130 L-10 -118 L0 -130 L10 -118 L22 -130 L30 -118 L42 -128 Q24 -140 0 -140 Q-24 -140 -42 -128 Z"/>
+          <circle class="pa k" cx="0" cy="-154" r="20"/>
+          <circle class="ink" cx="-7" cy="-155" r="3.2"/>
+          <circle class="ink" cx="7" cy="-155" r="3.2"/>
+          <path class="ln" d="M-8 -146 Q0 -140 8 -146"/>
+          <path class="ox k" d="M-16 -166 Q-36 -192 -72 -180 Q-80 -176 -76 -166 Q-46 -174 -28 -156 Z"/>
+          <path class="gr k" d="M16 -166 Q36 -192 72 -180 Q80 -176 76 -166 Q46 -174 28 -156 Z"/>
+          <path class="go k" d="M-12 -170 Q-12 -194 10 -202 Q20 -204 22 -196 Q4 -190 12 -170 Z"/>
+          <path class="go k" d="M-24 -158 Q-24 -176 0 -176 Q24 -176 24 -158 Q0 -165 -24 -158 Z"/>
+          <circle class="go k" cx="-79" cy="-164" r="9"/>
+          <circle class="go k" cx="79" cy="-164" r="9"/>
+          <circle class="go k" cx="27" cy="-194" r="9"/>
+        </g>
+      </g>
+    </defs>
+    <circle class="ox k" cx="256" cy="256" r="246" style="stroke-width:8"/>
+    <circle class="pa k" cx="256" cy="256" r="226"/>
+    <g transform="translate(256 256)">
+      <circle class="go k" r="28"/>
+      <circle class="ink" r="8"/>
+      <path id="dm" class="go k" d="M0 -214 L13 -192 L0 -170 L-13 -192 Z" transform="rotate(60)"/>
+      <use href="#dm" transform="rotate(120)"/>
+      <use href="#dm" transform="rotate(240)"/>
+      <use href="#j"/>
+      <use href="#j" transform="rotate(120)"/>
+      <use href="#j" transform="rotate(240)"/>
+    </g>
+  </g>
+  <path class="ox k" d="M142.6 489.2 L35.5 462.8 L49.3 509.7 L10.6 540.9 L128.3 569.9 Z"/>
+  <path class="ox k" d="M433.4 489.2 L540.5 462.8 L526.7 509.7 L565.4 540.9 L447.7 569.9 Z"/>
+  <path class="ink k" d="M74.1 523.6 L128.3 569.9 L134.2 536.5 Z"/>
+  <path class="ink k" d="M501.9 523.6 L447.7 569.9 L441.8 536.5 Z"/>
+  <path class="pa k" d="M94.1 444.1 A798 798 0 0 0 481.9 444.1 L501.9 523.6 A880 880 0 0 1 74.1 523.6 Z" style="stroke-width:7"/>
+  <g transform="translate(126.5 518.8) rotate(10.8) scale(0.52) translate(-20 -100)">
+    <path class="ink t w18" d="M20 0V100"/>
+    <path class="ink t w8" d="M3 4H37M3 96H37"/>
+  </g>
+  <g transform="translate(165.9 525.3) rotate(8.1) scale(0.52) translate(-48 -100)">
+    <path class="ink t w15" d="M10 0V100M86 0V100"/>
+    <path class="ink t w13" d="M10 4L48 96L86 4"/>
+    <path class="ink t w8" d="M0 96H22M74 96H96M0 4H12M84 4H96"/>
+  </g>
+  <g transform="translate(214 530.8) rotate(4.9) scale(0.52) translate(-36 -100)">
+    <path class="ink t w18" d="M13 0V100"/>
+    <path class="ink t w14" d="M13 9H42Q66 9 66 31Q66 54 42 54H13"/>
+    <path class="ink t w8" d="M0 96H30M0 4H13"/>
+  </g>
+  <g transform="translate(258.6 533.5) rotate(1.9) scale(0.52) translate(-41 -100)">
+    <path class="ink t w17" d="M41 9Q72 9 72 50Q72 91 41 91Q10 91 10 50Q10 9 41 9Z"/>
+  </g>
+  <g transform="translate(302.8 533.9) rotate(-1) scale(0.52) translate(-35 -100)">
+    <path class="ink t w15" d="M60 22Q55 9 36 9Q11 9 11 29Q11 45 35 50Q62 55 62 72Q62 91 35 91Q14 91 8 76"/>
+    <path class="ink t w8" d="M60 4V26M8 72V96"/>
+  </g>
+  <g transform="translate(346.5 532) rotate(-3.9) scale(0.52) translate(-40 -100)">
+    <path class="ink t w15" d="M3 9H77"/>
+    <path class="ink t w18" d="M40 9V100"/>
+    <path class="ink t w8" d="M24 96H56M4 0V26M76 0V26"/>
+  </g>
+  <g transform="translate(393 527.6) rotate(-7) scale(0.52) translate(-41 -100)">
+    <path class="ink t w17" d="M41 9Q72 9 72 50Q72 91 41 91Q10 91 10 50Q10 9 41 9Z"/>
+  </g>
+  <g transform="translate(439.3 520.6) rotate(-10.1) scale(0.52) translate(-40 -100)">
+    <path class="ink t w18" d="M13 0V100"/>
+    <path class="ink t w14" d="M13 9H42Q66 9 66 31Q66 54 42 54H13"/>
+    <path class="ink t w16" d="M38 54L66 98"/>
+    <path class="ink t w8" d="M0 96H30M0 4H13M56 96H80"/>
+  </g>
+  <g transform="translate(232.3 574) scale(0.64)">
+    <path class="ink t rc w27" d="M9 28Q11 8 34 8Q58 8 58 30Q58 48 34 66L10 90"/>
+    <path class="ink t rc w27" d="M8 92H60"/>
+  </g>
+  <g transform="translate(281 574) scale(0.64)">
+    <path class="ink t rc w32 rc" d="M12 88V89"/>
+  </g>
+  <g transform="translate(302.7 574) scale(0.64)">
+    <path class="ink t rc w27" d="M32 9Q56 9 56 50Q56 91 32 91Q8 91 8 50Q8 9 32 9Z"/>
+  </g>
+  <g transform="translate(232.3 574) scale(0.64)">
+    <path class="go t rc w15" d="M9 28Q11 8 34 8Q58 8 58 30Q58 48 34 66L10 90"/>
+    <path class="go t rc w15" d="M8 92H60"/>
+  </g>
+  <g transform="translate(281 574) scale(0.64)">
+    <path class="go t rc w20 rc" d="M12 88V89"/>
+  </g>
+  <g transform="translate(302.7 574) scale(0.64)">
+    <path class="go t rc w15" d="M32 9Q56 9 56 50Q56 91 32 91Q8 91 8 50Q8 9 32 9Z"/>
+  </g>
+</svg>
