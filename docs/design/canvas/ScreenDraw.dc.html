@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Impostor 2.0 — losowanie</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&amp;family=Texturina:wght@500;700;800&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#E2BC5C}a:hover{color:#F2E6CC}
+</style>
+</helmet>
+<div style="width:390px;height:844px;overflow:hidden;box-sizing:border-box;background:#2A1C14;font-family:'Alegreya Sans',Roboto,sans-serif;font-variant-numeric:lining-nums;color:#F2E6CC;display:flex;flex-direction:column;position:relative">
+<header style="padding:40px 20px 0">
+<div style="display:flex;justify-content:space-between;align-items:baseline">
+<h1 style="margin:0;font-family:Texturina,Georgia,serif;font-weight:700;font-size:28px;line-height:1.2">Runda 1</h1>
+<span style="font-size:15px;color:#CDB896">6 graczy · 2 Impostorów</span>
+</div>
+<p style="margin:4px 0 0;font-size:17px;font-weight:500;color:#E2BC5C">Kliknij swoją kartę</p>
+</header>
+<div style="flex-grow:1;display:grid;grid-template-columns:1fr 1fr;align-content:center;gap:14px;padding:12px 20px">
+<button type="button" aria-label="Karta: Mateusz. Kliknij, aby odkryć" style="height:188px;border:0;padding:0;border-radius:12px;background-color:#7E2222;background-image:repeating-linear-gradient(45deg,transparent 0 14px,rgba(226,188,92,0.4) 14px 15.5px),repeating-linear-gradient(-45deg,transparent 0 14px,rgba(226,188,92,0.4) 14px 15.5px);box-shadow:0 1px 0 #5E1717,0 3px 0 #3E0F0F,0 10px 18px rgba(10,5,2,0.5);position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;font:inherit">
+<span style="position:absolute;inset:7px;border:1.5px solid #F2E6CC;border-radius:7px"></span>
+<span style="width:78px;height:78px;border-radius:50%;background:#F2E6CC;box-shadow:0 0 0 3px #5E1717,0 0 0 5px #E2BC5C;display:grid;place-items:center"><img src="/_blob/f85f90f60d5304ee5626dfa4dd4b5db4" alt="" style="width:70px;height:70px;border-radius:50%"></span>
+<span style="position:relative;background:#F2E6CC;color:#2A1A10;border-radius:6px;padding:3px 14px;font-family:Texturina,Georgia,serif;font-weight:700;font-size:20px;box-shadow:0 0 0 2px #5E1717,0 2px 0 3px rgba(10,5,2,0.25)">Mateusz</span>
+</button>
+<button type="button" disabled aria-label="Karta: Ola. Zobaczona i zablokowana" style="height:188px;border:0;padding:0;border-radius:12px;background-color:#3B2819;background-image:repeating-linear-gradient(45deg,transparent 0 14px,rgba(205,184,150,0.09) 14px 15.5px),repeating-linear-gradient(-45deg,transparent 0 14px,rgba(205,184,150,0.09) 14px 15.5px);box-shadow:0 1px 0 #1A110B;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font:inherit;color:#CDB896">
+<span style="position:absolute;inset:7px;border:1.5px solid #5A4130;border-radius:7px"></span>
+<span aria-hidden="true" style="width:62px;height:62px;border-radius:50% 46% 52% 48%;background:#7E2222;box-shadow:0 0 0 4px #6A1C1C,0 3px 6px rgba(10,5,2,0.5);display:grid;place-items:center;transform:rotate(-8deg)"><span style="width:46px;height:46px;border-radius:50%;border:1.5px solid rgba(226,188,92,0.7);box-sizing:border-box;display:grid;place-items:center;color:#F2E6CC"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M9.5 15.6 5.4 11.5 3.3 13.6l6.2 6.2L20.7 8.6l-2.1-2.1z"></path></svg></span></span>
+<span style="border:2px solid #E2BC5C;color:#E2BC5C;border-radius:4px;padding:1px 8px;font-weight:700;font-size:14px;letter-spacing:0.1em;transform:rotate(-3deg)">ZOBACZONO</span>
+<span style="font-family:Texturina,Georgia,serif;font-weight:700;font-size:18px">Ola</span>
+</button>
+<button type="button" disabled aria-label="Karta: Łucja. Zobaczona i zablokowana" style="height:188px;border:0;padding:0;border-radius:12px;background-color:#3B2819;background-image:repeating-linear-gradient(45deg,transparent 0 14px,rgba(205,184,150,0.09) 14px 15.5px),repeating-linear-gradient(-45deg,transparent 0 14px,rgba(205,184,150,0.09) 14px 15.5px);box-shadow:0 1px 0 #1A110B;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font:inherit;color:#CDB896">
+<span style="position:absolute;inset:7px;border:1.5px solid #5A4130;border-radius:7px"></span>
+<span aria-hidden="true" style="width:62px;height:62px;border-radius:50% 46% 52% 48%;background:#7E2222;box-shadow:0 0 0 4px #6A1C1C,0 3px 6px rgba(10,5,2,0.5);display:grid;place-items:center;transform:rotate(-8deg)"><span style="width:46px;height:46px;border-radius:50%;border:1.5px solid rgba(226,188,92,0.7);box-sizing:border-box;display:grid;place-items:center;color:#F2E6CC"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M9.5 15.6 5.4 11.5 3.3 13.6l6.2 6.2L20.7 8.6l-2.1-2.1z"></path></svg></span></span>
+<span style="border:2px solid #E2BC5C;color:#E2BC5C;border-radius:4px;padding:1px 8px;font-weight:700;font-size:14px;letter-spacing:0.1em;transform:rotate(-3deg)">ZOBACZONO</span>
+<span style="font-family:Texturina,Georgia,serif;font-weight:700;font-size:18px">Łucja</span>
+</button>
+<button type="button" aria-label="Karta: Kuba. Kliknij, aby odkryć" style="height:188px;border:0;padding:0;border-radius:12px;background-color:#7E2222;background-image:repeating-linear-gradient(45deg,transparent 0 14px,rgba(226,188,92,0.4) 14px 15.5px),repeating-linear-gradient(-45deg,transparent 0 14px,rgba(226,188,92,0.4) 14px 15.5px);box-shadow:0 1px 0 #5E1717,0 3px 0 #3E0F0F,0 10px 18px rgba(10,5,2,0.5);position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;font:inherit">
+<span style="position:absolute;inset:7px;border:1.5px solid #F2E6CC;border-radius:7px"></span>
+<span style="width:78px;height:78px;border-radius:50%;background:#F2E6CC;box-shadow:0 0 0 3px #5E1717,0 0 0 5px #E2BC5C;display:grid;place-items:center"><img src="/_blob/f85f90f60d5304ee5626dfa4dd4b5db4" alt="" style="width:70px;height:70px;border-radius:50%"></span>
+<span style="position:relative;background:#F2E6CC;color:#2A1A10;border-radius:6px;padding:3px 14px;font-family:Texturina,Georgia,serif;font-weight:700;font-size:20px;box-shadow:0 0 0 2px #5E1717,0 2px 0 3px rgba(10,5,2,0.25)">Kuba</span>
+</button>
+<button type="button" aria-label="Karta: Zosia. Kliknij, aby odkryć" style="height:188px;border:0;padding:0;border-radius:12px;background-color:#7E2222;background-image:repeating-linear-gradient(45deg,transparent 0 14px,rgba(226,188,92,0.4) 14px 15.5px),repeating-linear-gradient(-45deg,transparent 0 14px,rgba(226,188,92,0.4) 14px 15.5px);box-shadow:0 1px 0 #5E1717,0 3px 0 #3E0F0F,0 10px 18px rgba(10,5,2,0.5);position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;font:inherit">
+<span style="position:absolute;inset:7px;border:1.5px solid #F2E6CC;border-radius:7px"></span>
+<span style="width:78px;height:78px;border-radius:50%;background:#F2E6CC;box-shadow:0 0 0 3px #5E1717,0 0 0 5px #E2BC5C;display:grid;place-items:center"><img src="/_blob/f85f90f60d5304ee5626dfa4dd4b5db4" alt="" style="width:70px;height:70px;border-radius:50%"></span>
+<span style="position:relative;background:#F2E6CC;color:#2A1A10;border-radius:6px;padding:3px 14px;font-family:Texturina,Georgia,serif;font-weight:700;font-size:20px;box-shadow:0 0 0 2px #5E1717,0 2px 0 3px rgba(10,5,2,0.25)">Zosia</span>
+</button>
+<button type="button" aria-label="Karta: Bartek. Kliknij, aby odkryć" style="height:188px;border:0;padding:0;border-radius:12px;background-color:#7E2222;background-image:repeating-linear-gradient(45deg,transparent 0 14px,rgba(226,188,92,0.4) 14px 15.5px),repeating-linear-gradient(-45deg,transparent 0 14px,rgba(226,188,92,0.4) 14px 15.5px);box-shadow:0 1px 0 #5E1717,0 3px 0 #3E0F0F,0 10px 18px rgba(10,5,2,0.5);position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;font:inherit">
+<span style="position:absolute;inset:7px;border:1.5px solid #F2E6CC;border-radius:7px"></span>
+<span style="width:78px;height:78px;border-radius:50%;background:#F2E6CC;box-shadow:0 0 0 3px #5E1717,0 0 0 5px #E2BC5C;display:grid;place-items:center"><img src="/_blob/f85f90f60d5304ee5626dfa4dd4b5db4" alt="" style="width:70px;height:70px;border-radius:50%"></span>
+<span style="position:relative;background:#F2E6CC;color:#2A1A10;border-radius:6px;padding:3px 14px;font-family:Texturina,Georgia,serif;font-weight:700;font-size:20px;box-shadow:0 0 0 2px #5E1717,0 2px 0 3px rgba(10,5,2,0.25)">Bartek</span>
+</button>
+</div>
+<footer style="background:#3B2819;box-shadow:0 -6px 14px rgba(10,5,2,0.35);padding:12px 20px 24px;display:flex;flex-direction:column;gap:10px">
+<p id="cards-left" style="margin:0;text-align:center;font-size:15px;color:#CDB896">Zostały 4 karty do odkrycia</p>
+<div style="display:flex;gap:12px">
+<button type="button" style="height:56px;border:0;border-radius:12px;background:#F2E6CC;color:#2A1A10;font:inherit;font-weight:700;font-size:19px;letter-spacing:0.06em;text-transform:uppercase;box-shadow:0 4px 0 #B39468,0 6px 10px rgba(10,5,2,0.3);width:128px;font-size:17px">Koniec gry</button>
+<button type="button" disabled aria-describedby="cards-left" style="height:56px;border:1.5px solid #E2BC5C;border-radius:12px;background:#7E2222;color:#F2E6CC;font:inherit;font-weight:700;font-size:19px;letter-spacing:0.06em;text-transform:uppercase;box-shadow:inset 0 1px 0 rgba(255,255,255,0.18),0 4px 0 #5E1717,0 6px 10px rgba(10,5,2,0.35);flex-grow:1;font-size:17px;opacity:0.45;box-shadow:none">Etap głosowania</button>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>
