@@ -7,8 +7,8 @@
 | 2 | Projekt gry: ekrany, przepływ, zasady ([plan](02-projekt-gry.md)) | ✅ makiety i specyfikacja logiki zaakceptowane (2026-12-15); do poprawki makieta ekranu głównego (kategorie, „Zeruj punkty”) |
 | 2a | Baza haseł: ≥500 haseł w ~10 kategoriach ([plan](02a-hasla.md)) | ✅ 644 hasła po audycie D1, w aplikacji (`words.ts`). D2 i przegląd właściciela odłożone |
 | 3 | Scaffolding: Vite, Svelte 5, TS, Vitest, Capacitor ([plan](03-scaffolding.md)) | ✅ gotowe 2026-12-15 |
-| 4 | Logika gry (`core/`) z testami | ⏳ |
-| 5 | Ekrany i UI | ⏳ |
+| 4 | Logika gry (`core/`) z testami ([plan prototypu](04-prototyp.md)) | 🔄 F1 w toku |
+| 5 | Ekrany i UI ([plan prototypu](04-prototyp.md)) | 🔄 F1: komponenty w toku |
 | 6 | Android: APK, podpisywanie, release w GitHub Actions | ⏳ |
 | 7 | Audyt, testy na telefonie, wydanie v2.0.0 | ⏳ |
 
@@ -16,16 +16,12 @@
 
 **Decyzje właściciela (2026-12-15):** wszystkie 7 rekomendacji przyjęte (zapis w `CLAUDE.md`, `02a-hasla.md`, `02-logika.md`). Dodatkowo: bez Rosji, ubrania poza bazą.
 
-**W toku:**
-- etap 2a, faza D1: 4 audytorów równolegle (po 3 kategorie) → `docs/words/audited/<id>.json`; potem D2: jeden audytor na całości (kolizje między kategoriami, świeże oko);
-- etap 3 zamknięty: szkielet, style i czcionki, projekt Android, CI. Notatki na etap 6: [06-android-notatki.md](06-android-notatki.md).
+**W toku:** prototyp gry ([04-prototyp.md](04-prototyp.md)), faza F1: P1 (core: typy, RNG, gracze, pula haseł + testy) i P2 (komponenty UI) równolegle.
 
 **Dalej:**
-- faza E: przegląd haseł przez właściciela (artefakt);
-- nowe ikony kategorii Jedzenie, Zwierzęta i W domu (obecne przedstawiają hasła Chleb, Lis, Klucze);
-- etap 4: logika `core/` z testami według `02-logika.md` (plan do akceptacji);
-- dług techniczny: własny podzbiór czcionek PL (teraz 264 KB woff2 latin + latin-ext, cel z STYLE.md ok. 70 KB); tekstury `--tex-paper`/`--tex-wood` (WebP) jeszcze nie istnieją;
-- aktualizacja makiety ekranu głównego o finalne kategorie i „Zeruj punkty”;
+- F2: reszta `core` (runda, głosowanie, punkty, sesja) → F3: stan i zapis → F4: 3 agentów na ekrany → F5: weryfikacja i przejście gry w Playwright;
+- odłożone: audyt D2 i przegląd haseł, nowe ikony kategorii (Jedzenie, Zwierzęta, W domu), własny podzbiór czcionek PL, tekstury WebP;
+- etap 6: APK w GitHub Actions ([notatki](06-android-notatki.md)).
 
 ---
 
