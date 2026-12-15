@@ -49,3 +49,4 @@ Kryterium akceptacji 3 (ikony) nie dotyczy tego etapu.
 
 - 2026-12-15: plan zatwierdzony w zakresie audytów. Start B1–B3.
 - 2026-12-15: B2 gotowy (3 uwagi, `docs/audyt/B2-poprawnosc.md`). B1 gotowy (`docs/audyt/B1-bezpieczenstwo.md`): S1 (klucz dostępny dla buildów gałęzi) poprawiony od razu w wariancie wybranym przez właściciela, workflow czeka na przeniesienie.
+- 2026-12-15: B3 gotowy (`docs/audyt/B3-dostepnosc.md`, D1–D14). **B6 gotowy:** poprawione P1–P3 (B2), D1–D14 (B3), S1, S4, S6, S7, S9 (B1). Testy 166/166, `check` 0/0, startowy JS 46,3 KB gzip, pełna runda przy czcionce 100/130/200% bez uwag. Otwarte z B1: S3 (przypięcie akcji do SHA), S5 (suma Gradle), S8 (kopia zapasowa, decyzja właściciela), S10. Dalej: B7, czyli test właściciela na telefonie.

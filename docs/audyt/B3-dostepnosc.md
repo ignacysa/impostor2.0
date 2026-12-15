@@ -200,3 +200,7 @@ Przy 200% jedyny cel poniżej progu to pole imienia, 34×52 px (D4).
 - fokus: `focus-tile.png`, `focus-input.png`, `focus-reveal-keyboard.png`
 
 Skrypty pomiarowe: `/tmp/claude-0/s/457466776164/scratchpad/a11y/{round,fontscale,contrast,motion,extra}.js`, surowe wyniki w `…/a11y/out/`.
+
+## Stan poprawek (2026-12-15, B6)
+
+Poprawione wszystkie uwagi D1–D14. Weryfikacja orchestratora na buildzie produkcyjnym (z CSP), 360×800, czcionka 100/130/200%: pełna runda z 5 graczami (w tym „Anna-Maria Kowalska”), brak przewijania w bok, brak błędów konsoli i zapytań sieciowych, fokus na nagłówku po każdej zmianie ekranu. Przy 100% wygląd bez zmian. Kompromisy: przy dużej czcionce imiona graczy, imiona na kartach i hasło na karcie zostają mniej więcej w rozmiarze ze 100%, bo ogranicza je szerokość ekranu. Kategorie przechodzą w jedną kolumnę od ok. 110%. **Do sprawdzenia na telefonie:** prawdziwe powiększenie czcionki Androida (`textZoom`) i TalkBack.

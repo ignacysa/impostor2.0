@@ -91,7 +91,8 @@
   }
 
   .title {
-    font-size: var(--fs-h3);
+    /* Capped by the screen width for large system font (no effect at 100%). */
+    font-size: min(var(--fs-h3), 8.5vw);
     font-weight: var(--fw-display-strong);
     hyphens: auto;
   }

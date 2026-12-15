@@ -5,12 +5,21 @@
   import Icon from '../components/Icon.svelte';
   import Panel from '../components/Panel.svelte';
   import RoleStamp from '../components/RoleStamp.svelte';
+  import { focusOnMount } from '../components/focus';
   import { plural } from '../components/plural';
   import type { Outcome, PlayerId, ResultsRound, StartBlocker } from '../lib/core/types';
   import { game } from '../lib/state/game.svelte';
 
   /** Rows after this index enter together, so a big group does not wait for its stagger. */
   const MAX_STAGGER = 8;
+
+  const JESTER_LINE = 'Jester też wygrywa! +3 pkt.';
+
+  /**
+   * The outcome goes into an empty live region shortly after the screen mounts: a region inserted
+   * together with its text is usually not announced. By then TalkBack has read the focused h1.
+   */
+  const ANNOUNCE_DELAY_MS = 200;
 
   interface Banner {
     tone: 'players' | 'impostors' | 'chaos' | 'neutral';
@@ -85,30 +94,47 @@
   const escaped: readonly PlayerId[] = $derived(
     round?.result.outcome.kind === 'decided' ? round.result.outcome.escapedImpostors : [],
   );
+  /** Letters in the longest word of the secret (at least 6): sizes it to fit without a mid-word break. */
+  const wordLength = $derived(
+    round ? Math.max(6, ...round.word.split(/[\s-]+/).map((part) => [...part].length)) : 6,
+  );
   const endedEarly = $derived(round !== null && round.ballots.length < round.order.length);
+
+  const outcomeText = $derived(
+    banner ? [banner.title, ...banner.lines, ...(banner.jester ? [JESTER_LINE] : [])].join(' ') : '',
+  );
+
+  let announce = $state(false);
+
+  $effect(() => {
+    const timer = setTimeout(() => (announce = true), ANNOUNCE_DELAY_MS);
+    return () => clearTimeout(timer);
+  });
 </script>
 
 <main class="screen">
-  <h1 class="kicker">Wyniki rundy</h1>
+  <h1 class="kicker" tabindex="-1" {@attach focusOnMount}>Wyniki rundy</h1>
+  <!-- Screen readers get the outcome from here; the visual banner below is hidden from them. -->
+  <p class="sr-only" role="status">{announce ? outcomeText : ''}</p>
 
   {#if round && banner}
     <div class="secret">
       <Panel framed>
         <div class="secret-body">
           <p class="secret-label">Hasło</p>
-          <p class="word">{round.word}</p>
+          <p class="word" style:--word-length={wordLength}>{round.word}</p>
           <p class="category">Kategoria: {game.categoryName(round.categoryId)}</p>
         </div>
       </Panel>
     </div>
 
-    <div class={['banner', banner.tone]} role="status" data-testid="outcome">
+    <div class={['banner', banner.tone]} aria-hidden="true" data-testid="outcome">
       {#if banner.crown}<span class="banner-icon"><Icon name="crown" size={32} /></span>{/if}
       <div class="banner-text">
         <p class="banner-title">{banner.title}</p>
         {#each banner.lines as line (line)}<p class="banner-line">{line}</p>{/each}
         {#if banner.jester}
-          <p class="banner-jester" data-testid="jester-wins">Jester też wygrywa! +3 pkt.</p>
+          <p class="banner-jester" data-testid="jester-wins">{JESTER_LINE}</p>
         {/if}
       </div>
     </div>
@@ -117,48 +143,50 @@
       <p class="early">Głosowanie zakończone wcześniej: liczą się oddane głosy ({round.ballots.length} z {round.order.length}).</p>
     {/if}
 
-    <section class={['table', { 'no-votes': noVotes }]} role="table" aria-label="Wyniki rundy">
-      <div class="row head" role="row">
-        <span class="name-col" role="columnheader">Gracz</span>
-        {#if !noVotes}<span class="num" role="columnheader">Głosy</span>{/if}
-        <span class="role-col" role="columnheader">Rola</span>
-        <span class="pts" role="columnheader">Pkt</span>
-      </div>
-      {#each game.ranking as id, i (id)}
-        {@const inTopka = round.result.topka.includes(id)}
-        {@const delta = round.result.deltas[id] ?? 0}
-        {@const role = round.roles[id]}
-        <div
-          class={['row', { topka: inTopka, escaped: escaped.includes(id) }]}
-          role="row"
-          data-testid="result-row"
-          style:--i={Math.min(i, MAX_STAGGER)}
-        >
-          <span class="name-col name" role="cell">
-            <span class="mark">
-              {#if inTopka}<Icon name="crown" size={20} label="w topce" />{/if}
-            </span>
-            <span class="who">
-              {game.playerName(id)}
-              {#if escaped.includes(id)}<span class="note">uciekł z topki</span>{/if}
-            </span>
-          </span>
-          {#if !noVotes}
-            <span class="num votes" role="cell">
-              {round.result.tally[id] ?? 0}<span class="sr-only"> {plural(round.result.tally[id] ?? 0, 'głos', 'głosy', 'głosów')}</span>
-            </span>
-          {/if}
-          <span class="role" role="cell">{#if role}<RoleStamp {role} size="sm" />{/if}</span>
-          <span class="pts" role="cell">
-            <b class="total"><span class="sr-only">Razem </span>{game.scores[id] ?? 0}</b>
-            {#if delta > 0}<span class="delta"><span class="sr-only">w tej rundzie </span>+{delta}</span>{/if}
-          </span>
+    <div class="sheet">
+      <section class={['table', { 'no-votes': noVotes }]} role="table" aria-label="Wyniki rundy">
+        <div class="row head" role="row">
+          <span class="name-col" role="columnheader">Gracz</span>
+          {#if !noVotes}<span class="num" role="columnheader">Głosy</span>{/if}
+          <span class="role-col" role="columnheader">Rola</span>
+          <span class="pts" role="columnheader">Pkt</span>
         </div>
-      {/each}
+        {#each game.ranking as id, i (id)}
+          {@const inTopka = round.result.topka.includes(id)}
+          {@const delta = round.result.deltas[id] ?? 0}
+          {@const role = round.roles[id]}
+          <div
+            class={['row', { topka: inTopka, escaped: escaped.includes(id) }]}
+            role="row"
+            data-testid="result-row"
+            style:--i={Math.min(i, MAX_STAGGER)}
+          >
+            <span class="name-col name" role="cell">
+              <span class="mark">
+                {#if inTopka}<Icon name="crown" size={20} label="w topce" />{/if}
+              </span>
+              <span class="who">
+                {game.playerName(id)}
+                {#if escaped.includes(id)}<span class="note">uciekł z topki</span>{/if}
+              </span>
+            </span>
+            {#if !noVotes}
+              <span class="num votes" role="cell">
+                {round.result.tally[id] ?? 0}<span class="unit">{` ${plural(round.result.tally[id] ?? 0, 'głos', 'głosy', 'głosów')}`}</span>
+              </span>
+            {/if}
+            <span class="role" role="cell">{#if role}<RoleStamp {role} size="sm" />{/if}</span>
+            <span class="pts" role="cell">
+              <b class="total"><span class="sr-only">Razem </span>{game.scores[id] ?? 0}<span class="unit-pts" aria-hidden="true">{' pkt'}</span></b>
+              {#if delta > 0}<span class="delta"><span class="sr-only">w tej rundzie </span>+{delta}</span>{/if}
+            </span>
+          </div>
+        {/each}
+      </section>
       <p class="legend">
         {#if !noVotes}<Icon name="crown" size={18} /> topka: najwięcej głosów ·{/if} Pkt: suma w sesji
       </p>
-    </section>
+    </div>
   {/if}
 
   <div class="spacer"></div>
@@ -189,6 +217,8 @@
     display: flex;
     flex-direction: column;
     padding: var(--sp-6) var(--screen-pad-x);
+    /* The table and the ribbon switch layout by width in em, so large system text counts too. */
+    container-type: inline-size;
   }
 
   .kicker {
@@ -218,12 +248,17 @@
     color: var(--c-ink-soft);
   }
 
+  /*
+   * The longest word fits the panel (display letters average ~0.55em, the panel text is ~3/4 of
+   * the screen's content width), so a long word or large system text shrinks it instead of breaking it.
+   */
   .word {
     font-family: var(--font-display);
-    font-size: 2.5rem;
+    font-size: min(2.5rem, calc(125cqi / var(--word-length)));
     font-weight: var(--fw-secret);
     line-height: var(--lh-tight);
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
+    hyphens: auto;
   }
 
   .category {
@@ -241,7 +276,8 @@
     gap: var(--sp-3);
     margin-top: var(--sp-5);
     padding: 10px 30px;
-    clip-path: polygon(0 0, 100% 0, 96% 50%, 100% 100%, 0 100%, 4% 50%);
+    /* Fixed-depth notches: the ribbon grows in height with its text and never clips it. */
+    clip-path: polygon(0 0, 100% 0, calc(100% - 13px) 50%, 100% 100%, 0 100%, 13px 50%);
     color: var(--c-paper);
     animation: stamp-in var(--dur-slow) var(--ease-stamp) 120ms backwards;
   }
@@ -268,9 +304,16 @@
     display: flex;
   }
 
+  .banner-text {
+    min-width: 0;
+  }
+
   .banner-title {
+    overflow-wrap: break-word;
+    hyphens: auto;
     font-family: var(--font-display);
-    font-size: 1.5rem;
+    /* Capped by the screen width: "wygrywają!" stays whole with large system text. */
+    font-size: min(1.5rem, 12cqi);
     font-weight: var(--fw-display-strong);
     line-height: var(--lh-heading);
   }
@@ -292,15 +335,19 @@
     text-align: center;
   }
 
-  .table {
-    /* The name column takes whatever the numbers and the stamp leave. */
-    --cols: minmax(0, 1fr) auto auto minmax(36px, auto);
+  /* Paper sheet holding the table and, outside the ARIA table, its legend. */
+  .sheet {
     margin-top: var(--sp-5);
     overflow: hidden;
     border-radius: var(--r-md);
     background: var(--c-paper);
     box-shadow: var(--shadow-sheet);
     color: var(--c-ink);
+  }
+
+  .table {
+    /* The name column takes whatever the numbers and the stamp leave. */
+    --cols: minmax(0, 1fr) auto auto minmax(36px, auto);
     font-variant-numeric: lining-nums tabular-nums;
   }
 
@@ -410,11 +457,8 @@
     color: var(--c-forest);
   }
 
+  /* Plain text flow, so with large text the crown stays with its words. */
   .legend {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--sp-1) var(--sp-2);
     padding: var(--sp-2) var(--sp-3);
     border-top: 1px solid var(--c-paper-edge);
     font-size: var(--fs-caption);
@@ -422,7 +466,24 @@
   }
 
   .legend :global(svg) {
+    display: inline-block;
+    margin-right: var(--sp-1);
+    vertical-align: -3px;
     color: var(--c-gold-dark);
+  }
+
+  /* Units next to the numbers: read by screen readers, shown only in the stacked layout. */
+  .unit {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .unit-pts {
+    display: none;
   }
 
   .spacer {
@@ -442,18 +503,20 @@
     color: var(--c-gold-light);
   }
 
+  /* One row at default text size; with large text each button gets its own full-width row. */
   .buttons {
     display: flex;
+    flex-wrap: wrap;
     gap: var(--sp-3);
   }
 
   .menu {
-    flex: none;
-    width: 112px;
+    flex: 1 0 auto;
+    min-width: 112px;
   }
 
   .next {
-    flex: 1;
+    flex: 999 1 10em;
     min-width: 0;
   }
 
@@ -484,8 +547,19 @@
     }
   }
 
-  /* Narrow phones (320 px): the role stamp moves under the name so the name keeps its width. */
-  @media (max-width: 359px) {
+  /*
+   * Narrow content (a 320 px phone, or ~130% system text at 360 px): the role stamp moves under the
+   * name so the name keeps its width. At default text on 360 px the content is ~18.8em wide.
+   */
+  @container (max-width: 17em) {
+    .banner {
+      padding-inline: 18px;
+    }
+
+    .banner-icon {
+      display: none;
+    }
+
     .table {
       --cols: minmax(0, 1fr) auto minmax(36px, auto);
     }
@@ -519,6 +593,65 @@
     .row:not(.head) .pts {
       grid-row: 1 / 3;
       grid-column: -2;
+    }
+  }
+
+  /*
+   * Very large text (~150% and up at 360 px): the name gets the whole row; the stamp, votes and
+   * points flow on the line below with visible units, and the header row is only for screen readers.
+   */
+  @container (max-width: 12em) {
+    .head {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      min-height: 0;
+      padding: 0;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .row:not(.head) {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: var(--sp-1) var(--sp-3);
+    }
+
+    .row:not(.head) .name {
+      flex: 1 0 100%;
+    }
+
+    .row:not(.head) .role {
+      order: 1;
+      align-self: center;
+    }
+
+    .row:not(.head) .votes {
+      order: 2;
+      font-size: var(--fs-body);
+      font-weight: var(--fw-medium);
+    }
+
+    .unit {
+      position: static;
+      width: auto;
+      height: auto;
+      overflow: visible;
+      clip-path: none;
+    }
+
+    .row:not(.head) .pts {
+      order: 3;
+      flex-direction: row;
+      align-items: baseline;
+      gap: var(--sp-2);
+      margin-left: auto;
+    }
+
+    .unit-pts {
+      display: inline;
     }
   }
 

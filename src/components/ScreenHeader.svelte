@@ -104,9 +104,10 @@
     column-gap: var(--sp-3);
   }
 
+  /* Large system font: the vw caps keep the longest word on one line (they never bite at 100%). */
   .title {
     min-width: 0;
-    font-size: var(--fs-h2);
+    font-size: min(var(--fs-h2), 12vw);
     font-weight: var(--fw-display-strong);
     /* Hyphenate long words (lang="pl") instead of cutting them anywhere. */
     overflow-wrap: break-word;
@@ -114,7 +115,7 @@
   }
 
   .title.lg {
-    font-size: var(--fs-h1);
+    font-size: min(var(--fs-h1), 11vw);
   }
 
   .lead,

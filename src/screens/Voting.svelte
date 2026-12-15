@@ -8,12 +8,31 @@
   import ScreenHeader from '../components/ScreenHeader.svelte';
   import VoteToken from '../components/VoteToken.svelte';
   import { plural } from '../components/plural';
+  import type { Attachment } from 'svelte/attachments';
   import type { PlayerId } from '../lib/core/types';
   import { pushBackHandler } from '../lib/state/back';
   import { game } from '../lib/state/game.svelte';
 
   /** Progress diamonds are drawn only for groups that fit on one line; the text always shows. */
   const MAX_DIAMONDS = 8;
+
+  /**
+   * A new turn ignores ballot input this long. A double tap on "Pomiń" or "Zatwierdź" would
+   * otherwise land its second tap on the next voter's freshly rendered button (audit B2, P1).
+   * Time-based rather than tied to the entry animation, so it also holds under reduced motion.
+   */
+  const TURN_INPUT_DELAY_MS = 400;
+
+  /** When the current turn block mounted; a plain variable, nothing renders from it. */
+  let turnStartedAt = 0;
+
+  const markTurnStart: Attachment = () => {
+    turnStartedAt = performance.now();
+  };
+
+  function turnReady(): boolean {
+    return performance.now() - turnStartedAt >= TURN_INPUT_DELAY_MS;
+  }
 
   const voter = $derived(game.currentVoter);
   const limit = $derived(game.voteLimit);
@@ -57,7 +76,7 @@
   );
 
   function toggle(id: PlayerId): void {
-    if (voter === null) return;
+    if (voter === null || !turnReady()) return;
     if (selected.includes(id)) {
       selection = { voter, ids: selected.filter((other) => other !== id) };
     } else if (!atLimit) {
@@ -65,8 +84,12 @@
     }
   }
 
-  /** Always casts for the voter shown on screen: a double tap is rejected for the next voter. */
+  /**
+   * Always casts for the voter shown on screen (a stale tap is rejected for the next voter), and
+   * only once the turn is ready (a double tap does not cast for the next voter).
+   */
   function submit(shownVoter: PlayerId, targets: readonly PlayerId[]): void {
+    if (!turnReady()) return;
     game.vote(shownVoter, targets);
   }
 
@@ -94,8 +117,15 @@
   {#if voter !== null}
     {@const shownVoter = voter}
     {#key shownVoter}
-      <div class="turn">
-        <ScreenHeader lead="Głosuje:" title={game.playerName(shownVoter)} size="lg" subtitle="Pozostali nie patrzą na ekran." />
+      <div class="turn" {@attach markTurnStart}>
+        <!-- Recreated for each voter: focus moves from the removed cast button to "Głosuje: <imię>". -->
+        <ScreenHeader
+          lead="Głosuje:"
+          title={game.playerName(shownVoter)}
+          size="lg"
+          subtitle="Pozostali nie patrzą na ekran."
+          focusTitle
+        />
 
         <Panel title={pickPrompt}>
           <p class="status" aria-live="polite">{pickStatus}</p>
@@ -231,9 +261,10 @@
     color: var(--c-ink-soft);
   }
 
+  /* Three columns at default text size, two at ~130%, one at ~200%: names keep whole words. */
   .tokens {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 5.5em), 1fr));
     row-gap: var(--sp-3);
   }
 

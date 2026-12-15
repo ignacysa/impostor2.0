@@ -79,6 +79,8 @@
      resort against overflow. */
   .label {
     min-width: 0;
+    /* Large system font: never wider than the screen allows for a long uppercase word. */
+    font-size: min(1em, 8vw);
     overflow-wrap: break-word;
     hyphens: auto;
   }
