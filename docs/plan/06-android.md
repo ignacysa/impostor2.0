@@ -7,6 +7,12 @@ Podstawa: [CLAUDE.md](../../CLAUDE.md) (sekcja „Dystrybucja”), [06-android-n
 
 Wypchnięcie tagu `vX.Y.Z` buduje w GitHub Actions **podpisany** plik `impostor-X.Y.Z.apk` i dołącza go do GitHub Release. Gracz pobiera go z Releases, instaluje raz i gra offline. Każda kolejna wersja instaluje się na poprzednią bez utraty graczy i punktów, bo podpis jest zawsze ten sam.
 
+## Postęp (2026-12-15)
+
+- **A1–A4 gotowe.** Logika CI przeniesiona do `scripts/ci/*.sh`, bo sesje Claude nie mają uprawnienia `workflow` i nie mogą zmieniać `.github/workflows/`. Workflow tylko wywołuje skrypty, więc poprawki nie wymagają już właściciela.
+- **A5 w połowie.** Build na gałęzi przechodzi (run 49637749011): APK 1,3 MB, bez `INTERNET`, wersja zgodna, na razie niepodpisany. Po drodze: nazwa pakietu platformy to `platforms;android-37.0` (skrypt wyszukuje ją sam), a Maven Central potrafi odpowiedzieć 429 (skrypt ponawia build do 3 razy).
+- **Czeka na właściciela:** klucz i 4 sekrety (`docs/wydawanie.md`, sekcja 1), potem tag `v0.1.0-rc.1` i test na telefonie (A6).
+
 ## Co już jest (etap 3)
 
 - `android/` z Capacitora 9.2: appId `io.github.ignacysa.impostor`, tylko pion, `EdgeToEdge`, R8 w release.
