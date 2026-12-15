@@ -73,9 +73,14 @@
     transition: transform var(--dur-instant) var(--ease-out);
   }
 
+  /* The button's min-content already includes its longest word, so it grows rather than breaking a
+     word unless its container is narrower than that word. Then the word is hyphenated where the engine
+     can (lang="pl"; Chromium skips capitalized and uppercase words) and hard-broken only as the last
+     resort against overflow. */
   .label {
     min-width: 0;
     overflow-wrap: break-word;
+    hyphens: auto;
   }
 
   .btn:active:not(:disabled) .face {

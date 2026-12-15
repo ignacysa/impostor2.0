@@ -174,6 +174,13 @@
     min-height: var(--touch-comfort);
   }
 
+  /* Reduced motion: the sheet only fades in, it does not rise (audit B3, D14). */
+  @media (prefers-reduced-motion: reduce) {
+    .sheet {
+      animation-name: fade-in;
+    }
+  }
+
   @keyframes fade-in {
     from {
       opacity: 0;

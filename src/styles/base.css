@@ -91,6 +91,13 @@ svg {
   outline: none;
 }
 
+/* A heading focused by script on a screen change (tabindex="-1", focusOnMount) only tells
+   TalkBack where it is; it is not a control, so it never shows a ring, not even after a key press. */
+h1[tabindex="-1"]:focus,
+h2[tabindex="-1"]:focus {
+  outline: none;
+}
+
 /* Visually hidden, still read by screen readers. */
 .sr-only {
   position: absolute;

@@ -24,7 +24,7 @@
     {/if}
   </span>
   {#if onremove}
-    <button type="button" class="remove" aria-label="Usuń {name}" onclick={() => onremove()}>
+    <button type="button" class="remove" data-remove aria-label="Usuń {name}" onclick={() => onremove()}>
       <Icon name="close" size={16} />
     </button>
   {/if}
@@ -54,7 +54,9 @@
   .name {
     font-size: 1.125rem;
     font-weight: var(--fw-medium);
-    overflow-wrap: anywhere;
+    /* Hyphenate long names (lang="pl") instead of cutting them anywhere. */
+    overflow-wrap: break-word;
+    hyphens: auto;
   }
 
   .long {

@@ -34,31 +34,36 @@
     <span class="label" id="{uid}-label">{label}</span>
     {#if description}<span class="description" id="{uid}-desc">{description}</span>{/if}
   </div>
-  <!-- aria-disabled instead of disabled: the focus stays put when a limit is reached. -->
-  <button
-    type="button"
-    class="step"
-    aria-label="Zmniejsz: {label}"
-    aria-disabled={atMin}
-    onclick={() => step(-1)}
-  >
-    <Icon name="minus" size={20} />
-  </button>
-  <output class="value" aria-live="polite">{value}</output>
-  <button
-    type="button"
-    class="step"
-    aria-label="Zwiększ: {label}"
-    aria-disabled={atMax}
-    onclick={() => step(1)}
-  >
-    <Icon name="plus" size={20} />
-  </button>
+  <div class="controls">
+    <!-- aria-disabled instead of disabled: the focus stays put when a limit is reached. -->
+    <button
+      type="button"
+      class="step"
+      aria-label="Zmniejsz: {label}"
+      aria-disabled={atMin}
+      onclick={() => step(-1)}
+    >
+      <Icon name="minus" size={20} />
+    </button>
+    <output class="value" aria-live="polite">{value}</output>
+    <button
+      type="button"
+      class="step"
+      aria-label="Zwiększ: {label}"
+      aria-disabled={atMax}
+      onclick={() => step(1)}
+    >
+      <Icon name="plus" size={20} />
+    </button>
+  </div>
 </div>
 
 <style>
+  /* With large system text the controls move below the text as one group instead of squeezing the
+     description to a word per line. 6rem keeps them beside the text at 100%. */
   .stepper {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: var(--sp-2);
     min-height: 60px;
@@ -66,7 +71,7 @@
   }
 
   .text {
-    flex: 1;
+    flex: 1 1 6rem;
     min-width: 0;
     display: flex;
     flex-direction: column;
@@ -76,11 +81,20 @@
   .label {
     font-size: var(--fs-body-lg);
     font-weight: var(--fw-medium);
+    hyphens: auto;
   }
 
   .description {
     font-size: var(--fs-label);
     color: var(--c-ink-soft);
+  }
+
+  .controls {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+    margin-inline-start: auto;
   }
 
   .step {

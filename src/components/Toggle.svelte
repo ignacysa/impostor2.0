@@ -41,13 +41,18 @@
     <span class="label" id="{uid}-label">{label}</span>
     {#if description}<span class="description" id="{uid}-desc">{description}</span>{/if}
   </span>
-  <span class="state" aria-hidden="true">{checked ? 'wł.' : 'wył.'}</span>
-  <span class="track" aria-hidden="true"><span class="knob"></span></span>
+  <span class="switch" aria-hidden="true">
+    <span class="state">{checked ? 'wł.' : 'wył.'}</span>
+    <span class="track"><span class="knob"></span></span>
+  </span>
 </button>
 
 <style>
+  /* With large system text the switch moves below the text instead of squeezing the description
+     to a word per line. 10rem keeps it beside the text at 100%. */
   .toggle {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: var(--sp-3);
     width: 100%;
@@ -59,7 +64,7 @@
   }
 
   .text {
-    flex: 1;
+    flex: 1 1 10rem;
     min-width: 0;
     display: flex;
     flex-direction: column;
@@ -69,6 +74,15 @@
   .label {
     font-size: var(--fs-body-lg);
     font-weight: var(--fw-medium);
+    hyphens: auto;
+  }
+
+  .switch {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+    margin-inline-start: auto;
   }
 
   .description {

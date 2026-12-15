@@ -1,6 +1,7 @@
 <script lang="ts">
   // Main (setup) screen: players, Impostor count, categories, GRAJ, extra options.
   // Spec: docs/plan/02-projekt-gry.md "Ekran 1: główny", mockup docs/design/canvas/ScreenMain.dc.html.
+  import { tick } from 'svelte';
   import logoUrl from '../assets/logo.svg';
   import Button from '../components/Button.svelte';
   import CategoryTile from '../components/CategoryTile.svelte';
@@ -11,9 +12,10 @@
   import Stepper from '../components/Stepper.svelte';
   import TextField from '../components/TextField.svelte';
   import Toggle from '../components/Toggle.svelte';
+  import { focusOnMount } from '../components/focus';
   import { plural } from '../components/plural';
   import { MAX_NAME_LENGTH } from '../lib/core/players';
-  import type { NameError, StartBlocker } from '../lib/core/types';
+  import type { NameError, PlayerId, StartBlocker } from '../lib/core/types';
   import { pushBackHandler } from '../lib/state/back';
   import { game } from '../lib/state/game.svelte';
 
@@ -56,6 +58,18 @@
     nameBox?.querySelector('input')?.focus();
   }
 
+  let playerList: HTMLUListElement | undefined = $state();
+
+  /** The removed row takes its "Usuń" button with it: focus the row that slid into its place, else the
+   *  one above, else the name field, so keyboard and TalkBack users are not dropped to <body>. */
+  async function removePlayer(id: PlayerId, index: number): Promise<void> {
+    game.removePlayer(id);
+    await tick();
+    const buttons = playerList?.querySelectorAll<HTMLButtonElement>('button[data-remove]');
+    const next = buttons?.[index] ?? buttons?.[index - 1] ?? nameBox?.querySelector('input');
+    next?.focus();
+  }
+
   const anyPoints = $derived(game.players.some((p) => (game.scores[p.id] ?? 0) > 0));
 
   let resetOpen = $state(false);
@@ -69,9 +83,14 @@
     }
   });
 
-  function confirmReset(): void {
+  async function confirmReset(): Promise<void> {
     resetOpen = false;
     game.resetScores();
+    // The dialog gives focus back to "Zeruj punkty", which disappears once nobody has points.
+    await tick();
+    if (document.activeElement === null || document.activeElement === document.body) {
+      nameBox?.querySelector('input')?.focus();
+    }
   }
 
   // --- settings ---
@@ -91,13 +110,12 @@
 </script>
 
 <main class="main">
-  <img
-    class="logo"
-    src={logoUrl}
-    alt="Impostor 2.0: trzech błaznów nad wstęgą z napisem IMPOSTOR"
-    width="576"
-    height="660"
-  />
+  <!-- The logo is the screen's h1. It takes focus on mount: on the first start nothing else has it
+       yet (the name field is not auto-focused), and on the way back from a round TalkBack reads the
+       screen name instead of losing focus to <body>. -->
+  <h1 class="logo" tabindex="-1" {@attach focusOnMount}>
+    <img src={logoUrl} alt="Impostor 2.0" width="576" height="660" />
+  </h1>
 
   <Panel title="Gracze" meta={game.players.length > 0 ? players(game.players.length) : ''}>
     <form class="add" onsubmit={addPlayer} oninput={() => (nameError = undefined)}>
@@ -121,16 +139,16 @@
     </form>
 
     {#if game.players.length > 0}
-      <ul role="list" class="players">
-        {#each game.players as player (player.id)}
+      <ul role="list" class="players" bind:this={playerList}>
+        {#each game.players as player, i (player.id)}
           {#if anyPoints}
             <PlayerRow
               name={player.name}
               points={game.scores[player.id] ?? 0}
-              onremove={() => game.removePlayer(player.id)}
+              onremove={() => removePlayer(player.id, i)}
             />
           {:else}
-            <PlayerRow name={player.name} onremove={() => game.removePlayer(player.id)} />
+            <PlayerRow name={player.name} onremove={() => removePlayer(player.id, i)} />
           {/if}
         {/each}
       </ul>
@@ -242,18 +260,30 @@
   .logo {
     align-self: center;
     width: min(100%, calc(45svh * 576 / 660));
+  }
+
+  .logo img {
+    display: block;
+    width: 100%;
     height: auto;
   }
 
+  /* With large system text "Dodaj" drops below the field (and spans the row) before the field gets
+     narrower than 6rem; the huge flex-grow keeps the field taking all the free space otherwise. */
   .add {
     display: flex;
+    flex-wrap: wrap;
     align-items: flex-start;
     gap: 10px;
   }
 
   .name {
-    flex: 1;
+    flex: 999 1 6rem;
     min-width: 0;
+  }
+
+  .add > :global(.btn) {
+    flex: 1 0 auto;
   }
 
   /* One column on phones: PlayerRow needs ~170px before names start breaking mid-word. */
@@ -288,9 +318,11 @@
     color: var(--c-ink-soft);
   }
 
+  /* Two columns at normal text size, one column once a tile can no longer fit "Zwierzęta" (from about
+     110% system text); the min() keeps a single column from overflowing a very narrow panel. */
   .tiles {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 8rem), 1fr));
     gap: var(--sp-2);
   }
 
