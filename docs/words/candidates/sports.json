@@ -1,0 +1,363 @@
+{
+  "id": "sports",
+  "name": "Sport",
+  "icon": "Piłka",
+  "target": 50,
+  "words": [
+    {
+      "text": "Piłka nożna",
+      "level": 1,
+      "source": "v1",
+      "note": "prototyp kategorii"
+    },
+    {
+      "text": "Koszykówka",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Siatkówka",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Tenis",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Tenis stołowy",
+      "level": 1,
+      "source": "v1",
+      "note": "zawiera słowo Tenis; audytor sprawdzi parę z Tenisem"
+    },
+    {
+      "text": "Piłka ręczna",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Pływanie",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Boks",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Kolarstwo",
+      "level": 1,
+      "source": "v1",
+      "note": "pokrewne z Rowerem w Pojazdach (przykład dozwolonej pary z A1)"
+    },
+    {
+      "text": "Bieganie",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Skoki narciarskie",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Narciarstwo",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Hokej",
+      "level": 1,
+      "source": "new",
+      "note": "domyślnie hokej na lodzie"
+    },
+    {
+      "text": "Karate",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Golf",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Bilard",
+      "level": 1,
+      "source": "new",
+      "note": "gra barowa czy dyscyplina? granica z rezerwą Hobby i zabawy"
+    },
+    {
+      "text": "Kręgle",
+      "level": 1,
+      "source": "new",
+      "note": "gra rekreacyjna czy dyscyplina? granica z rezerwą Hobby i zabawy"
+    },
+    {
+      "text": "Formuła 1",
+      "level": 1,
+      "source": "new",
+      "note": "nazwa serii wyścigowej, nie dyscypliny; alternatywa: Wyścigi samochodowe; bliskie Rajdom"
+    },
+    {
+      "text": "Żużel",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Wspinaczka",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Badminton",
+      "level": 1,
+      "source": "new",
+      "note": "bliski Tenisowi (rakieta, siatka); test pary"
+    },
+    {
+      "text": "Nurkowanie",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Gimnastyka",
+      "level": 1,
+      "source": "v1",
+      "note": "z v1 Akrobatyka (zmiana nazwy wg oceny v1)"
+    },
+    {
+      "text": "Surfing",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Snowboard",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Łucznictwo",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Jeździectwo",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Łyżwiarstwo figurowe",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Judo",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Zapasy",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Sumo",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "MMA",
+      "level": 2,
+      "source": "new",
+      "note": "skrót; sport walki o brutalnym wizerunku, możliwe skojarzenia z galami freak fight"
+    },
+    {
+      "text": "Szermierka",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Podnoszenie ciężarów",
+      "level": 2,
+      "source": "new",
+      "note": "bliskie Kulturystyce (ciężary, mięśnie); zostawić jedno?"
+    },
+    {
+      "text": "Kulturystyka",
+      "level": 2,
+      "source": "v1",
+      "note": "granica z ćwiczeniami i siłownią (Miejsca); bliska Podnoszeniu ciężarów"
+    },
+    {
+      "text": "Baseball",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Rugby",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Futbol amerykański",
+      "level": 2,
+      "source": "new",
+      "note": "bliski Rugby (jajowata piłka, kaski); test pary"
+    },
+    {
+      "text": "Kajakarstwo",
+      "level": 2,
+      "source": "new",
+      "note": "pokrewne z Kajakiem w Pojazdach"
+    },
+    {
+      "text": "Żeglarstwo",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Skoki do wody",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Piłka wodna",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Rajdy samochodowe",
+      "level": 2,
+      "source": "new",
+      "note": "bliskie Formule 1; zostawić jedno?"
+    },
+    {
+      "text": "Rzut młotem",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Skok o tyczce",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Skok w dal",
+      "level": 2,
+      "source": "new",
+      "note": "klaster lekkoatletyczny: Bieganie, Rzut młotem, Rzut dyskiem, Skok o tyczce, Skok w dal, Chód sportowy (>3)"
+    },
+    {
+      "text": "Biathlon",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Biegi narciarskie",
+      "level": 2,
+      "source": "new",
+      "note": "bliskie Narciarstwu; klaster narciarski (4 hasła)"
+    },
+    {
+      "text": "Spadochroniarstwo",
+      "level": 2,
+      "source": "v1",
+      "note": "z v1 Skoki spadochronowe (zmiana nazwy wg oceny v1)"
+    },
+    {
+      "text": "Rzutki",
+      "level": 2,
+      "source": "new",
+      "note": "dart; gra barowa czy dyscyplina?"
+    },
+    {
+      "text": "Paintball",
+      "level": 2,
+      "source": "new",
+      "note": "rozrywka/hobby czy dyscyplina?"
+    },
+    {
+      "text": "Taniec towarzyski",
+      "level": 2,
+      "source": "new",
+      "note": "czy uznawany za sport; granica z hobby"
+    },
+    {
+      "text": "Curling",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Bobsleje",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Saneczkarstwo",
+      "level": 3,
+      "source": "new",
+      "note": "bliskie Bobslejom (tor lodowy, sanki); zostawić jedno?"
+    },
+    {
+      "text": "Motocross",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Rzut dyskiem",
+      "level": 3,
+      "source": "v1",
+      "note": "bliska para z Rzutem młotem; zostawić jedno"
+    },
+    {
+      "text": "Chód sportowy",
+      "level": 3,
+      "source": "new",
+      "note": "zabawne skojarzenia, ale mało znany szerzej; Korzeniowski pomaga starszym"
+    },
+    {
+      "text": "Triathlon",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Strzelectwo",
+      "level": 3,
+      "source": "new",
+      "note": "broń; sport olimpijski, ale sprawdzić klimat"
+    },
+    {
+      "text": "Parkour",
+      "level": 3,
+      "source": "new",
+      "note": "młodsi znają lepiej; test 17/50"
+    },
+    {
+      "text": "E-sport",
+      "level": 3,
+      "source": "new",
+      "note": "świeże zjawisko; granica z grami wideo; test 17/50"
+    },
+    {
+      "text": "Wioślarstwo",
+      "level": 3,
+      "source": "new",
+      "note": "bliskie Kajakarstwu; zostawić jedno?"
+    },
+    {
+      "text": "Squash",
+      "level": 3,
+      "source": "new",
+      "note": "bliski Tenisowi; mniej znany"
+    },
+    {
+      "text": "Krykiet",
+      "level": 3,
+      "source": "new",
+      "note": "nazwa znana, zasad nikt nie zna; ryzyko weta A=2, C=2"
+    }
+  ]
+}

@@ -1,0 +1,463 @@
+{
+  "id": "jobs",
+  "name": "Zawody",
+  "icon": "Młotek",
+  "target": 50,
+  "words": [
+    {
+      "text": "Lekarz",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Nauczyciel",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Strażak",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Pilot",
+      "level": 1,
+      "source": "v1",
+      "why": "homonim (pilot TV), ale kategoria rozstrzyga (przykład z 2.2)"
+    },
+    {
+      "text": "Kucharz",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Policjant",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Pielęgniarka",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Fryzjer",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Kelner",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Listonosz",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Rolnik",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Piekarz",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Żołnierz",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Aktor",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Mechanik",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Programista",
+      "level": 2,
+      "source": "v1",
+      "why": "poziom 1→2: skojarzenia mało obrazowe (kod, komputer), praca „abstrakcyjna”"
+    },
+    {
+      "text": "Dentysta",
+      "level": 1,
+      "source": "v1",
+      "why": "hiponim Lekarza, ale skojarzenia wyraźnie inne (wiertło, fotel, borowanie)"
+    },
+    {
+      "text": "Weterynarz",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Hydraulik",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Śmieciarz",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Piosenkarz",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Fotograf",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Elektryk",
+      "level": 2,
+      "source": "v1",
+      "why": "poziom 1→2: rzadsze w mowie niż Hydraulik, skojarzenia mocno dzielone z nim"
+    },
+    {
+      "text": "Sprzątaczka",
+      "level": 1,
+      "source": "new",
+      "why": "forma żeńska dominuje w mowie potocznej"
+    },
+    {
+      "text": "Prawnik",
+      "level": 3,
+      "source": "v1",
+      "why": "poziom 2→3: praca abstrakcyjna (paragrafy, umowy), skojarzenia dzielone z innymi „biurowymi”"
+    },
+    {
+      "text": "Architekt",
+      "level": 3,
+      "source": "v1",
+      "why": "poziom 2→3: praca koncepcyjna, skojarzenia (projekt, plany) dzielone z budową"
+    },
+    {
+      "text": "Dziennikarz",
+      "level": 2,
+      "source": "v1"
+    },
+    {
+      "text": "Bibliotekarz",
+      "level": 2,
+      "source": "v1"
+    },
+    {
+      "text": "Kominiarz",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Kowal",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Stolarz",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Murarz",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Krawiec",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Ogrodnik",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Górnik",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Rybak",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Marynarz",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Ratownik wodny",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Detektyw",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Astronauta",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Tancerz",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Pisarz",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Modelka",
+      "level": 2,
+      "source": "new",
+      "why": "forma żeńska dominuje w mowie; „Model” byłby dwuznaczny"
+    },
+    {
+      "text": "Pogodynka",
+      "level": 2,
+      "source": "new",
+      "why": "forma potoczna, żeńska, ale ogólnie używana; obrazowa"
+    },
+    {
+      "text": "Woźny",
+      "level": 3,
+      "source": "new",
+      "why": "poziom 2→3: dla 17-latka mniej oczywisty, skojarzenia szkolne dzielone z Nauczycielem"
+    },
+    {
+      "text": "Psycholog",
+      "level": 3,
+      "source": "new",
+      "why": "poziom 2→3: abstrakcja (rozmowa, terapia), mało obrazów"
+    },
+    {
+      "text": "Archeolog",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Leśniczy",
+      "level": 2,
+      "source": "new",
+      "why": "poziom 3→2: zna każdy, wyraźne skojarzenia (leśniczówka, paśnik, zielony mundur)"
+    },
+    {
+      "text": "Drwal",
+      "level": 2,
+      "source": "new",
+      "why": "poziom 3→2: obrazowy (siekiera, flanela, broda), zna każdy"
+    },
+    {
+      "text": "Kaskader",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Magik",
+      "level": 2,
+      "source": "new",
+      "why": "poziom 3→2: bardzo obrazowy (królik, kapelusz, karty); to zawód (iluzjonista), archetyp Czarodzieja należy do Postaci"
+    },
+    {
+      "text": "Tatuażysta",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Księgowy",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Maszynista",
+      "level": 3,
+      "source": "new",
+      "why": "jedyny „kierowca” w kategorii po odrzuceniu Kierowcy autobusu"
+    }
+  ],
+  "rejected": [
+    {
+      "text": "Sprzedawca",
+      "reason": "za ogólne (sprzedawca czego?), łatwe do zblefowania; ogólniki odpadają wg 2.1"
+    },
+    {
+      "text": "Kierowca autobusu",
+      "reason": "zawiera pełne hasło Autobus z Pojazdów (wspólny rdzeń w obrębie bazy, A1 pkt 4); rolę „kierowcy” przejmuje Maszynista"
+    },
+    {
+      "text": "Rzeźnik",
+      "reason": "klaster gastronomiczny > 3 (Kucharz, Kelner, Piekarz); krwawe skojarzenia"
+    },
+    {
+      "text": "Stewardesa",
+      "reason": "bliska para z Pilotem (samolot, lotnisko, mundur, podróż); klaster transportowy > 3"
+    },
+    {
+      "text": "Kurier",
+      "reason": "bliska para z Listonoszem (paczki, dzwonek, adres, dostawa); zostaje Listonosz z definicji kategorii"
+    },
+    {
+      "text": "Sędzia",
+      "reason": "homonim w kategorii: sędzia sądowy i sportowy to oba zawody, gracze dadzą rozbieżne skojarzenia"
+    },
+    {
+      "text": "Barman",
+      "reason": "skojarzenia głównie alkoholowe (drinki, bar) – duch decyzji B4 „bez alkoholu”; bliski Kelnerowi"
+    },
+    {
+      "text": "Sekretarka",
+      "reason": "wąskie, stereotypowe skojarzenia (biuro, telefon, kawa dla szefa); klaster biurowy z Księgowym"
+    },
+    {
+      "text": "Reżyser",
+      "reason": "bliska para z Aktorem (film, plan, kamera, scenariusz); przerośnięty klaster show-biznesu"
+    },
+    {
+      "text": "Pszczelarz",
+      "reason": "wspólny rdzeń i ≥ 3 wspólne skojarzenia z Pszczołą w Zwierzętach; pierwszeństwo 2.2: Zwierzęta przed Zawodami"
+    },
+    {
+      "text": "Zegarmistrz",
+      "reason": "zawód zanikający, test 17-latka słaby, wąskie skojarzenia"
+    },
+    {
+      "text": "Szewc",
+      "reason": "zawód zanikający; klaster dawnych rzemiosł > 3 (Kowal, Kominiarz, Krawiec); idiom „pić jak szewc”"
+    },
+    {
+      "text": "Farmaceuta",
+      "reason": "bliska para z Lekarzem (leki, recepta, biały fartuch); klaster medyczny > 3"
+    },
+    {
+      "text": "Ochroniarz",
+      "reason": "bliski Policjantowi (pilnowanie, mundur, pałka); mało wyrazistych skojarzeń"
+    }
+  ],
+  "crossCategory": [
+    {
+      "text": "Pilot",
+      "other": "vehicles:Samolot; places:Lotnisko",
+      "decision": "zostaje: osoba vs pojazd/miejsce, bez wspólnego rdzenia (jak Kolarstwo/Rower)"
+    },
+    {
+      "text": "Marynarz",
+      "other": "vehicles:Statek; places:Port",
+      "decision": "zostaje: osoba vs pojazd, bez wspólnego rdzenia"
+    },
+    {
+      "text": "Astronauta",
+      "other": "vehicles:Rakieta; places:Stacja kosmiczna",
+      "decision": "zostaje: osoba vs pojazd/miejsce"
+    },
+    {
+      "text": "Maszynista",
+      "other": "vehicles:Pociąg; poland:PKP; places:Dworzec kolejowy",
+      "decision": "zostaje; Lokomotywa w Pojazdach odrzucona"
+    },
+    {
+      "text": "Śmieciarz",
+      "other": "vehicles:Śmieciarka",
+      "decision": "wspólny rdzeń: Śmieciarz zostaje (Zawody przed Pojazdami), Śmieciarka odrzucona"
+    },
+    {
+      "text": "Kierowca autobusu",
+      "other": "vehicles:Autobus",
+      "decision": "odrzucony: zawiera pełne hasło Autobus"
+    },
+    {
+      "text": "Strażak",
+      "other": "vehicles:Wóz strażacki; places:Remiza strażacka",
+      "decision": "zostaje (prototyp). Wóz strażacki też zostaje (rdzeń tylko w przymiotniku); Remiza strażacka do oceny D2"
+    },
+    {
+      "text": "Policjant",
+      "other": "vehicles:Radiowóz; places:Komisariat",
+      "decision": "zostaje, bez wspólnego rdzenia"
+    },
+    {
+      "text": "Rolnik",
+      "other": "vehicles:Traktor, Kombajn; places:Farma; occasions:Dożynki",
+      "decision": "zostaje, różne typy"
+    },
+    {
+      "text": "Fryzjer",
+      "other": "places:Salon fryzjerski",
+      "decision": "Fryzjer zostaje (Zawody przed Miejscami); Salon fryzjerski ma wspólny rdzeń i ≥ 3 wspólne skojarzenia – do usunięcia przez D2"
+    },
+    {
+      "text": "Dentysta",
+      "other": "places:Gabinet dentystyczny",
+      "decision": "Dentysta zostaje (Zawody przed Miejscami); Gabinet dentystyczny ma wspólny rdzeń – do usunięcia przez D2"
+    },
+    {
+      "text": "Piekarz",
+      "other": "places:Piekarnia",
+      "decision": "Piekarz zostaje (Zawody przed Miejscami); Piekarnia ma wspólny rdzeń i ≥ 3 wspólne skojarzenia – do usunięcia przez D2"
+    },
+    {
+      "text": "Bibliotekarz",
+      "other": "places:Biblioteka",
+      "decision": "Bibliotekarz zostaje (Zawody przed Miejscami); Biblioteka ma wspólny rdzeń – do oceny D2 (alternatywnie usunąć Bibliotekarza)"
+    },
+    {
+      "text": "Nauczyciel",
+      "other": "occasions:Dzień Nauczyciela; places:Szkoła",
+      "decision": "Nauczyciel zostaje (prototyp); Dzień Nauczyciela zawiera pełne hasło – do oceny D2 (Okazje mają pierwszeństwo, ale to inne rzeczy)"
+    },
+    {
+      "text": "Leśniczy",
+      "other": "places:Las",
+      "decision": "zostaje; wspólny rdzeń tylko morfologiczny, skojarzenia różne (mundur, paśnik) – do wglądu D2"
+    },
+    {
+      "text": "Rybak",
+      "other": "animals:Złota rybka",
+      "decision": "zostaje; ≤ 2 wspólne skojarzenia"
+    },
+    {
+      "text": "Górnik",
+      "other": "places:Kopalnia",
+      "decision": "zostaje, bez wspólnego rdzenia"
+    },
+    {
+      "text": "Lekarz",
+      "other": "places:Szpital; vehicles:Karetka; movies:Chirurdzy",
+      "decision": "zostaje; w Zawodach nie ma hasła Chirurg"
+    },
+    {
+      "text": "Detektyw",
+      "other": "characters:Sherlock Holmes",
+      "decision": "zostaje: typ vs postać"
+    },
+    {
+      "text": "Archeolog",
+      "other": "characters:Indiana Jones",
+      "decision": "zostaje: typ vs postać"
+    },
+    {
+      "text": "Weterynarz",
+      "other": "places:Schronisko dla psów",
+      "decision": "zostaje"
+    },
+    {
+      "text": "Tancerz",
+      "other": "sports:Taniec towarzyski",
+      "decision": "Tancerz zostaje; Taniec towarzyski odrzucony w Sporcie (nie dyscyplina w potocznym odbiorze)"
+    }
+  ]
+}

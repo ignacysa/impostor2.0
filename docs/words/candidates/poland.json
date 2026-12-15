@@ -1,0 +1,360 @@
+{
+  "id": "poland",
+  "name": "Polskie klimaty",
+  "icon": "Kogut z wycinanki łowickiej",
+  "target": 50,
+  "words": [
+    {
+      "text": "Zakopane",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Morskie Oko",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Giewont",
+      "level": 2,
+      "source": "new",
+      "note": "klaster tatrzański z Zakopanem i Morskim Okiem; zostawić 2 z 3"
+    },
+    {
+      "text": "Hel",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Wawel",
+      "level": 1,
+      "source": "new",
+      "note": "bliska para z Krakowem; Smok Wawelski osobno w Postaciach"
+    },
+    {
+      "text": "Pałac Kultury",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Bałtyk",
+      "level": 1,
+      "source": "new",
+      "note": "morze wspólne z innymi krajami, ale w PL to „nasze morze”"
+    },
+    {
+      "text": "Mazury",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Kraków",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Gdańsk",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Wrocław",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Toruń",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Sopot",
+      "level": 1,
+      "source": "new",
+      "note": "bliska para z Gdańskiem (Trójmiasto)"
+    },
+    {
+      "text": "Warszawa",
+      "level": 1,
+      "source": "v1",
+      "note": "v1: kategoria Miejsca; przeniesiona tu"
+    },
+    {
+      "text": "Malbork",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Wieliczka",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Bieszczady",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Wisła",
+      "level": 2,
+      "source": "new",
+      "note": "homonim: rzeka, miasto i klub; wszystkie polskie, więc kategoria nie rozstrzyga"
+    },
+    {
+      "text": "Śnieżka",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Puszcza Białowieska",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Pustynia Błędowska",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Spodek",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Łazienki Królewskie",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Stadion Narodowy",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Hejnał mariacki",
+      "level": 2,
+      "source": "new",
+      "note": "klaster krakowski z Krakowem i Wawelem"
+    },
+    {
+      "text": "Działka",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Grzybobranie",
+      "level": 1,
+      "source": "new",
+      "note": "czynność sezonowa bez daty; granica z Okazjami/Hobby"
+    },
+    {
+      "text": "Trzepak",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Meblościanka",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Bar mleczny",
+      "level": 1,
+      "source": "new",
+      "note": "w v1 nie było; granica z Jedzeniem (to miejsce)"
+    },
+    {
+      "text": "Kiosk Ruchu",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Blokowisko",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Dywan na ścianie",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Pewex",
+      "level": 3,
+      "source": "new",
+      "note": "PRL; 17-latek może nie znać"
+    },
+    {
+      "text": "Polonez",
+      "level": 2,
+      "source": "new",
+      "note": "homonim: auto i taniec, oba polskie"
+    },
+    {
+      "text": "Maluch",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Pralka Frania",
+      "level": 3,
+      "source": "new",
+      "note": "PRL; 17-latek może nie znać"
+    },
+    {
+      "text": "Saturator",
+      "level": 3,
+      "source": "new",
+      "note": "PRL; niszowe dla młodych, granica z Jedzeniem (woda sodowa)"
+    },
+    {
+      "text": "Wycinanka łowicka",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Ciupaga",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Bursztyn",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Cepelia",
+      "level": 3,
+      "source": "new",
+      "note": "niszowe dla młodych"
+    },
+    {
+      "text": "Żabka",
+      "level": 1,
+      "source": "new",
+      "note": "homonim ze zwierzęciem, ale w tej kategorii jednoznaczna"
+    },
+    {
+      "text": "BLIK",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Paczkomat",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Disco polo",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Allegro",
+      "level": 1,
+      "source": "new",
+      "note": "marka; obecnie bardzo powszechna"
+    },
+    {
+      "text": "Empik",
+      "level": 2,
+      "source": "new",
+      "note": "marka"
+    },
+    {
+      "text": "PKP",
+      "level": 1,
+      "source": "new",
+      "note": "skrót"
+    },
+    {
+      "text": "Złotówka",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Orzeł Biały",
+      "level": 1,
+      "source": "new",
+      "note": "symbol narodowy; granica ze Zwierzętami (tu jako godło)"
+    },
+    {
+      "text": "Mazurek Dąbrowskiego",
+      "level": 1,
+      "source": "new",
+      "note": "hymn; symbol narodowy, nie polityka partyjna"
+    },
+    {
+      "text": "Gra w kapsle",
+      "level": 3,
+      "source": "new",
+      "note": "zabawa podwórkowa; granica z rezerwą Hobby i zabawy"
+    },
+    {
+      "text": "Skakanie w gumę",
+      "level": 2,
+      "source": "new",
+      "note": "zabawa podwórkowa; granica z rezerwą Hobby i zabawy"
+    },
+    {
+      "text": "Podchody",
+      "level": 2,
+      "source": "new",
+      "note": "zabawa harcerska; granica z rezerwą Hobby i zabawy"
+    },
+    {
+      "text": "Sanatorium",
+      "level": 2,
+      "source": "new",
+      "note": "istnieje też za granicą, ale typowo polskie skojarzenia"
+    },
+    {
+      "text": "Cerata",
+      "level": 3,
+      "source": "new",
+      "note": "przedmiot domowy; granica z W domu"
+    },
+    {
+      "text": "Lotto",
+      "level": 2,
+      "source": "new",
+      "note": "gra losowa (hazard); audytor oceni"
+    },
+    {
+      "text": "Parawan",
+      "level": 1,
+      "source": "new",
+      "note": "przedmiot, ale ikona polskiej plaży"
+    },
+    {
+      "text": "Sklepik szkolny",
+      "level": 2,
+      "source": "new",
+      "note": "granica z Miejscami; typowo polski"
+    },
+    {
+      "text": "Kulig",
+      "level": 2,
+      "source": "new",
+      "note": "zimowa zabawa; granica z Okazjami (nie ma daty)"
+    },
+    {
+      "text": "Zakopianka",
+      "level": 3,
+      "source": "new",
+      "note": "droga do Zakopanego; bliskie Zakopanemu"
+    },
+    {
+      "text": "Szklanka w koszyczku",
+      "level": 3,
+      "source": "new",
+      "note": "PRL; młodsi mogą nie znać"
+    },
+    {
+      "text": "Dobranocka",
+      "level": 2,
+      "source": "new",
+      "note": "pasmo bajek w TV; granica z Filmami i seriale"
+    }
+  ]
+}

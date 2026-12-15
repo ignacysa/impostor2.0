@@ -1,0 +1,351 @@
+{
+  "id": "world",
+  "name": "Dookoła świata",
+  "icon": "Globus",
+  "target": 50,
+  "words": [
+    {
+      "text": "Niemcy",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Francja",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Wielka Brytania",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Stany Zjednoczone",
+      "level": 1,
+      "source": "v1",
+      "note": "v1: „USA”"
+    },
+    {
+      "text": "Meksyk",
+      "level": 2,
+      "source": "v1"
+    },
+    {
+      "text": "Chiny",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Indie",
+      "level": 2,
+      "source": "v1"
+    },
+    {
+      "text": "Włochy",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Hiszpania",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Japonia",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Grecja",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Egipt",
+      "level": 1,
+      "source": "new",
+      "note": "bliska para z Piramidami i Nilem"
+    },
+    {
+      "text": "Brazylia",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Australia",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Kanada",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Szwecja",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Holandia",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Szwajcaria",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Turcja",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Chorwacja",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Islandia",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Argentyna",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Tajlandia",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Maroko",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Paryż",
+      "level": 1,
+      "source": "new",
+      "note": "bliska para z Wieżą Eiffla"
+    },
+    {
+      "text": "Londyn",
+      "level": 1,
+      "source": "new",
+      "note": "bliska para z Big Benem"
+    },
+    {
+      "text": "Rzym",
+      "level": 1,
+      "source": "new",
+      "note": "bliska para z Koloseum"
+    },
+    {
+      "text": "Nowy Jork",
+      "level": 1,
+      "source": "new",
+      "note": "bliska para ze Statuą Wolności"
+    },
+    {
+      "text": "Berlin",
+      "level": 2,
+      "source": "new",
+      "note": "bliskie Niemcom"
+    },
+    {
+      "text": "Barcelona",
+      "level": 2,
+      "source": "new",
+      "note": "bliska Hiszpanii; też klub piłkarski"
+    },
+    {
+      "text": "Wenecja",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Praga",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Wiedeń",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Tokio",
+      "level": 2,
+      "source": "new",
+      "note": "bliskie Japonii"
+    },
+    {
+      "text": "Las Vegas",
+      "level": 1,
+      "source": "new",
+      "note": "główne skojarzenie to kasyna (hazard); audytor oceni"
+    },
+    {
+      "text": "Dubaj",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Hollywood",
+      "level": 2,
+      "source": "new",
+      "note": "dzielnica Los Angeles, raczej symbol kina niż miasto"
+    },
+    {
+      "text": "Rio de Janeiro",
+      "level": 2,
+      "source": "new",
+      "note": "bliskie Brazylii (karnawał, piłka)"
+    },
+    {
+      "text": "Stambuł",
+      "level": 3,
+      "source": "new",
+      "note": "bliskie Turcji"
+    },
+    {
+      "text": "Lizbona",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Wieża Eiffla",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Piramidy",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Statua Wolności",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Koloseum",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Big Ben",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Wielki Mur Chiński",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Krzywa Wieża w Pizie",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Tadź Mahal",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Machu Picchu",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Stonehenge",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Sahara",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Mount Everest",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Amazonia",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Wodospad Niagara",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Wielki Kanion",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Alpy",
+      "level": 2,
+      "source": "new",
+      "note": "leżą w kilku krajach; to nie problem, ale bez jednego kraju"
+    },
+    {
+      "text": "Kilimandżaro",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Biegun Północny",
+      "level": 2,
+      "source": "new",
+      "note": "nie kraj ani miasto, ale słynne miejsce na mapie"
+    },
+    {
+      "text": "Hawaje",
+      "level": 2,
+      "source": "new",
+      "note": "stan USA; kojarzą się bardziej z wakacjami niż z USA"
+    },
+    {
+      "text": "Disneyland",
+      "level": 1,
+      "source": "new",
+      "note": "park rozrywki w kilku krajach, nazwa marki"
+    },
+    {
+      "text": "Akropol",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Opera w Sydney",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Nil",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Antarktyda",
+      "level": 2,
+      "source": "new",
+      "note": "kontynent, nie kraj"
+    },
+    {
+      "text": "Wyspa Wielkanocna",
+      "level": 3,
+      "source": "new"
+    }
+  ]
+}

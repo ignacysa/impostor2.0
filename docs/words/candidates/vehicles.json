@@ -1,0 +1,323 @@
+{
+  "id": "vehicles",
+  "name": "Pojazdy",
+  "icon": "Koło od wozu",
+  "target": 45,
+  "words": [
+    {
+      "text": "Samochód",
+      "level": 1,
+      "source": "v1",
+      "note": "prototyp kategorii; hiperonim Taksówki, Karetki, Radiowozu itd."
+    },
+    {
+      "text": "Rower",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Motocykl",
+      "level": 1,
+      "source": "v1",
+      "note": "z v1 Motor (zmiana nazwy wg oceny v1)"
+    },
+    {
+      "text": "Autobus",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Tramwaj",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Pociąg",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Metro",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Samolot",
+      "level": 1,
+      "source": "v1",
+      "note": "prototyp kategorii"
+    },
+    {
+      "text": "Helikopter",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Statek",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Ciężarówka",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Traktor",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Czołg",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Rakieta",
+      "level": 1,
+      "source": "v1",
+      "note": "homonim (rakieta tenisowa), w Pojazdach jednoznaczne"
+    },
+    {
+      "text": "Hulajnoga",
+      "level": 1,
+      "source": "v1",
+      "note": "z v1 Hulajnoga elektryczna (skrócona forma)"
+    },
+    {
+      "text": "Karetka",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Wóz strażacki",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Taksówka",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Koparka",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Balon",
+      "level": 1,
+      "source": "new",
+      "note": "homonim (balonik), w Pojazdach jednoznaczne"
+    },
+    {
+      "text": "Radiowóz",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Deskorolka",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Sanie",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Jacht",
+      "level": 2,
+      "source": "v1",
+      "note": "z pary v1 Jacht/Żaglówka/Łódź zostawiony tylko Jacht"
+    },
+    {
+      "text": "Kajak",
+      "level": 2,
+      "source": "v1",
+      "note": "pokrewne z Kajakarstwem w Sporcie"
+    },
+    {
+      "text": "Kombajn",
+      "level": 2,
+      "source": "v1",
+      "note": "bliski Traktorowi (pole, rolnik)"
+    },
+    {
+      "text": "Łódź podwodna",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Śmieciarka",
+      "level": 2,
+      "source": "new",
+      "note": "pokrewne ze Śmieciarzem w Zawodach"
+    },
+    {
+      "text": "Betoniarka",
+      "level": 2,
+      "source": "new",
+      "note": "klaster maszyn budowlanych: Koparka, Betoniarka, Walec drogowy, Wózek widłowy (>3)"
+    },
+    {
+      "text": "Walec drogowy",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Wózek widłowy",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Quad",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Gokart",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Kamper",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Limuzyna",
+      "level": 2,
+      "source": "new",
+      "note": "podtyp samochodu (hiponim Samochodu)"
+    },
+    {
+      "text": "Prom",
+      "level": 2,
+      "source": "new",
+      "note": "bliski Statkowi; test pary"
+    },
+    {
+      "text": "Tratwa",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Ponton",
+      "level": 2,
+      "source": "new",
+      "note": "możliwie bliski Tratwie i Kajakowi"
+    },
+    {
+      "text": "Kolej linowa",
+      "level": 2,
+      "source": "new",
+      "note": "czy to pojazd (wagonik), czy urządzenie? Kasprowy"
+    },
+    {
+      "text": "Dorożka",
+      "level": 2,
+      "source": "new",
+      "note": "bliska Karecie (konie, woźnica); zostawić jedno?"
+    },
+    {
+      "text": "Kareta",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Rolki",
+      "level": 2,
+      "source": "new",
+      "note": "transport osobisty czy sprzęt sportowy/zabawka?"
+    },
+    {
+      "text": "Skuter śnieżny",
+      "level": 2,
+      "source": "new",
+      "note": "zawiera Skuter, ale to inny pojazd niż skuter miejski"
+    },
+    {
+      "text": "Lokomotywa",
+      "level": 2,
+      "source": "new",
+      "note": "część pociągu; bliska Pociągowi; mocne skojarzenie z Tuwimem"
+    },
+    {
+      "text": "Motorówka",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Laweta",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Myśliwiec",
+      "level": 2,
+      "source": "new",
+      "note": "hiponim Samolotu; klaster wojskowy z Czołgiem i Lotniskowcem"
+    },
+    {
+      "text": "Poduszkowiec",
+      "level": 3,
+      "source": "v1"
+    },
+    {
+      "text": "Gondola",
+      "level": 3,
+      "source": "new",
+      "note": "homonim (gondola kolejki linowej) – kolizja z Kolejką linową"
+    },
+    {
+      "text": "Lotniskowiec",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Szybowiec",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Sterowiec",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Łazik marsjański",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Riksza",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Tandem",
+      "level": 3,
+      "source": "new",
+      "note": "wariant Roweru; test pary"
+    },
+    {
+      "text": "Ratrak",
+      "level": 3,
+      "source": "new",
+      "note": "niszowe dla osób, które nie jeżdżą na narty"
+    },
+    {
+      "text": "Trolejbus",
+      "level": 3,
+      "source": "new",
+      "note": "bliski Autobusowi; znany głównie w kilku miastach (Lublin, Gdynia, Tychy)"
+    },
+    {
+      "text": "Drezyna",
+      "level": 3,
+      "source": "new",
+      "note": "niszowe; ryzyko weta"
+    }
+  ]
+}

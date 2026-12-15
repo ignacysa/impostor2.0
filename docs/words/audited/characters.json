@@ -1,0 +1,543 @@
+{
+  "id": "characters",
+  "name": "Postacie",
+  "icon": "Korona",
+  "target": 60,
+  "words": [
+    {
+      "text": "Reksio",
+      "level": 1,
+      "source": "new",
+      "kind": "fictional"
+    },
+    {
+      "text": "Bolek i Lolek",
+      "level": 1,
+      "source": "new",
+      "kind": "fictional"
+    },
+    {
+      "text": "Miś Uszatek",
+      "level": 2,
+      "source": "new",
+      "kind": "fictional"
+    },
+    {
+      "text": "Pan Kleks",
+      "level": 2,
+      "source": "new",
+      "kind": "fictional"
+    },
+    {
+      "text": "Smok Wawelski",
+      "level": 1,
+      "source": "new",
+      "kind": "fictional"
+    },
+    {
+      "text": "Krecik",
+      "level": 2,
+      "source": "new",
+      "kind": "fictional",
+      "why": "zdrobnienie od animals:Kret, ale to postać z bajki (test pary ≤ 2 wspólne)"
+    },
+    {
+      "text": "Pszczółka Maja",
+      "level": 2,
+      "source": "new",
+      "kind": "fictional"
+    },
+    {
+      "text": "Kubuś Puchatek",
+      "level": 1,
+      "source": "new",
+      "kind": "fictional"
+    },
+    {
+      "text": "Smerfy",
+      "level": 2,
+      "source": "new",
+      "kind": "fictional",
+      "why": "poziom 1→2; nazwa grupy, ale research wymienia Smerfy wprost jako klasyk"
+    },
+    {
+      "text": "Shrek",
+      "level": 1,
+      "source": "v1",
+      "kind": "fictional"
+    },
+    {
+      "text": "Myszka Miki",
+      "level": 1,
+      "source": "new",
+      "kind": "fictional"
+    },
+    {
+      "text": "Pikachu",
+      "level": 2,
+      "source": "new",
+      "kind": "fictional"
+    },
+    {
+      "text": "Super Mario",
+      "level": 2,
+      "source": "new",
+      "kind": "fictional"
+    },
+    {
+      "text": "SpongeBob",
+      "level": 1,
+      "source": "new",
+      "kind": "fictional"
+    },
+    {
+      "text": "Tom i Jerry",
+      "level": 1,
+      "source": "new",
+      "kind": "fictional"
+    },
+    {
+      "text": "Homer Simpson",
+      "level": 2,
+      "source": "new",
+      "kind": "fictional"
+    },
+    {
+      "text": "Kopciuszek",
+      "level": 1,
+      "source": "new",
+      "kind": "fictional"
+    },
+    {
+      "text": "Czerwony Kapturek",
+      "level": 1,
+      "source": "new",
+      "kind": "fictional"
+    },
+    {
+      "text": "Królewna Śnieżka",
+      "level": 1,
+      "source": "new",
+      "kind": "fictional",
+      "why": "klaster baśni Grimma/Perraulta = 3 (z Kopciuszkiem i Czerwonym Kapturkiem)"
+    },
+    {
+      "text": "Pinokio",
+      "level": 1,
+      "source": "new",
+      "kind": "fictional"
+    },
+    {
+      "text": "Baba Jaga",
+      "level": 2,
+      "source": "new",
+      "kind": "fictional"
+    },
+    {
+      "text": "Harry Potter",
+      "level": 1,
+      "source": "v1",
+      "kind": "fictional"
+    },
+    {
+      "text": "Batman",
+      "level": 1,
+      "source": "v1",
+      "kind": "fictional"
+    },
+    {
+      "text": "Superman",
+      "level": 2,
+      "source": "v1",
+      "kind": "fictional",
+      "why": "poziom 1→2"
+    },
+    {
+      "text": "Spider-Man",
+      "level": 1,
+      "source": "v1",
+      "kind": "fictional",
+      "why": "jeden z 3 superbohaterów (z Batmanem i Supermanem)"
+    },
+    {
+      "text": "Sherlock Holmes",
+      "level": 2,
+      "source": "new",
+      "kind": "fictional"
+    },
+    {
+      "text": "James Bond",
+      "level": 2,
+      "source": "new",
+      "kind": "fictional"
+    },
+    {
+      "text": "Indiana Jones",
+      "level": 3,
+      "source": "new",
+      "kind": "fictional"
+    },
+    {
+      "text": "Janosik",
+      "level": 3,
+      "source": "new",
+      "kind": "fictional",
+      "why": "postać legendarna z historycznym pierwowzorem, liczona jako fikcyjna"
+    },
+    {
+      "text": "Pan Twardowski",
+      "level": 3,
+      "source": "new",
+      "kind": "fictional"
+    },
+    {
+      "text": "Geralt z Rivii",
+      "level": 3,
+      "source": "new",
+      "kind": "fictional",
+      "why": "50+ zna słabiej, stąd poziom 3"
+    },
+    {
+      "text": "Forrest Gump",
+      "level": 3,
+      "source": "v1",
+      "kind": "fictional"
+    },
+    {
+      "text": "Jaś Fasola",
+      "level": 2,
+      "source": "new",
+      "kind": "fictional"
+    },
+    {
+      "text": "Grinch",
+      "level": 3,
+      "source": "new",
+      "kind": "fictional",
+      "why": "poziom 2→3"
+    },
+    {
+      "text": "Wampir",
+      "level": 1,
+      "source": "new",
+      "kind": "archetype"
+    },
+    {
+      "text": "Jednorożec",
+      "level": 1,
+      "source": "v1",
+      "kind": "archetype"
+    },
+    {
+      "text": "Syrena",
+      "level": 2,
+      "source": "new",
+      "kind": "archetype",
+      "why": "homonim (syrena alarmowa), ale w Postaciach jednoznaczny"
+    },
+    {
+      "text": "Krasnoludek",
+      "level": 1,
+      "source": "new",
+      "kind": "archetype"
+    },
+    {
+      "text": "Wilkołak",
+      "level": 2,
+      "source": "new",
+      "kind": "archetype"
+    },
+    {
+      "text": "Kosmita",
+      "level": 1,
+      "source": "new",
+      "kind": "archetype"
+    },
+    {
+      "text": "Zombie",
+      "level": 2,
+      "source": "new",
+      "kind": "archetype"
+    },
+    {
+      "text": "Wróżka Zębuszka",
+      "level": 2,
+      "source": "new",
+      "kind": "archetype",
+      "why": "na granicy archetypu i postaci nazwanej; liczona jako archetyp"
+    },
+    {
+      "text": "Michael Jackson",
+      "level": 1,
+      "source": "v1",
+      "kind": "real"
+    },
+    {
+      "text": "Freddie Mercury",
+      "level": 2,
+      "source": "new",
+      "kind": "real"
+    },
+    {
+      "text": "Elvis Presley",
+      "level": 2,
+      "source": "v1",
+      "kind": "real"
+    },
+    {
+      "text": "Taylor Swift",
+      "level": 3,
+      "source": "v1",
+      "kind": "real",
+      "why": "luka pokoleniowa po stronie 50+, stąd poziom 3"
+    },
+    {
+      "text": "Maryla Rodowicz",
+      "level": 2,
+      "source": "v1",
+      "kind": "real"
+    },
+    {
+      "text": "Krzysztof Krawczyk",
+      "level": 2,
+      "source": "new",
+      "kind": "real"
+    },
+    {
+      "text": "Dawid Podsiadło",
+      "level": 3,
+      "source": "v1",
+      "kind": "real",
+      "why": "luka pokoleniowa po stronie 50+, stąd poziom 3"
+    },
+    {
+      "text": "Mikołaj Kopernik",
+      "level": 1,
+      "source": "new",
+      "kind": "real"
+    },
+    {
+      "text": "Maria Skłodowska-Curie",
+      "level": 2,
+      "source": "new",
+      "kind": "real",
+      "why": "dokładnie 22 znaki"
+    },
+    {
+      "text": "Fryderyk Chopin",
+      "level": 1,
+      "source": "new",
+      "kind": "real"
+    },
+    {
+      "text": "Napoleon",
+      "level": 2,
+      "source": "new",
+      "kind": "real",
+      "why": "poziom 1→2; research wymienia go jako dozwolonego"
+    },
+    {
+      "text": "Kleopatra",
+      "level": 3,
+      "source": "new",
+      "kind": "real",
+      "why": "poziom 2→3"
+    },
+    {
+      "text": "Albert Einstein",
+      "level": 1,
+      "source": "new",
+      "kind": "real"
+    },
+    {
+      "text": "Leonardo da Vinci",
+      "level": 3,
+      "source": "new",
+      "kind": "real"
+    },
+    {
+      "text": "Adam Mickiewicz",
+      "level": 2,
+      "source": "new",
+      "kind": "real"
+    },
+    {
+      "text": "Krzysztof Kolumb",
+      "level": 2,
+      "source": "new",
+      "kind": "real"
+    },
+    {
+      "text": "Robert Lewandowski",
+      "level": 1,
+      "source": "new",
+      "kind": "real"
+    },
+    {
+      "text": "Adam Małysz",
+      "level": 1,
+      "source": "new",
+      "kind": "real"
+    },
+    {
+      "text": "Iga Świątek",
+      "level": 2,
+      "source": "new",
+      "kind": "real",
+      "why": "znana z tenisa (wieloletnia nr 1); sprawa dopingowa z 2024 to epizod (skażony lek, krótka kara), nie główne skojarzenie"
+    },
+    {
+      "text": "Lionel Messi",
+      "level": 1,
+      "source": "new",
+      "kind": "real"
+    },
+    {
+      "text": "Usain Bolt",
+      "level": 3,
+      "source": "new",
+      "kind": "real",
+      "why": "poziom 2→3"
+    },
+    {
+      "text": "Mariusz Pudzianowski",
+      "level": 2,
+      "source": "new",
+      "kind": "real"
+    },
+    {
+      "text": "Charlie Chaplin",
+      "level": 3,
+      "source": "new",
+      "kind": "real",
+      "why": "17-latek zna słabiej, stąd poziom 3"
+    }
+  ],
+  "rejected": [
+    {
+      "text": "Koziołek Matołek",
+      "reason": "limit podgrupy polskich dobranocek ≤ 3 (zostają Reksio, Bolek i Lolek, Miś Uszatek); 17-latek słabiej zna"
+    },
+    {
+      "text": "Muminki",
+      "reason": "nazwa grupy, poziom 3, słabsza rozpoznawalność; nadmiar bajek TV"
+    },
+    {
+      "text": "Garfield",
+      "reason": "nadmiar kreskówek zwierzęcych; bliskość z Tom i Jerry (kot)"
+    },
+    {
+      "text": "Scooby-Doo",
+      "reason": "nadmiar kreskówek zagranicznych (Myszka Miki, Tom i Jerry, SpongeBob, Homer Simpson)"
+    },
+    {
+      "text": "Mały Książę",
+      "reason": "abstrakcyjne skojarzenia, poziom 3; cięcie do limitu 65"
+    },
+    {
+      "text": "Iron Man",
+      "reason": "4. superbohater (limit ≤ 3) i za bliska para z movies:Avengers"
+    },
+    {
+      "text": "Hans Kloss",
+      "reason": "luka pokoleniowa: 17-latek nie zna „Stawki większej niż życie”"
+    },
+    {
+      "text": "Darth Vader",
+      "reason": "za bliska para z movies:Gwiezdne wojny (miecz świetlny, ciemna strona, maska)"
+    },
+    {
+      "text": "Pirat",
+      "reason": "za bliska para z movies:Piraci z Karaibów; limit archetypów ≤ 15%"
+    },
+    {
+      "text": "Duch",
+      "reason": "klaster potworów ≤ 3 (zostają Wampir, Wilkołak, Zombie); homonim abstrakcyjny; para z movies:Pogromcy duchów"
+    },
+    {
+      "text": "Madonna",
+      "reason": "limit prawdziwych osób; słaba rozpoznawalność wśród 17-latków; imię to też termin religijny"
+    },
+    {
+      "text": "Bob Marley",
+      "reason": "dominujące skojarzenie z marihuaną"
+    },
+    {
+      "text": "Eminem",
+      "reason": "wulgarne teksty; luka pokoleniowa (50+)"
+    },
+    {
+      "text": "Doda",
+      "reason": "część skojarzeń to skandale i spory obyczajowe (zakaz „osób znanych ze skandalu lub sporu”)"
+    },
+    {
+      "text": "Cristiano Ronaldo",
+      "reason": "limit prawdziwych osób; za bliska para z Messim; ciążą na nim spory sądowe"
+    },
+    {
+      "text": "Robert Makłowicz",
+      "reason": "limit prawdziwych osób ≤ 40%; dziś głównie YouTube; poziom 3"
+    },
+    {
+      "text": "Magda Gessler",
+      "reason": "program typu reality (Kuchenne rewolucje), skojarzenia z kłótniami; limit prawdziwych osób"
+    }
+  ],
+  "crossCategory": [
+    {
+      "text": "Smok Wawelski",
+      "other": "poland:Wawel",
+      "decision": "zostają oba, test pary ≤ 2 wspólne (Kraków)"
+    },
+    {
+      "text": "Krecik",
+      "other": "animals:Kret",
+      "decision": "zostają oba (postać z bajki vs zwierzę); do oceny D2"
+    },
+    {
+      "text": "Pszczółka Maja",
+      "other": "animals:Pszczoła",
+      "decision": "zostają oba, różne typy"
+    },
+    {
+      "text": "Adam Małysz",
+      "other": "sports:Skoki narciarskie",
+      "decision": "zostają oba, różne typy (osoba vs dyscyplina)"
+    },
+    {
+      "text": "Robert Lewandowski",
+      "other": "sports:Piłka nożna",
+      "decision": "zostają oba, różne typy"
+    },
+    {
+      "text": "Iga Świątek",
+      "other": "sports:Tenis",
+      "decision": "zostają oba, różne typy"
+    },
+    {
+      "text": "Kleopatra",
+      "other": "world:Egipt, world:Piramidy",
+      "decision": "zostają, różne typy"
+    },
+    {
+      "text": "Darth Vader",
+      "other": "movies:Gwiezdne wojny",
+      "decision": "Darth Vader odrzucony"
+    },
+    {
+      "text": "Iron Man",
+      "other": "movies:Avengers",
+      "decision": "Iron Man odrzucony"
+    },
+    {
+      "text": "Pirat",
+      "other": "movies:Piraci z Karaibów",
+      "decision": "Pirat odrzucony"
+    },
+    {
+      "text": "Wampir",
+      "other": "occasions:Halloween",
+      "decision": "zostają, różne typy (też Wilkołak, Zombie)"
+    }
+  ]
+}

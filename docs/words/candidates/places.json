@@ -1,0 +1,398 @@
+{
+  "id": "places",
+  "name": "Miejsca",
+  "icon": "Drogowskaz",
+  "target": 55,
+  "words": [
+    {
+      "text": "Szkoła",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Szpital",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Kościół",
+      "level": 1,
+      "source": "v1",
+      "note": "miejsce kultu; neutralne jako typ miejsca, ale audytor może chcieć unikać religii"
+    },
+    {
+      "text": "Restauracja",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Kino",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Teatr",
+      "level": 2,
+      "source": "v1"
+    },
+    {
+      "text": "Muzeum",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Biblioteka",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Basen",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Stadion",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Park",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Zoo",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Aquapark",
+      "level": 3,
+      "source": "v1",
+      "note": "bliska para z Basenem (łatwo pomylić); zostawić jedno z dwóch?"
+    },
+    {
+      "text": "Plac zabaw",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Supermarket",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Apteka",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Bank",
+      "level": 2,
+      "source": "v1"
+    },
+    {
+      "text": "Poczta",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Dworzec kolejowy",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Lotnisko",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Stacja benzynowa",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Hotel",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Kemping",
+      "level": 2,
+      "source": "v1"
+    },
+    {
+      "text": "Plaża",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Las",
+      "level": 1,
+      "source": "v1",
+      "note": "szeroka przyroda; łatwo zblefować ogólnikiem"
+    },
+    {
+      "text": "Góry",
+      "level": 1,
+      "source": "v1",
+      "note": "liczba mnoga i bardziej krajobraz niż miejsce; bliskie Polskim klimatom (Tatry), ale to typ"
+    },
+    {
+      "text": "Jaskinia",
+      "level": 2,
+      "source": "v1"
+    },
+    {
+      "text": "Most",
+      "level": 2,
+      "source": "v1"
+    },
+    {
+      "text": "Tunel",
+      "level": 3,
+      "source": "v1"
+    },
+    {
+      "text": "Ratusz",
+      "level": 3,
+      "source": "v1"
+    },
+    {
+      "text": "Urząd",
+      "level": 3,
+      "source": "v1",
+      "note": "dość ogólne (jaki urząd?)"
+    },
+    {
+      "text": "Komisariat",
+      "level": 2,
+      "source": "v1"
+    },
+    {
+      "text": "Remiza strażacka",
+      "level": 2,
+      "source": "v1"
+    },
+    {
+      "text": "Cmentarz",
+      "level": 2,
+      "source": "v1",
+      "note": "poważny klimat; neutralne, ale audytor oceni pasowanie do imprezy"
+    },
+    {
+      "text": "Port",
+      "level": 2,
+      "source": "v1"
+    },
+    {
+      "text": "Kawiarnia",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Klub nocny",
+      "level": 2,
+      "source": "v1",
+      "note": "skojarzenia z alkoholem (zakaz dotyczy Jedzenia, nie Miejsc)"
+    },
+    {
+      "text": "Siłownia",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Lodowisko",
+      "level": 2,
+      "source": "v1"
+    },
+    {
+      "text": "Kręgielnia",
+      "level": 2,
+      "source": "v1"
+    },
+    {
+      "text": "Escape room",
+      "level": 3,
+      "source": "v1",
+      "note": "angielska nazwa, młodszym znana lepiej"
+    },
+    {
+      "text": "Galeria handlowa",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Parking",
+      "level": 2,
+      "source": "v1"
+    },
+    {
+      "text": "Zamek",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Latarnia morska",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Wesołe miasteczko",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Cyrk",
+      "level": 1,
+      "source": "new",
+      "note": "to też przedstawienie, ale jako miejsce (namiot, arena) pasuje"
+    },
+    {
+      "text": "Salon fryzjerski",
+      "level": 2,
+      "source": "new",
+      "note": "kolizja tematyczna z zawodem Fryzjer w Zawodach"
+    },
+    {
+      "text": "Piekarnia",
+      "level": 2,
+      "source": "new",
+      "note": "blisko Jedzenia (pieczywo), ale to typ miejsca"
+    },
+    {
+      "text": "Myjnia samochodowa",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Sauna",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Planetarium",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Drapacz chmur",
+      "level": 2,
+      "source": "new",
+      "note": "bardziej budynek niż miejsce z funkcją"
+    },
+    {
+      "text": "Farma",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Fabryka",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Kopalnia",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Więzienie",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Sąd",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Uniwersytet",
+      "level": 2,
+      "source": "new",
+      "note": "bliskie Szkole; zostawić jedno, jeśli audyt uzna za parę"
+    },
+    {
+      "text": "Gabinet dentystyczny",
+      "level": 2,
+      "source": "new",
+      "note": "kolizja tematyczna z zawodem Dentysta"
+    },
+    {
+      "text": "Pustynia",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Bezludna wyspa",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Wulkan",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Dżungla",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Plac budowy",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Wysypisko śmieci",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Stok narciarski",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Schronisko dla psów",
+      "level": 3,
+      "source": "new",
+      "note": "forma skrócona, by zmieścić się w 22 znakach (Schronisko dla zwierząt = 23)"
+    },
+    {
+      "text": "Strych",
+      "level": 3,
+      "source": "new",
+      "note": "pomieszczenie w domu; granica z kategorią W domu"
+    },
+    {
+      "text": "Stacja kosmiczna",
+      "level": 3,
+      "source": "new",
+      "note": "miejsce, którego nikt nie odwiedził, ale znane z filmów"
+    },
+    {
+      "text": "Nawiedzony dom",
+      "level": 2,
+      "source": "new",
+      "note": "miejsce bardziej z fikcji niż z życia"
+    },
+    {
+      "text": "Przymierzalnia",
+      "level": 3,
+      "source": "new",
+      "note": "związane z ubraniami (poza bazą), ale samo miejsce jest OK"
+    },
+    {
+      "text": "Laboratorium",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Molo",
+      "level": 3,
+      "source": "new",
+      "note": "mocno kojarzone z Sopotem (Polskie klimaty), ale to typ miejsca"
+    }
+  ]
+}

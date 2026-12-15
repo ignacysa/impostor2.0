@@ -1,0 +1,371 @@
+{
+  "id": "jobs",
+  "name": "Zawody",
+  "icon": "Młotek",
+  "target": 50,
+  "words": [
+    {
+      "text": "Lekarz",
+      "level": 1,
+      "source": "v1",
+      "note": "prototyp kategorii"
+    },
+    {
+      "text": "Nauczyciel",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Strażak",
+      "level": 1,
+      "source": "v1",
+      "note": "prototyp kategorii"
+    },
+    {
+      "text": "Pilot",
+      "level": 1,
+      "source": "v1",
+      "note": "homonim (pilot TV), ale kategoria rozstrzyga; pokrewne z Samolotem w Pojazdach"
+    },
+    {
+      "text": "Kucharz",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Policjant",
+      "level": 1,
+      "source": "v1",
+      "note": "prototyp kategorii"
+    },
+    {
+      "text": "Pielęgniarka",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Fryzjer",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Kelner",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Listonosz",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Rolnik",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Piekarz",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Żołnierz",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Aktor",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Mechanik",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Programista",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Dentysta",
+      "level": 1,
+      "source": "v1",
+      "note": "hiponim Lekarza (lekarz dentysta), ale skojarzenia wyraźnie inne; audytor oceni parę"
+    },
+    {
+      "text": "Weterynarz",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Sprzedawca",
+      "level": 1,
+      "source": "v1",
+      "note": "dość ogólne (sklep, kasa); może być łatwe do zblefowania"
+    },
+    {
+      "text": "Kierowca autobusu",
+      "level": 1,
+      "source": "v1",
+      "note": "pokrewne z Autobusem w Pojazdach; zawiera nazwę pojazdu"
+    },
+    {
+      "text": "Hydraulik",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Śmieciarz",
+      "level": 1,
+      "source": "v1",
+      "note": "pokrewne ze Śmieciarką w Pojazdach"
+    },
+    {
+      "text": "Piosenkarz",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Fotograf",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Elektryk",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Sprzątaczka",
+      "level": 1,
+      "source": "new",
+      "note": "forma żeńska jako główna w mowie potocznej"
+    },
+    {
+      "text": "Prawnik",
+      "level": 2,
+      "source": "v1"
+    },
+    {
+      "text": "Architekt",
+      "level": 2,
+      "source": "v1"
+    },
+    {
+      "text": "Dziennikarz",
+      "level": 2,
+      "source": "v1"
+    },
+    {
+      "text": "Bibliotekarz",
+      "level": 2,
+      "source": "v1"
+    },
+    {
+      "text": "Kominiarz",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Kowal",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Rzeźnik",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Stolarz",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Murarz",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Krawiec",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Ogrodnik",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Górnik",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Rybak",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Marynarz",
+      "level": 2,
+      "source": "new",
+      "note": "pokrewne ze Statkiem w Pojazdach"
+    },
+    {
+      "text": "Ratownik wodny",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Stewardesa",
+      "level": 2,
+      "source": "new",
+      "note": "forma żeńska jako główna; pokrewne z Pilotem (klaster lotniczy)"
+    },
+    {
+      "text": "Kurier",
+      "level": 2,
+      "source": "new",
+      "note": "bliski Listonoszowi (paczki, dzwonek do drzwi); test pary"
+    },
+    {
+      "text": "Detektyw",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Sędzia",
+      "level": 2,
+      "source": "new",
+      "note": "dwuznaczne w tej kategorii: sędzia sądowy albo sportowy (oba to zawody)"
+    },
+    {
+      "text": "Astronauta",
+      "level": 2,
+      "source": "new",
+      "note": "pokrewne z Rakietą w Pojazdach"
+    },
+    {
+      "text": "Barman",
+      "level": 2,
+      "source": "new",
+      "note": "kontekst alkoholu (decyzja: bez alkoholu dotyczy Jedzenia); do oceny"
+    },
+    {
+      "text": "Tancerz",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Pisarz",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Modelka",
+      "level": 2,
+      "source": "new",
+      "note": "forma żeńska jako główna"
+    },
+    {
+      "text": "Pogodynka",
+      "level": 2,
+      "source": "new",
+      "note": "potoczna, żeńska forma (prezenter pogody); bardzo obrazowa"
+    },
+    {
+      "text": "Woźny",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Sekretarka",
+      "level": 2,
+      "source": "new",
+      "note": "forma żeńska jako główna"
+    },
+    {
+      "text": "Reżyser",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Psycholog",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Archeolog",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Pszczelarz",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Leśniczy",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Drwal",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Kaskader",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Magik",
+      "level": 3,
+      "source": "new",
+      "note": "czy to zawód, czy już rola z Postaci? iluzjonista występujący zarobkowo"
+    },
+    {
+      "text": "Tatuażysta",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Księgowy",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Zegarmistrz",
+      "level": 3,
+      "source": "new",
+      "note": "zawód zanikający; 17-latek może mieć mniej skojarzeń"
+    },
+    {
+      "text": "Maszynista",
+      "level": 3,
+      "source": "new",
+      "note": "łatwo pomylić z Kierowcą autobusu i Pilotem"
+    },
+    {
+      "text": "Szewc",
+      "level": 3,
+      "source": "new",
+      "note": "zawód zanikający; skojarzenia też z Szewczykiem Dratewką"
+    },
+    {
+      "text": "Farmaceuta",
+      "level": 3,
+      "source": "new",
+      "note": "łatwo pomylić z Lekarzem"
+    },
+    {
+      "text": "Ochroniarz",
+      "level": 3,
+      "source": "new"
+    }
+  ]
+}

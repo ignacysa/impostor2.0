@@ -1,0 +1,419 @@
+{
+  "id": "sports",
+  "name": "Sport",
+  "icon": "Piłka",
+  "target": 50,
+  "words": [
+    {
+      "text": "Piłka nożna",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Koszykówka",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Siatkówka",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Tenis",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Ping-pong",
+      "level": 1,
+      "source": "v1",
+      "was": "Tenis stołowy",
+      "why": "nazwa potoczna; usuwa wspólne słowo z Tenisem"
+    },
+    {
+      "text": "Piłka ręczna",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Pływanie",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Boks",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Kolarstwo",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Bieganie",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Skoki narciarskie",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Narciarstwo",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Hokej",
+      "level": 1,
+      "source": "new",
+      "why": "domyślnie hokej na lodzie"
+    },
+    {
+      "text": "Karate",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Golf",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Bilard",
+      "level": 1,
+      "source": "new",
+      "why": "dyscyplina z zawodowymi rozgrywkami (snooker w TV); klaster rekreacyjny 3"
+    },
+    {
+      "text": "Formuła 1",
+      "level": 1,
+      "source": "new",
+      "why": "nazwa serii, ale w mowie potocznej to nazwa dyscypliny; zamiast Rajdów samochodowych"
+    },
+    {
+      "text": "Żużel",
+      "level": 2,
+      "source": "new",
+      "why": "poziom 1→2: bardzo polski, ale dla części graczy rzadziej oglądany"
+    },
+    {
+      "text": "Wspinaczka",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Badminton",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Nurkowanie",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Gimnastyka",
+      "level": 2,
+      "source": "v1",
+      "why": "poziom 1→2: kilka konkurencji pod jedną nazwą, mniej jednego obrazu"
+    },
+    {
+      "text": "Surfing",
+      "level": 2,
+      "source": "new",
+      "why": "poziom 1→2"
+    },
+    {
+      "text": "Snowboard",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Łucznictwo",
+      "level": 2,
+      "source": "v1",
+      "why": "poziom 1→2"
+    },
+    {
+      "text": "Jeździectwo",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Łyżwiarstwo figurowe",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Zapasy",
+      "level": 3,
+      "source": "new",
+      "why": "poziom 2→3: skojarzenia dzielone z Sumo, rzadko oglądane"
+    },
+    {
+      "text": "Sumo",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Szermierka",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Podnoszenie ciężarów",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Baseball",
+      "level": 3,
+      "source": "new",
+      "why": "poziom 2→3: zasady słabo znane w Polsce, skojarzenia filmowe"
+    },
+    {
+      "text": "Futbol amerykański",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Kajakarstwo",
+      "level": 2,
+      "source": "new",
+      "why": "zostaje; Kajak w Pojazdach odrzucony (wspólny rdzeń, Sport ma pierwszeństwo)"
+    },
+    {
+      "text": "Żeglarstwo",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Skoki do wody",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Piłka wodna",
+      "level": 3,
+      "source": "new",
+      "why": "poziom 2→3: mało oglądana, skojarzenia dzielone z Pływaniem"
+    },
+    {
+      "text": "Rzut młotem",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Skok o tyczce",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Skok w dal",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Biathlon",
+      "level": 3,
+      "source": "new",
+      "why": "poziom 2→3: skojarzenia dzielone z Narciarstwem"
+    },
+    {
+      "text": "Spadochroniarstwo",
+      "level": 2,
+      "source": "v1"
+    },
+    {
+      "text": "Rzutki",
+      "level": 2,
+      "source": "new",
+      "why": "dart z zawodowymi rozgrywkami w TV; klaster rekreacyjny 3"
+    },
+    {
+      "text": "Paintball",
+      "level": 2,
+      "source": "new",
+      "why": "rekreacja z ligami; zostaje w klastrze rekreacyjnym (Bilard, Rzutki, Paintball)"
+    },
+    {
+      "text": "Curling",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Bobsleje",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Motocross",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Triathlon",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Parkour",
+      "level": 3,
+      "source": "new",
+      "why": "test 17/50 na granicy, stąd poziom 3"
+    },
+    {
+      "text": "Nordic walking",
+      "level": 2,
+      "source": "audit",
+      "why": "uzupełnienie do celu 50; ponadpokoleniowe, obrazowe (kijki, park), są zawody; granica z rekreacją jak Bilard"
+    }
+  ],
+  "rejected": [
+    {
+      "text": "Kręgle",
+      "reason": "rekreacja (rezerwa Hobby i zabawy); niemal tożsame z Kręgielnią w Miejscach (wspólny rdzeń); klaster gier rekreacyjnych ≤ 3 (Bilard, Rzutki, Paintball)"
+    },
+    {
+      "text": "Judo",
+      "reason": "bliska para z Karate (kimono, pas, mata, Japonia)"
+    },
+    {
+      "text": "MMA",
+      "reason": "bliskie Boksowi (rękawice, walka, nokaut); wizerunek gal freak fight; klaster sportów walki ograniczony"
+    },
+    {
+      "text": "Kulturystyka",
+      "reason": "bliska para z Podnoszeniem ciężarów; granica z ćwiczeniami i Siłownią (Miejsca), ≥ 3 wspólne skojarzenia z Siłownią"
+    },
+    {
+      "text": "Rugby",
+      "reason": "bliska para z Futbolem amerykańskim (jajowata piłka, szarże, przyłożenie); zostaje futbol, lepiej znany z TV i filmów"
+    },
+    {
+      "text": "Rajdy samochodowe",
+      "reason": "bliska para z Formułą 1 (samochód, kierowca, kask, Kubica); zostaje F1"
+    },
+    {
+      "text": "Biegi narciarskie",
+      "reason": "bliska para z Biathlonem i Narciarstwem; klaster narciarski ograniczony do 3"
+    },
+    {
+      "text": "Taniec towarzyski",
+      "reason": "w potocznym odbiorze taniec/hobby, nie dyscyplina; wspólny rdzeń z Tancerzem w Zawodach"
+    },
+    {
+      "text": "Saneczkarstwo",
+      "reason": "bliska para z Bobslejami (tor lodowy, sanki, kask)"
+    },
+    {
+      "text": "Rzut dyskiem",
+      "reason": "bliska para z Rzutem młotem; klaster lekkoatletyczny ograniczony do 3"
+    },
+    {
+      "text": "Chód sportowy",
+      "reason": "klaster lekkoatletyczny > 3; słabo znany poza starszymi (Korzeniowski)"
+    },
+    {
+      "text": "Strzelectwo",
+      "reason": "bliskie Łucznictwu i Biathlonowi (tarcza, celowanie); broń palna nie pasuje do lekkiego klimatu"
+    },
+    {
+      "text": "E-sport",
+      "reason": "granica z grami wideo (rezerwa Internet i technologia); test 50-latka słaby"
+    },
+    {
+      "text": "Wioślarstwo",
+      "reason": "bliska para z Kajakarstwem (wiosło, łódź, regaty, jezioro)"
+    },
+    {
+      "text": "Squash",
+      "reason": "bliski Tenisowi; klaster rakietowy > 3; słabo znany"
+    },
+    {
+      "text": "Krykiet",
+      "reason": "zasad w Polsce nikt nie zna, weto A=2 i C=2; bliski Baseballowi"
+    }
+  ],
+  "crossCategory": [
+    {
+      "text": "Kolarstwo",
+      "other": "vehicles:Rower",
+      "decision": "zostaje: przykład dozwolonej pary z A1 pkt 5"
+    },
+    {
+      "text": "Kajakarstwo",
+      "other": "vehicles:Kajak",
+      "decision": "wspólny rdzeń: Kajakarstwo zostaje (Sport przed Pojazdami), Kajak odrzucony"
+    },
+    {
+      "text": "Żeglarstwo",
+      "other": "vehicles:Jacht",
+      "decision": "zostaje: dyscyplina vs pojazd, bez wspólnego rdzenia"
+    },
+    {
+      "text": "Narciarstwo",
+      "other": "places:Stok narciarski",
+      "decision": "Narciarstwo zostaje (Sport przed Miejscami); Stok narciarski ma wspólny rdzeń i ≥ 3 wspólne skojarzenia – do usunięcia przez D2"
+    },
+    {
+      "text": "Kręgle",
+      "other": "places:Kręgielnia",
+      "decision": "Kręgle odrzucone; Kręgielnia może zostać w Miejscach"
+    },
+    {
+      "text": "Podnoszenie ciężarów",
+      "other": "places:Siłownia; characters:Mariusz Pudzianowski",
+      "decision": "zostaje; Kulturystyka (bliższa Siłowni) odrzucona"
+    },
+    {
+      "text": "Pływanie",
+      "other": "places:Basen, Aquapark",
+      "decision": "zostaje, bez wspólnego rdzenia"
+    },
+    {
+      "text": "Łyżwiarstwo figurowe",
+      "other": "places:Lodowisko",
+      "decision": "zostaje, bez wspólnego rdzenia"
+    },
+    {
+      "text": "Skoki narciarskie",
+      "other": "characters:Adam Małysz",
+      "decision": "zostaje: dyscyplina vs osoba"
+    },
+    {
+      "text": "Tenis",
+      "other": "characters:Iga Świątek",
+      "decision": "zostaje: dyscyplina vs osoba"
+    },
+    {
+      "text": "Piłka nożna",
+      "other": "characters:Robert Lewandowski, Lionel Messi, Cristiano Ronaldo; occasions:Mundial",
+      "decision": "zostaje: dyscyplina vs osoba/wydarzenie"
+    },
+    {
+      "text": "Bieganie",
+      "other": "characters:Usain Bolt; occasions:Olimpiada",
+      "decision": "zostaje"
+    },
+    {
+      "text": "Jeździectwo",
+      "other": "animals:Koń",
+      "decision": "zostaje"
+    },
+    {
+      "text": "Formuła 1",
+      "other": "vehicles:Gokart, Samochód",
+      "decision": "zostaje"
+    },
+    {
+      "text": "Bobsleje",
+      "other": "vehicles:Sanie",
+      "decision": "zostaje, ≤ 2 wspólne skojarzenia"
+    }
+  ]
+}

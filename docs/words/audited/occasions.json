@@ -1,0 +1,357 @@
+{
+  "id": "occasions",
+  "name": "Okazje i święta",
+  "icon": "Tort ze świeczkami",
+  "target": 45,
+  "words": [
+    {
+      "text": "Wigilia",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Sylwester",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Wielkanoc",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Śmigus-dyngus",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Tłusty czwartek",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Andrzejki",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Mikołajki",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Walentynki",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Halloween",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Dzień Matki",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Dzień Dziecka",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Dzień Kobiet",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Prima aprilis",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Noc Kupały",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Pierwszy dzień wiosny",
+      "level": 2,
+      "source": "new",
+      "why": "nie liczy się do limitu „Dzień X” (Marzanna, wagary); 3 hasła z „Dzień X”: Matki, Dziecka, Kobiet"
+    },
+    {
+      "text": "Black Friday",
+      "level": 3,
+      "source": "new",
+      "why": "anglicyzm, ale dziś znany też 50+ z reklam; poziom 3"
+    },
+    {
+      "text": "Chiński Nowy Rok",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Majówka",
+      "level": 2,
+      "source": "new",
+      "why": "poziom 1→2; „odbywa się”, więc Okazje, nie Polskie klimaty"
+    },
+    {
+      "text": "Osiemnastka",
+      "level": 1,
+      "source": "new",
+      "why": "zamiast „Urodzin” (bliska para); z Imieninami test pary OK"
+    },
+    {
+      "text": "Imieniny",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Wesele",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Chrzciny",
+      "level": 2,
+      "source": "new",
+      "why": "obrzęd religijny jako zwyczaj rodzinny (dozwolony wg 2.1)"
+    },
+    {
+      "text": "Komunia",
+      "level": 1,
+      "source": "new",
+      "why": "obrzęd religijny jako zwyczaj rodzinny (wprost dozwolony w 2.1)"
+    },
+    {
+      "text": "Studniówka",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Parapetówka",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Zaręczyny",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Złote gody",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Matura",
+      "level": 2,
+      "source": "new",
+      "why": "egzamin, ale ogólnopolskie wydarzenie, które „się odbywa” (2.2); para ze Studniówką ≤ 2 wspólne"
+    },
+    {
+      "text": "Pierwszy dzień szkoły",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Randka",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Piżama party",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Zjazd klasowy",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Piknik",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Festyn",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Dożynki",
+      "level": 3,
+      "source": "new",
+      "why": "poziom 2→3; 17-latek z miasta zna słabiej"
+    },
+    {
+      "text": "Jarmark świąteczny",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Kulig",
+      "level": 2,
+      "source": "new",
+      "why": "kolizja z poland:Kulig, wg 2.2 zostaje w Okazjach"
+    },
+    {
+      "text": "Ognisko",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Kolonie",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Ferie",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Mundial",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Olimpiada",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Eurowizja",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Gala Oscarów",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Noc Muzeów",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Bal przebierańców",
+      "level": 2,
+      "source": "new",
+      "why": "z Halloween ≤ 2 wspólne skojarzenia (przebrania)"
+    }
+  ],
+  "rejected": [
+    {
+      "text": "Dzień Babci",
+      "reason": "limit „Dzień X” ≤ 3; za bliska para z Dniem Matki"
+    },
+    {
+      "text": "Dzień Chłopaka",
+      "reason": "limit „Dzień X” ≤ 3; para z Dniem Kobiet"
+    },
+    {
+      "text": "Wszystkich Świętych",
+      "reason": "święto religijne z klimatem żałoby (cmentarz, groby); psuje lekki klimat gry, blisko zakazu pogrzebów; para z places:Cmentarz"
+    },
+    {
+      "text": "Trzech Króli",
+      "reason": "święto religijne, skojarzenia głównie religijne (Mędrcy, orszak, kreda K+M+B); zakaz religii jako tematu"
+    },
+    {
+      "text": "Dzień Nauczyciela",
+      "reason": "limit „Dzień X” ≤ 3; klaster szkolny"
+    },
+    {
+      "text": "Święto Niepodległości",
+      "reason": "święto państwowe z silnymi skojarzeniami politycznymi (marsze); zakaz polityki"
+    },
+    {
+      "text": "Wieczór kawalerski",
+      "reason": "skojarzenia z alkoholem i treściami 18+"
+    },
+    {
+      "text": "Baby shower",
+      "reason": "anglicyzm, świeży zwyczaj; luka pokoleniowa (50+)"
+    },
+    {
+      "text": "Obrona dyplomu",
+      "reason": "egzamin, nie okazja; 17-latek nie zna z doświadczenia; klaster szkolny"
+    },
+    {
+      "text": "Wywiadówka",
+      "reason": "zebranie, nie okazja; klaster szkolny"
+    },
+    {
+      "text": "Domówka",
+      "reason": "za bliska para z Parapetówką (impreza w mieszkaniu, znajomi, muzyka); skojarzenia z alkoholem"
+    },
+    {
+      "text": "Zielona szkoła",
+      "reason": "za bliska para z Koloniami (wyjazd klasy, opiekun, nocleg)"
+    },
+    {
+      "text": "Wakacje",
+      "reason": "prototyp i okres, nie okazja; bliskość z Feriami i Koloniami"
+    },
+    {
+      "text": "Juwenalia",
+      "reason": "skojarzenia z alkoholem; 50+ słabo zna"
+    },
+    {
+      "text": "Festiwal w Opolu",
+      "reason": "skojarzenia polityczne (spory wokół TVP); luka pokoleniowa"
+    }
+  ],
+  "crossCategory": [
+    {
+      "text": "Kulig",
+      "other": "poland:Kulig",
+      "decision": "zostaje w Okazjach (2.2: Okazje przed Polskimi klimatami); D2 usuwa z poland"
+    },
+    {
+      "text": "Kulig",
+      "other": "vehicles:Sanie",
+      "decision": "zostają oba (wydarzenie vs pojazd), ale wspólne skojarzenia (sanie, konie, śnieg) bliskie 3; do oceny D2"
+    },
+    {
+      "text": "Tłusty czwartek",
+      "other": "food:Pączek",
+      "decision": "zostają oba, test pary ≤ 2 wspólne"
+    },
+    {
+      "text": "Mundial",
+      "other": "sports:Piłka nożna",
+      "decision": "zostają oba, różne typy (impreza vs dyscyplina)"
+    },
+    {
+      "text": "Olimpiada",
+      "other": "sports (dyscypliny)",
+      "decision": "zostaje, różne typy"
+    },
+    {
+      "text": "Gala Oscarów",
+      "other": "world:Hollywood",
+      "decision": "zostają oba, test pary ≤ 2 wspólne"
+    },
+    {
+      "text": "Noc Muzeów",
+      "other": "places:Muzeum",
+      "decision": "zostają oba, test pary ≤ 2 wspólne"
+    },
+    {
+      "text": "Halloween",
+      "other": "food:Dynia",
+      "decision": "zostają oba, różne typy"
+    },
+    {
+      "text": "Pierwszy dzień szkoły",
+      "other": "places:Szkoła",
+      "decision": "zostają oba, różne typy (też Studniówka, Matura)"
+    }
+  ]
+}

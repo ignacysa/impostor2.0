@@ -1,0 +1,362 @@
+{
+  "id": "home",
+  "name": "W domu",
+  "icon": "Stary klucz",
+  "target": 50,
+  "words": [
+    {
+      "text": "Krzesło",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Stół",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Lampa",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Telefon",
+      "level": 1,
+      "source": "v1",
+      "note": "elektronika; przy dodaniu kategorii Internet i technologia do przeniesienia"
+    },
+    {
+      "text": "Komputer",
+      "level": 1,
+      "source": "v1",
+      "note": "klaster komputerowy 1/2"
+    },
+    {
+      "text": "Klawiatura",
+      "level": 2,
+      "source": "v1",
+      "note": "klaster komputerowy 2/2"
+    },
+    {
+      "text": "Zeszyt",
+      "level": 2,
+      "source": "v1"
+    },
+    {
+      "text": "Długopis",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Poduszka",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Koc",
+      "level": 2,
+      "source": "v1"
+    },
+    {
+      "text": "Łóżko",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Szafa",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Lustro",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Zegar",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Dywan",
+      "level": 2,
+      "source": "v1"
+    },
+    {
+      "text": "Zasłona",
+      "level": 2,
+      "source": "v1"
+    },
+    {
+      "text": "Doniczka",
+      "level": 3,
+      "source": "v1"
+    },
+    {
+      "text": "Telewizor",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Słuchawki",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Głośnik",
+      "level": 2,
+      "source": "v1"
+    },
+    {
+      "text": "Mikrofon",
+      "level": 3,
+      "source": "v1",
+      "note": "słabo „domowy”; raczej scena/karaoke"
+    },
+    {
+      "text": "Ładowarka",
+      "level": 2,
+      "source": "v1"
+    },
+    {
+      "text": "Pendrive",
+      "level": 3,
+      "source": "v1",
+      "note": "elektronika: klaster już duży, kandydat do odsiewu"
+    },
+    {
+      "text": "Powerbank",
+      "level": 3,
+      "source": "v1",
+      "note": "elektronika: bliskie Ładowarka; 50+ może słabiej znać"
+    },
+    {
+      "text": "Klucze",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Portfel",
+      "level": 2,
+      "source": "v1"
+    },
+    {
+      "text": "Okulary",
+      "level": 2,
+      "source": "v1",
+      "note": "akcesorium, nie ubranie; do potwierdzenia granicy"
+    },
+    {
+      "text": "Parasol",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Torba",
+      "level": 3,
+      "source": "v1",
+      "note": "dość ogólne"
+    },
+    {
+      "text": "Walizka",
+      "level": 2,
+      "source": "v1"
+    },
+    {
+      "text": "Szczoteczka do zębów",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Grzebień",
+      "level": 2,
+      "source": "v1"
+    },
+    {
+      "text": "Ręcznik",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Mydło",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Lodówka",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Mikrofalówka",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Czajnik",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Pralka",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Zmywarka",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Odkurzacz",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Żelazko",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Toster",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Piekarnik",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Patelnia",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Kubek",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Durszlak",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Tarka",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Wanna",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Papier toaletowy",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Suszarka do włosów",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Maszynka do golenia",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Kanapa",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Fotel",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Biurko",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Wieszak",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Śrubokręt",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Wiertarka",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Drabina",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Latarka",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Nożyczki",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Taśma klejąca",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Miotła",
+      "level": 2,
+      "source": "new",
+      "note": "skojarzenie z czarownicą (Postacie)"
+    },
+    {
+      "text": "Kosz na śmieci",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Kaloryfer",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Wentylator",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Żarówka",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Świeczka",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Apteczka",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Wazon",
+      "level": 3,
+      "source": "new"
+    }
+  ]
+}

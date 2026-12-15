@@ -1,0 +1,388 @@
+{
+  "id": "home",
+  "name": "W domu",
+  "icon": "Stary klucz",
+  "target": 50,
+  "words": [
+    {
+      "text": "Krzesło",
+      "level": 2,
+      "source": "v1",
+      "why": "poziom 1→2: skojarzenia dzielone ze Stołem i Biurkiem"
+    },
+    {
+      "text": "Stół",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Lampa",
+      "level": 2,
+      "source": "v1",
+      "why": "poziom 1→2: skojarzenia dzielone z Latarką i Świeczką (światło)"
+    },
+    {
+      "text": "Telefon",
+      "level": 1,
+      "source": "v1",
+      "why": "elektronika; przy dodaniu kategorii Internet i technologia do przeniesienia"
+    },
+    {
+      "text": "Komputer",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Zeszyt",
+      "level": 2,
+      "source": "v1"
+    },
+    {
+      "text": "Długopis",
+      "level": 2,
+      "source": "v1",
+      "why": "poziom 1→2: skojarzenia dzielone z Zeszytem (szkoła, pisanie)"
+    },
+    {
+      "text": "Poduszka",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Koc",
+      "level": 2,
+      "source": "v1"
+    },
+    {
+      "text": "Łóżko",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Szafa",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Lustro",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Zegar",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Zasłona",
+      "level": 3,
+      "source": "v1",
+      "why": "poziom 2→3: mało wyróżniających skojarzeń (okno, karnisz)"
+    },
+    {
+      "text": "Telewizor",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Słuchawki",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Ładowarka",
+      "level": 2,
+      "source": "v1"
+    },
+    {
+      "text": "Portfel",
+      "level": 2,
+      "source": "v1"
+    },
+    {
+      "text": "Okulary",
+      "level": 2,
+      "source": "v1",
+      "why": "akcesorium, nie ubranie: mieści się w „rzeczach codziennego użytku”"
+    },
+    {
+      "text": "Parasol",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Walizka",
+      "level": 2,
+      "source": "v1"
+    },
+    {
+      "text": "Szczoteczka do zębów",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Ręcznik",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Mydło",
+      "level": 2,
+      "source": "v1",
+      "why": "poziom 1→2: skojarzenia dzielone z Ręcznikiem i Wanną (mycie, łazienka)"
+    },
+    {
+      "text": "Lodówka",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Mikrofalówka",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Czajnik",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Pralka",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Odkurzacz",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Żelazko",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Piekarnik",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Patelnia",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Kubek",
+      "level": 2,
+      "source": "new",
+      "why": "poziom 1→2: skojarzenia dzielone z Czajnikiem (herbata, kawa)"
+    },
+    {
+      "text": "Durszlak",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Tarka",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Wanna",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Papier toaletowy",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Suszarka do włosów",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Maszynka do golenia",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Kanapa",
+      "level": 2,
+      "source": "new",
+      "why": "poziom 1→2: skojarzenia dzielone z Łóżkiem i Telewizorem"
+    },
+    {
+      "text": "Biurko",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Wieszak",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Wiertarka",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Drabina",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Latarka",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Nożyczki",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Taśma klejąca",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Miotła",
+      "level": 2,
+      "source": "new",
+      "why": "skojarzenie z czarownicą to dobry blef, nie kolizja (brak Czarownicy w Postaciach)"
+    },
+    {
+      "text": "Kosz na śmieci",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Kaloryfer",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Świeczka",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Apteczka",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Wazon",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Klucze",
+      "level": 1,
+      "source": "v1",
+      "why": "przywrócone decyzją właściciela 2026-12-15; ikona kategorii do zmiany"
+    }
+  ],
+  "rejected": [
+    {
+      "text": "Klawiatura",
+      "reason": "klaster komputerowy (para z Komputerem); zostaje Komputer"
+    },
+    {
+      "text": "Dywan",
+      "reason": "bliska para z hasłem Dywan na ścianie (poland), które ma pierwszeństwo; trzepanie, wzór"
+    },
+    {
+      "text": "Doniczka",
+      "reason": "bliska para z Wazonem (kwiaty, woda, parapet); kategoria wyklucza rośliny"
+    },
+    {
+      "text": "Głośnik",
+      "reason": "bliska para ze Słuchawkami (muzyka, bluetooth, dźwięk); klaster elektroniki"
+    },
+    {
+      "text": "Mikrofon",
+      "reason": "słabo „domowy” (scena, karaoke); klaster elektroniki"
+    },
+    {
+      "text": "Pendrive",
+      "reason": "klaster elektroniki; niski poziom domowości, część 50+ słabiej zna"
+    },
+    {
+      "text": "Powerbank",
+      "reason": "klaster elektroniki; bliska para z Ładowarką, 50+ słabiej zna"
+    },
+    {
+      "text": "Torba",
+      "reason": "za ogólne (torebka, reklamówka, torba na zakupy); bliskie Walizce"
+    },
+    {
+      "text": "Grzebień",
+      "reason": "bliska para z Suszarką do włosów (włosy, fryzura, łazienka)"
+    },
+    {
+      "text": "Zmywarka",
+      "reason": "nadmiar AGD; bliska para z Pralką (woda, program, kapsułki)"
+    },
+    {
+      "text": "Toster",
+      "reason": "nadmiar AGD kuchennego (śniadanie, jak Czajnik)"
+    },
+    {
+      "text": "Fotel",
+      "reason": "bliska para z Kanapą (siedzenie, salon, telewizor); nadmiar mebli"
+    },
+    {
+      "text": "Śrubokręt",
+      "reason": "bliska para z Wiertarką (majsterkowanie, śrubki, remont); zostaje Wiertarka"
+    },
+    {
+      "text": "Wentylator",
+      "reason": "nadmiar urządzeń elektrycznych; mniej skojarzeń (lato, wiatr)"
+    },
+    {
+      "text": "Żarówka",
+      "reason": "bliska para z Lampą (światło, prąd, włącznik); to też ikona rezerwowej kategorii Internet i technologia"
+    }
+  ],
+  "crossCategory": [
+    {
+      "text": "Pralka",
+      "other": "poland:Pralka Frania",
+      "decision": "zostaje (podstawowe AGD); do D2: bliska para, rozważyć, czy Pralka Frania nie jest za blisko"
+    },
+    {
+      "text": "Dywan",
+      "other": "poland:Dywan na ścianie",
+      "decision": "Dywan odrzucony (pierwszeństwo Polskich klimatów)"
+    },
+    {
+      "text": "Szafa",
+      "other": "poland:Meblościanka",
+      "decision": "zostaje: różne skojarzenia (PRL, kryształy)"
+    },
+    {
+      "text": "Apteczka",
+      "other": "places:Apteka",
+      "decision": "zostaje: różne rzeczy (plastry, samochód vs recepta, farmaceuta)"
+    },
+    {
+      "text": "Kosz na śmieci",
+      "other": "places:Wysypisko śmieci, jobs:Śmieciarz, vehicles:Śmieciarka",
+      "decision": "zostaje: różne rzeczy"
+    },
+    {
+      "text": "Latarka",
+      "other": "places:Latarnia morska",
+      "decision": "zostaje: różne rzeczy"
+    },
+    {
+      "text": "Telewizor",
+      "other": "poland:Dobranocka",
+      "decision": "zostaje: różne rzeczy"
+    }
+  ]
+}

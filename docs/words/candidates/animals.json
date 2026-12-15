@@ -1,0 +1,387 @@
+{
+  "id": "animals",
+  "name": "Zwierzęta",
+  "icon": "Głowa lisa",
+  "target": 55,
+  "words": [
+    {
+      "text": "Papuga",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Kot",
+      "level": 1,
+      "source": "v1",
+      "note": "prototyp kategorii"
+    },
+    {
+      "text": "Pies",
+      "level": 1,
+      "source": "v1",
+      "note": "prototyp kategorii"
+    },
+    {
+      "text": "Słoń",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Delfin",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Orzeł",
+      "level": 2,
+      "source": "v1"
+    },
+    {
+      "text": "Lew",
+      "level": 1,
+      "source": "v1",
+      "note": "duże koty 1/3"
+    },
+    {
+      "text": "Pingwin",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Koala",
+      "level": 2,
+      "source": "v1"
+    },
+    {
+      "text": "Ślimak",
+      "level": 2,
+      "source": "v1"
+    },
+    {
+      "text": "Żyrafa",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Zebra",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Hipopotam",
+      "level": 2,
+      "source": "v1"
+    },
+    {
+      "text": "Nosorożec",
+      "level": 2,
+      "source": "v1"
+    },
+    {
+      "text": "Kangur",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Panda",
+      "level": 2,
+      "source": "v1"
+    },
+    {
+      "text": "Niedźwiedź",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Wilk",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Lis",
+      "level": 1,
+      "source": "v1",
+      "note": "ikona kategorii to głowa lisa"
+    },
+    {
+      "text": "Królik",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Chomik",
+      "level": 2,
+      "source": "v1"
+    },
+    {
+      "text": "Żółw",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Krokodyl",
+      "level": 2,
+      "source": "v1"
+    },
+    {
+      "text": "Rekin",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Krowa",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Koń",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Świnia",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Owca",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Kura",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Indyk",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Osioł",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Złota rybka",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Jeż",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Żubr",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Dzik",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Jeleń",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Wiewiórka",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Bóbr",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Kret",
+      "level": 2,
+      "source": "new",
+      "note": "silne skojarzenie z Krecikiem (Postacie)"
+    },
+    {
+      "text": "Nietoperz",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Żaba",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Wąż",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Łoś",
+      "level": 3,
+      "source": "new",
+      "note": "łatwo pomylić z Jeleniem"
+    },
+    {
+      "text": "Bocian",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Sowa",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Mewa",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Struś",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Paw",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Wróbel",
+      "level": 3,
+      "source": "new",
+      "note": "mało cech wyróżniających; ptaków jest już sporo (limit podgrupy)"
+    },
+    {
+      "text": "Pszczoła",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Mrówka",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Motyl",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Biedronka",
+      "level": 1,
+      "source": "new",
+      "note": "homonim ze sklepem; w Zwierzętach rozstrzyga kategoria"
+    },
+    {
+      "text": "Komar",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Pająk",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Konik polny",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Kleszcz",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Dżdżownica",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Wieloryb",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Ośmiornica",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Meduza",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Krab",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Foka",
+      "level": 2,
+      "source": "new",
+      "note": "bliskie Mors"
+    },
+    {
+      "text": "Mors",
+      "level": 3,
+      "source": "new",
+      "note": "bliskie Foka; zostawić jedno"
+    },
+    {
+      "text": "Szczupak",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Tygrys",
+      "level": 1,
+      "source": "new",
+      "note": "duże koty 2/3"
+    },
+    {
+      "text": "Gepard",
+      "level": 3,
+      "source": "new",
+      "note": "duże koty 3/3; łatwo pomylić z Lwem i Tygrysem"
+    },
+    {
+      "text": "Wielbłąd",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Małpa",
+      "level": 1,
+      "source": "new",
+      "note": "poziom ogólności: rodzina zwierząt, ale w mowie potocznej to „poziom podstawowy”"
+    },
+    {
+      "text": "Kameleon",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Leniwiec",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Surykatka",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Renifer",
+      "level": 2,
+      "source": "new",
+      "note": "skojarzenie ze świętami (Mikołaj)"
+    }
+  ]
+}

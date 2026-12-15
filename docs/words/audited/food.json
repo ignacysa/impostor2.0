@@ -1,0 +1,459 @@
+{
+  "id": "food",
+  "name": "Jedzenie i picie",
+  "icon": "Bochenek chleba",
+  "target": 60,
+  "words": [
+    {
+      "text": "Pizza",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Sushi",
+      "level": 3,
+      "source": "v1",
+      "why": "poziom 2→3: rubryka A1 podaje Sushi jako trudne dla części graczy 50+"
+    },
+    {
+      "text": "Hamburger",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Spaghetti",
+      "level": 2,
+      "source": "v1",
+      "why": "poziom 1→2: skojarzenia dzielone z Pizzą (Włochy)"
+    },
+    {
+      "text": "Lody",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Pierogi",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Kebab",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Arbuz",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Brokuł",
+      "level": 2,
+      "source": "v1"
+    },
+    {
+      "text": "Pomidorowa",
+      "level": 2,
+      "source": "v1",
+      "why": "poziom 1→2: skojarzenia dzielone z Rosołem (zupa, niedzielny obiad, makaron)"
+    },
+    {
+      "text": "Cola",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Herbata",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Kawa",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Kompot",
+      "level": 2,
+      "source": "v1"
+    },
+    {
+      "text": "Miód",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Cynamon",
+      "level": 3,
+      "source": "v1"
+    },
+    {
+      "text": "Szarlotka",
+      "level": 2,
+      "source": "v1"
+    },
+    {
+      "text": "Popcorn",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Rosół",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Żurek",
+      "level": 2,
+      "source": "v1"
+    },
+    {
+      "text": "Bigos",
+      "level": 2,
+      "source": "v1"
+    },
+    {
+      "text": "Schabowy",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Naleśniki",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Pączek",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Truskawka",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Gołąbki",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Placki ziemniaczane",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Oscypek",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Kaszanka",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Fasolka po bretońsku",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Kluski śląskie",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Sałatka jarzynowa",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Gulasz",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Zapiekanka",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Smalec",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Obwarzanek",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Frytki",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Chipsy",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Jabłko",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Banan",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Cytryna",
+      "level": 2,
+      "source": "new",
+      "why": "poziom 1→2: skojarzenia dzielone z Herbatą"
+    },
+    {
+      "text": "Ananas",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Winogrona",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Kokos",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Awokado",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Ziemniak",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Marchewka",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Ogórek kiszony",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Cebula",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Czosnek",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Kukurydza",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Dynia",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Czekolada",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Ptasie mleczko",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Sernik",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Żelki",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Wata cukrowa",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Piernik",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Oranżada",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Mleko",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Jajko",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Ketchup",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Chleb",
+      "level": 1,
+      "source": "new",
+      "why": "przywrócone decyzją właściciela 2026-12-15; ikona kategorii do zmiany"
+    }
+  ],
+  "rejected": [
+    {
+      "text": "Makaron",
+      "reason": "hiperonim Spaghetti, za ogólne; z pary zostaje Spaghetti"
+    },
+    {
+      "text": "Ser",
+      "reason": "hiperonim Oscypka i zbyt ogólne (dziury, mysz); z pary zostaje Oscypek"
+    },
+    {
+      "text": "Kakao",
+      "reason": "bliska para z Czekoladą i Mlekiem (słodkie, brązowe, ciepłe, dzieci)"
+    },
+    {
+      "text": "Masło",
+      "reason": "bliska para ze Smalcem (na chleb, tłuszcz, smarowanie) i z Bułką z masłem; ogólne"
+    },
+    {
+      "text": "Nachosy",
+      "reason": "bliska para z Chipsami (chrupiące, paczka, impreza, sos)"
+    },
+    {
+      "text": "Brownie",
+      "reason": "nadmiar słodyczy i ciast; angielska nazwa, część 50+ nie zna"
+    },
+    {
+      "text": "Croissant",
+      "reason": "nadmiar słodyczy/wypieków; obca pisownia, a „Rogalik” jest wieloznaczny (Rogal świętomarciński)"
+    },
+    {
+      "text": "Bułka z masłem",
+      "reason": "wariant Masła i idiom („to bułka z masłem” = łatwizna), skojarzenia uciekają w znaczenie przenośne"
+    },
+    {
+      "text": "Kotlet mielony",
+      "reason": "bliska para ze Schabowym (kotlet, obiad, ziemniaki, panierka); zostaje Schabowy"
+    },
+    {
+      "text": "Gofry",
+      "reason": "nadmiar słodyczy; bliska para z Naleśnikami (ciasto, bita śmietana, owoce, Nutella)"
+    },
+    {
+      "text": "Kiełbasa",
+      "reason": "ogólne (hiperonim wielu wędlin), bliska para z Kaszanką i Hot dogiem (grill, ognisko, musztarda)"
+    },
+    {
+      "text": "Jajecznica",
+      "reason": "bliska para z Jajkiem; zostaje Jajko (szersze skojarzenia)"
+    },
+    {
+      "text": "Lasagne",
+      "reason": "bliska para ze Spaghetti (Włochy, makaron, sos bolognese); do tego niepewna pisownia (Lasagne/Lazania)"
+    },
+    {
+      "text": "Hot dog",
+      "reason": "bliska para z Hamburgerem (fast food, bułka, ketchup); klaster fast food ograniczony"
+    },
+    {
+      "text": "Wiśnie",
+      "reason": "nadmiar owoców; bliskie Truskawce i Kompotowi, skojarzenie z nalewką (alkohol)"
+    },
+    {
+      "text": "Papryka",
+      "reason": "homonim w kategorii (warzywo i przyprawa), oba znaczenia pasują"
+    },
+    {
+      "text": "Budyń",
+      "reason": "nadmiar słodyczy; słabe skojarzenia (kisiel, proszek)"
+    },
+    {
+      "text": "Tort",
+      "reason": "nadmiar słodyczy (4. ciasto); skojarzenia to urodziny i ikona Okazji (tort ze świeczkami)"
+    }
+  ],
+  "crossCategory": [
+    {
+      "text": "Pączek",
+      "other": "occasions:Tłusty czwartek",
+      "decision": "zostaje: pączek to jedzenie, Tłusty czwartek to okazja; różne rzeczy"
+    },
+    {
+      "text": "Dynia",
+      "other": "occasions:Halloween",
+      "decision": "zostaje: warzywo vs święto, ma inne skojarzenia (zupa, pestki, kareta Kopciuszka)"
+    },
+    {
+      "text": "Jajko",
+      "other": "occasions:Wielkanoc",
+      "decision": "zostaje: różne rzeczy"
+    },
+    {
+      "text": "Piernik",
+      "other": "poland:Toruń",
+      "decision": "zostaje: piernik to główne skojarzenie Torunia, ale to różne rzeczy"
+    },
+    {
+      "text": "Obwarzanek",
+      "other": "poland:Kraków",
+      "decision": "zostaje: pierwszeństwo Jedzenia"
+    },
+    {
+      "text": "Oscypek",
+      "other": "poland:Zakopane",
+      "decision": "zostaje: pierwszeństwo Jedzenia (przykład z 2.2)"
+    },
+    {
+      "text": "Oranżada",
+      "other": "poland:Saturator",
+      "decision": "do D2: bliska para (PRL, napój gazowany, słodki); Oranżada zostaje w Jedzeniu z pierwszeństwa, rozważyć Saturator w Polskich klimatach"
+    },
+    {
+      "text": "Herbata",
+      "other": "poland:Szklanka w koszyczku",
+      "decision": "zostaje; do D2: Szklanka w koszyczku ma Herbatę jako pierwsze skojarzenie, ale to przedmiot, nie napój"
+    },
+    {
+      "text": "Miód",
+      "other": "animals:Pszczoła",
+      "decision": "zostaje: różne rzeczy"
+    },
+    {
+      "text": "Wata cukrowa",
+      "other": "places:Wesołe miasteczko",
+      "decision": "zostaje: różne rzeczy"
+    },
+    {
+      "text": "Popcorn",
+      "other": "places:Kino",
+      "decision": "zostaje: różne rzeczy"
+    }
+  ]
+}

@@ -1,0 +1,434 @@
+{
+  "id": "movies",
+  "name": "Filmy i seriale",
+  "icon": "Klaps filmowy",
+  "target": 50,
+  "words": [
+    {
+      "text": "Miś",
+      "level": 1,
+      "source": "new",
+      "why": "zwykłe słowo, ale research (pkt 3) wymienia „Miś” jako wzorcowy tytuł; w kategorii Filmy jednoznaczny"
+    },
+    {
+      "text": "Kiler",
+      "level": 1,
+      "source": "new",
+      "why": "przydomek bohatera, ale jako postać nie funkcjonuje (nikt nie powie go w Postaciach); znany jako film, więc zostaje w Filmach"
+    },
+    {
+      "text": "Seksmisja",
+      "level": 2,
+      "source": "new",
+      "why": "poziom 1→2; słowo „seks” tylko w tytule; kultowa komedia bez treści 18+"
+    },
+    {
+      "text": "Sami swoi",
+      "level": 2,
+      "source": "new",
+      "why": "poziom 1→2"
+    },
+    {
+      "text": "Chłopaki nie płaczą",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Dzień świra",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Kogel-mogel",
+      "level": 3,
+      "source": "new",
+      "why": "poziom 2→3; też deser (nie ma go w food); w Filmach znaczenie jednoznaczne, seria żyje (części 3 i 4: 2019, 2021)"
+    },
+    {
+      "text": "Ogniem i mieczem",
+      "level": 3,
+      "source": "new",
+      "why": "poziom 2→3"
+    },
+    {
+      "text": "Ranczo",
+      "level": 1,
+      "source": "new",
+      "why": "zwykłe słowo, ale research (pkt 3) wymienia „Ranczo” jako wzorcowy żywy tytuł; serial dominuje skojarzenia"
+    },
+    {
+      "text": "Świat według Kiepskich",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "M jak miłość",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Na dobre i na złe",
+      "level": 2,
+      "source": "new",
+      "why": "fraza z przysięgi, ale serial dominuje; para z occasions:Wesele sprawdzona (≤ 2 wspólne skojarzenia)"
+    },
+    {
+      "text": "Rodzinka.pl",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Miodowe lata",
+      "level": 3,
+      "source": "new",
+      "why": "poziom 2→3"
+    },
+    {
+      "text": "Listy do M.",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Ojciec Mateusz",
+      "level": 1,
+      "source": "new",
+      "why": "bohater jest księdzem, ale to serial kryminalno-obyczajowy; religia nie jest tematem (jak Komunia w Okazjach)"
+    },
+    {
+      "text": "Planeta singli",
+      "level": 3,
+      "source": "new",
+      "why": "poziom 2→3"
+    },
+    {
+      "text": "Znachor",
+      "level": 2,
+      "source": "new",
+      "why": "zwykłe, ale rzadkie słowo, w którym film dominuje skojarzenia; odświeżony remakiem Netflixa (2023), więc zna go też 17-latek"
+    },
+    {
+      "text": "Titanic",
+      "level": 1,
+      "source": "v1",
+      "why": "nazwa własna statku, nie zwykłe słowo; film dominuje skojarzenia"
+    },
+    {
+      "text": "Matrix",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Interstellar",
+      "level": 3,
+      "source": "v1",
+      "why": "poziom 2→3"
+    },
+    {
+      "text": "Ojciec chrzestny",
+      "level": 2,
+      "source": "v1"
+    },
+    {
+      "text": "Incepcja",
+      "level": 2,
+      "source": "v1"
+    },
+    {
+      "text": "Władca Pierścieni",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Piraci z Karaibów",
+      "level": 1,
+      "source": "v1",
+      "why": "Pirat odrzucony z Postaci (za bliska para)"
+    },
+    {
+      "text": "Gwiezdne wojny",
+      "level": 1,
+      "source": "v1",
+      "why": "jeden wpis na serię; Darth Vader odrzucony z Postaci (za bliska para)"
+    },
+    {
+      "text": "Król Lew",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Kraina lodu",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Avengers",
+      "level": 2,
+      "source": "v1",
+      "why": "poziom 1→2; jeden wpis na Marvela; Iron Man odrzucony z Postaci (za bliska para)"
+    },
+    {
+      "text": "Toy Story",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Park Jurajski",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Zielona mila",
+      "level": 2,
+      "source": "v1"
+    },
+    {
+      "text": "Kevin sam w domu",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Szczęki",
+      "level": 3,
+      "source": "new",
+      "why": "poziom 2→3"
+    },
+    {
+      "text": "Powrót do przyszłości",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Szybcy i wściekli",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Dzień świstaka",
+      "level": 3,
+      "source": "new",
+      "why": "zwrot żyje w języku; 17-latek zna zwrot, film słabiej, więc poziom 3"
+    },
+    {
+      "text": "Igrzyska śmierci",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Pogromcy duchów",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Przyjaciele",
+      "level": 1,
+      "source": "new",
+      "why": "zwykłe słowo, ale w kategorii jednoznaczne; serial ponadpokoleniowy (TV lat 90 + streaming); jedyny sitcom zagraniczny"
+    },
+    {
+      "text": "Gra o tron",
+      "level": 1,
+      "source": "new",
+      "why": "jeden wpis na serię"
+    },
+    {
+      "text": "Stranger Things",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Dom z papieru",
+      "level": 2,
+      "source": "new",
+      "why": "poziom 1→2"
+    },
+    {
+      "text": "Squid Game",
+      "level": 2,
+      "source": "new",
+      "why": "premiera 2021 (na granicy świeżości); przemoc w fabule, ale skojarzenia „zabawowe” (zielone dresy, laleczka, dalgona); 50-latek zna z mediów"
+    },
+    {
+      "text": "Moda na sukces",
+      "level": 2,
+      "source": "new",
+      "why": "telenowela znana 50+ z TV, młodym z memów"
+    },
+    {
+      "text": "Gotowe na wszystko",
+      "level": 3,
+      "source": "new",
+      "why": "poziom 2→3"
+    },
+    {
+      "text": "Skazany na śmierć",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Gambit królowej",
+      "level": 3,
+      "source": "new",
+      "why": "miniserial 2020; zostaje jako trudne, skojarzenia szachowe dobrze różnicują"
+    },
+    {
+      "text": "W pustyni i w puszczy",
+      "level": 2,
+      "source": "audit",
+      "why": "dodane dla udziału polskich tytułów (~40%); lektura + filmy 1973 i 2001, ponadpokoleniowe; 21 znaków"
+    },
+    {
+      "text": "Szklana pułapka",
+      "level": 2,
+      "source": "audit",
+      "why": "dodane, by utrzymać 50 haseł; świąteczny klasyk TV znany 17- i 50-latkom"
+    }
+  ],
+  "rejected": [
+    {
+      "text": "Rejs",
+      "reason": "tytuł to zwykłe słowo (rejs statkiem) + luka pokoleniowa: 17-latek nie zna filmu"
+    },
+    {
+      "text": "Vabank",
+      "reason": "luka pokoleniowa: 17-latek nie da 3 skojarzeń"
+    },
+    {
+      "text": "Nie lubię poniedziałku",
+      "reason": "luka pokoleniowa (1971), długość na granicy 22 znaków"
+    },
+    {
+      "text": "Poranek kojota",
+      "reason": "luka pokoleniowa: kult głównie wśród 30–45-latków, 17-latek nie zna"
+    },
+    {
+      "text": "Krzyżacy",
+      "reason": "tytuł to zwykłe słowo (zakon, historia, Grunwald); skojarzenia historyczne, nie filmowe; bliskość z poland:Malbork"
+    },
+    {
+      "text": "Czterej pancerni",
+      "reason": "luka pokoleniowa (1966) i skrócony tytuł (pełny „Czterej pancerni i pies” ma 23 znaki)"
+    },
+    {
+      "text": "Klan",
+      "reason": "tytuł to zwykłe słowo; 4. telenowela w klastrze (M jak miłość, Na dobre i na złe, Moda na sukces); 17-latek słabo zna"
+    },
+    {
+      "text": "Alternatywy 4",
+      "reason": "luka pokoleniowa: 17-latek nie zna"
+    },
+    {
+      "text": "Czterdziestolatek",
+      "reason": "luka pokoleniowa: 17-latek zna najwyżej zwrot „kryzys czterdziestolatka”"
+    },
+    {
+      "text": "Kingsajz",
+      "reason": "luka pokoleniowa; Machulski już reprezentowany (Seksmisja, Kiler)"
+    },
+    {
+      "text": "Gladiator",
+      "reason": "tytuł to zwykłe słowo (rola z historii, pasuje jak archetyp do Postaci); reguła „bez tytułów-słów”"
+    },
+    {
+      "text": "Pulp Fiction",
+      "reason": "film od 18 lat, przemoc i narkotyki jako znak rozpoznawczy; luka pokoleniowa"
+    },
+    {
+      "text": "Terminator",
+      "reason": "tytuł równy nazwie postaci (T-800) → wg granic należy do Postaci; Postacie są już pełne, więc odpada"
+    },
+    {
+      "text": "Jak wytresować smoka",
+      "reason": "klaster animacji ≤ 3 (zostają Król Lew, Kraina lodu, Toy Story); 50-latek słabiej zna"
+    },
+    {
+      "text": "Kung Fu Panda",
+      "reason": "klaster animacji ≤ 3; bliskość z animals:Panda"
+    },
+    {
+      "text": "Piękna i Bestia",
+      "reason": "klaster animacji ≤ 3 i baśni (Kopciuszek, Królewna Śnieżka w Postaciach)"
+    },
+    {
+      "text": "Szeregowiec Ryan",
+      "reason": "wojna jako temat; luka pokoleniowa (17-latek); nadmiar światowych filmów względem 40/40/20"
+    },
+    {
+      "text": "Breaking Bad",
+      "reason": "produkcja narkotyków jako główny motyw (zakaz treści 18+ jako głównej cechy); 50-latek słabiej zna"
+    },
+    {
+      "text": "Chirurdzy",
+      "reason": "tytuł to zwykłe słowo i nazwa zawodu (kolizja pojęciowa z Zawodami); 17-latek słabo zna"
+    },
+    {
+      "text": "Peaky Blinders",
+      "reason": "luka pokoleniowa (50-latek); przemoc gangsterska jako motyw"
+    },
+    {
+      "text": "Z archiwum X",
+      "reason": "luka pokoleniowa: 17-latek nie zna"
+    }
+  ],
+  "crossCategory": [
+    {
+      "text": "Gwiezdne wojny",
+      "other": "characters:Darth Vader",
+      "decision": "za bliska para (≥ 3 wspólne skojarzenia); zostaje film, Darth Vader odrzucony"
+    },
+    {
+      "text": "Avengers",
+      "other": "characters:Iron Man",
+      "decision": "za bliska para; zostaje film, Iron Man odrzucony (też 4. superbohater)"
+    },
+    {
+      "text": "Avengers",
+      "other": "characters:Spider-Man",
+      "decision": "zostają oba, test pary ≤ 2 wspólne (Marvel)"
+    },
+    {
+      "text": "Piraci z Karaibów",
+      "other": "characters:Pirat",
+      "decision": "za bliska para (statek, skarb, Jack Sparrow); zostaje film, Pirat odrzucony"
+    },
+    {
+      "text": "Pogromcy duchów",
+      "other": "characters:Duch",
+      "decision": "Duch odrzucony (klaster potworów, homonim); film zostaje"
+    },
+    {
+      "text": "Kogel-mogel",
+      "other": "food (brak)",
+      "decision": "zostaje w Filmach (2.2: Filmy przed Jedzeniem); gdyby D2 dodał deser do food, odrzucić tam"
+    },
+    {
+      "text": "Król Lew",
+      "other": "animals:Lew",
+      "decision": "zostają oba, różne typy (tytuł vs zwierzę)"
+    },
+    {
+      "text": "Szczęki",
+      "other": "animals:Rekin",
+      "decision": "zostają oba, różne typy"
+    },
+    {
+      "text": "Titanic",
+      "other": "vehicles:Statek",
+      "decision": "zostają oba, różne typy"
+    },
+    {
+      "text": "Na dobre i na złe",
+      "other": "occasions:Wesele",
+      "decision": "zostają oba, test pary ≤ 2 wspólne"
+    },
+    {
+      "text": "Kevin sam w domu",
+      "other": "occasions:Wigilia",
+      "decision": "zostają oba, różne typy (też Listy do M., Szklana pułapka)"
+    },
+    {
+      "text": "W pustyni i w puszczy",
+      "other": "places:Pustynia, places:Dżungla",
+      "decision": "zostają, różne typy; słowo „pustyni” w tytule nie zdradza kategorii Miejsca"
+    }
+  ]
+}

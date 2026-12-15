@@ -1,0 +1,431 @@
+{
+  "id": "animals",
+  "name": "Zwierzęta",
+  "icon": "Głowa lisa",
+  "target": 55,
+  "words": [
+    {
+      "text": "Papuga",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Kot",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Pies",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Słoń",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Delfin",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Orzeł",
+      "level": 2,
+      "source": "v1"
+    },
+    {
+      "text": "Lew",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Pingwin",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Koala",
+      "level": 2,
+      "source": "v1"
+    },
+    {
+      "text": "Ślimak",
+      "level": 2,
+      "source": "v1"
+    },
+    {
+      "text": "Żyrafa",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Zebra",
+      "level": 2,
+      "source": "v1",
+      "why": "poziom 1→2: skojarzenia dzielone z Żyrafą i Koniem (Afryka, sawanna)"
+    },
+    {
+      "text": "Hipopotam",
+      "level": 2,
+      "source": "v1"
+    },
+    {
+      "text": "Kangur",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Panda",
+      "level": 2,
+      "source": "v1"
+    },
+    {
+      "text": "Niedźwiedź",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Wilk",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Królik",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Żółw",
+      "level": 2,
+      "source": "v1",
+      "why": "poziom 1→2: skojarzenia dzielone ze Ślimakiem i Leniwcem (wolny, skorupa)"
+    },
+    {
+      "text": "Krokodyl",
+      "level": 2,
+      "source": "v1"
+    },
+    {
+      "text": "Rekin",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Krowa",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Koń",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Świnia",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Owca",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Kura",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Osioł",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Jeż",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Żubr",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Dzik",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Jeleń",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Wiewiórka",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Bóbr",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Nietoperz",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Żaba",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Wąż",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Bocian",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Sowa",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Mewa",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Struś",
+      "level": 3,
+      "source": "new",
+      "why": "poziom 2→3: dominuje jedno zdradzające skojarzenie (głowa w piasek)"
+    },
+    {
+      "text": "Paw",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Pszczoła",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Motyl",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Biedronka",
+      "level": 1,
+      "source": "new",
+      "why": "homonim ze sklepem; w Zwierzętach rozstrzyga kategoria"
+    },
+    {
+      "text": "Pająk",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Konik polny",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Kleszcz",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Wieloryb",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Ośmiornica",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Meduza",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Foka",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Szczupak",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Tygrys",
+      "level": 2,
+      "source": "new",
+      "why": "poziom 1→2: skojarzenia dzielone z Lwem i Gepardem (duży kot, drapieżnik)"
+    },
+    {
+      "text": "Gepard",
+      "level": 3,
+      "source": "new",
+      "why": "duże koty 3/3 (limit ≤ 3, klaster zgodny z A1)"
+    },
+    {
+      "text": "Małpa",
+      "level": 1,
+      "source": "new",
+      "why": "poziom potoczny („podstawowy”), akceptowalny"
+    },
+    {
+      "text": "Kameleon",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Leniwiec",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Surykatka",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Lis",
+      "level": 1,
+      "source": "v1",
+      "why": "przywrócone decyzją właściciela 2026-12-15; ikona kategorii do zmiany"
+    }
+  ],
+  "rejected": [
+    {
+      "text": "Nosorożec",
+      "reason": "bliska para z Hipopotamem (Afryka, szary, ciężki, gruba skóra)"
+    },
+    {
+      "text": "Chomik",
+      "reason": "nadmiar małych zwierząt domowych (Królik, Papuga); mniej skojarzeń"
+    },
+    {
+      "text": "Indyk",
+      "reason": "bliska para z Kurą (drób, ferma, mięso); skojarzenia głównie amerykańskie"
+    },
+    {
+      "text": "Złota rybka",
+      "reason": "skojarzenia bajkowe (trzy życzenia) zamiast zwierzęcych; nadmiar wodnych"
+    },
+    {
+      "text": "Kret",
+      "reason": "nadmiar zwierząt leśnych; bliska para z postacią Krecik (characters)"
+    },
+    {
+      "text": "Łoś",
+      "reason": "bliska para z Jeleniem (rogi, las, duży); zostaje Jeleń"
+    },
+    {
+      "text": "Wróbel",
+      "reason": "mało cech wyróżniających; nadmiar ptaków"
+    },
+    {
+      "text": "Mrówka",
+      "reason": "bliska para z Pszczołą (owad, pracowita, królowa, kolonia)"
+    },
+    {
+      "text": "Komar",
+      "reason": "bliska para z Kleszczem (gryzie, krew, lato); zostaje Kleszcz (las, borelioza, wykręcanie)"
+    },
+    {
+      "text": "Dżdżownica",
+      "reason": "bliska para ze Ślimakiem (deszcz, ogród, oślizgły)"
+    },
+    {
+      "text": "Krab",
+      "reason": "nadmiar zwierząt morskich"
+    },
+    {
+      "text": "Mors",
+      "reason": "bliska para z Foką (płetwonogi, wąsy, zimne morze); do tego homonim (mors = osoba morsująca)"
+    },
+    {
+      "text": "Wielbłąd",
+      "reason": "jedno zdradzające skojarzenie (garby); nadmiar egzotyki"
+    },
+    {
+      "text": "Renifer",
+      "reason": "skojarzenia prawie wyłącznie świąteczne (Mikołaj, sanie, Rudolf); para z Jeleniem (rogi)"
+    }
+  ],
+  "crossCategory": [
+    {
+      "text": "Orzeł",
+      "other": "poland:Orzeł Biały",
+      "decision": "zostaje, różne skojarzenia (godło vs ptak)"
+    },
+    {
+      "text": "Lew",
+      "other": "movies:Król Lew",
+      "decision": "zostaje: różne rzeczy"
+    },
+    {
+      "text": "Surykatka",
+      "other": "movies:Król Lew",
+      "decision": "zostaje: Timon to tylko jedno skojarzenie"
+    },
+    {
+      "text": "Panda",
+      "other": "movies:Kung Fu Panda",
+      "decision": "zostaje: różne rzeczy"
+    },
+    {
+      "text": "Pszczoła",
+      "other": "characters:Pszczółka Maja",
+      "decision": "zostaje: różne rzeczy"
+    },
+    {
+      "text": "Pszczoła",
+      "other": "jobs:Pszczelarz",
+      "decision": "zostaje z pierwszeństwa (Zwierzęta przed Zawodami); do D2: bliska para (miód, ul, żądło), rozważyć Pszczelarza"
+    },
+    {
+      "text": "Wilk",
+      "other": "characters:Wilkołak",
+      "decision": "zostaje: różne rzeczy"
+    },
+    {
+      "text": "Nietoperz",
+      "other": "characters:Batman",
+      "decision": "zostaje: różne rzeczy"
+    },
+    {
+      "text": "Rekin",
+      "other": "movies:Szczęki",
+      "decision": "zostaje: różne rzeczy"
+    },
+    {
+      "text": "Osioł",
+      "other": "characters:Shrek",
+      "decision": "zostaje: różne rzeczy"
+    },
+    {
+      "text": "Żubr",
+      "other": "poland:Puszcza Białowieska",
+      "decision": "zostaje: Żubr → Zwierzęta (przykład z 2.2)"
+    },
+    {
+      "text": "Koń",
+      "other": "sports:Jeździectwo",
+      "decision": "zostaje: różne rzeczy"
+    }
+  ]
+}

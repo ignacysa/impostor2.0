@@ -1,0 +1,393 @@
+{
+  "id": "vehicles",
+  "name": "Pojazdy",
+  "icon": "Koło od wozu",
+  "target": 45,
+  "words": [
+    {
+      "text": "Samochód",
+      "level": 1,
+      "source": "v1",
+      "why": "prototyp; podtypy (Taksówka, Karetka, Limuzyna) to osobne pojęcia podstawowe"
+    },
+    {
+      "text": "Rower",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Motocykl",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Autobus",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Tramwaj",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Pociąg",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Metro",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Samolot",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Helikopter",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Statek",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Ciężarówka",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Traktor",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Czołg",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Rakieta",
+      "level": 1,
+      "source": "v1",
+      "why": "homonim (rakieta tenisowa), ale w Pojazdach jednoznaczne"
+    },
+    {
+      "text": "Hulajnoga",
+      "level": 1,
+      "source": "v1",
+      "why": "z v1 Hulajnoga elektryczna (skrócona forma)"
+    },
+    {
+      "text": "Karetka",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Wóz strażacki",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Taksówka",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Koparka",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Balon",
+      "level": 2,
+      "source": "new",
+      "why": "poziom 1→2: lot balonem to rzadkie doświadczenie; homonim (balonik), w Pojazdach jednoznaczne"
+    },
+    {
+      "text": "Radiowóz",
+      "level": 2,
+      "source": "new",
+      "why": "poziom 1→2: skojarzenia mocno dzielone z Karetką i Samochodem"
+    },
+    {
+      "text": "Deskorolka",
+      "level": 2,
+      "source": "v1",
+      "why": "poziom 1→2: granica pojazd/sprzęt, skojarzenia dzielone z Hulajnogą"
+    },
+    {
+      "text": "Sanie",
+      "level": 2,
+      "source": "new",
+      "why": "poziom 1→2: rzadziej używane na co dzień"
+    },
+    {
+      "text": "Jacht",
+      "level": 2,
+      "source": "v1"
+    },
+    {
+      "text": "Kombajn",
+      "level": 2,
+      "source": "v1",
+      "why": "pokrewny Traktorowi (mały klaster rolniczy 2)"
+    },
+    {
+      "text": "Łódź podwodna",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Walec drogowy",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Wózek widłowy",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Quad",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Gokart",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Kamper",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Limuzyna",
+      "level": 2,
+      "source": "new",
+      "why": "podtyp samochodu, ale skojarzenia wyraźnie inne (gwiazdy, ślub, szofer)"
+    },
+    {
+      "text": "Tratwa",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Kolejka linowa",
+      "level": 2,
+      "source": "new",
+      "was": "Kolej linowa",
+      "why": "nazwa potoczna („kolejka na Kasprowy”)"
+    },
+    {
+      "text": "Kareta",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Skuter śnieżny",
+      "level": 3,
+      "source": "new",
+      "why": "poziom 2→3: rzadko spotykany w Polsce"
+    },
+    {
+      "text": "Motorówka",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Laweta",
+      "level": 3,
+      "source": "new",
+      "why": "poziom 2→3: skojarzenia wąskie (holowanie, wypadek), dzielone z Ciężarówką"
+    },
+    {
+      "text": "Poduszkowiec",
+      "level": 3,
+      "source": "v1"
+    },
+    {
+      "text": "Lotniskowiec",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Szybowiec",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Sterowiec",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Łazik marsjański",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Riksza",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Ratrak",
+      "level": 3,
+      "source": "new",
+      "why": "mniej znany osobom, które nie jeżdżą na nartach – stąd poziom 3"
+    }
+  ],
+  "rejected": [
+    {
+      "text": "Kajak",
+      "reason": "wspólny rdzeń z Kajakarstwem w Sporcie (pierwszeństwo Sport); to raczej sprzęt rekreacyjny niż środek transportu"
+    },
+    {
+      "text": "Śmieciarka",
+      "reason": "wspólny rdzeń ze Śmieciarzem w Zawodach (pierwszeństwo Zawody)"
+    },
+    {
+      "text": "Betoniarka",
+      "reason": "homonim: mała betoniarka na budowie to nie pojazd; klaster maszyn budowlanych ograniczony do 3"
+    },
+    {
+      "text": "Prom",
+      "reason": "bliska para ze Statkiem; klaster wodny > 15% kategorii"
+    },
+    {
+      "text": "Ponton",
+      "reason": "bliski Tratwie i Motorówce; klaster wodny > 15%"
+    },
+    {
+      "text": "Dorożka",
+      "reason": "bliska para z Karetą (konie, woźnica) i Rikszą (turyści, starówka); zostaje Kareta"
+    },
+    {
+      "text": "Rolki",
+      "reason": "sprzęt sportowo-rekreacyjny jak łyżwy, nie pojazd"
+    },
+    {
+      "text": "Lokomotywa",
+      "reason": "część Pociągu, bliska para (tory, wagony, stacja); dodatkowo bliska Maszyniście"
+    },
+    {
+      "text": "Myśliwiec",
+      "reason": "hiponim Samolotu (skrzydła, pilot, lot); klaster wojskowy ograniczony do 3"
+    },
+    {
+      "text": "Gondola",
+      "reason": "homonim w kategorii (łódź wenecka, wagonik kolejki, kosz balonu)"
+    },
+    {
+      "text": "Tandem",
+      "reason": "wariant Roweru; homonim (tandem = duet)"
+    },
+    {
+      "text": "Trolejbus",
+      "reason": "bliski Autobusowi i Tramwajowi; znany tylko w kilku miastach"
+    },
+    {
+      "text": "Drezyna",
+      "reason": "niszowe, weto A=2 i C=2"
+    }
+  ],
+  "crossCategory": [
+    {
+      "text": "Samolot",
+      "other": "jobs:Pilot; places:Lotnisko",
+      "decision": "zostaje"
+    },
+    {
+      "text": "Statek",
+      "other": "jobs:Marynarz; movies:Titanic; places:Port",
+      "decision": "zostaje"
+    },
+    {
+      "text": "Rakieta",
+      "other": "jobs:Astronauta; places:Stacja kosmiczna",
+      "decision": "zostaje"
+    },
+    {
+      "text": "Pociąg",
+      "other": "jobs:Maszynista; poland:PKP; places:Dworzec kolejowy",
+      "decision": "zostaje"
+    },
+    {
+      "text": "Autobus",
+      "other": "jobs:Kierowca autobusu",
+      "decision": "Autobus zostaje; Kierowca autobusu odrzucony (zawiera hasło)"
+    },
+    {
+      "text": "Rower",
+      "other": "sports:Kolarstwo",
+      "decision": "zostaje (przykład z A1)"
+    },
+    {
+      "text": "Jacht",
+      "other": "sports:Żeglarstwo",
+      "decision": "zostaje"
+    },
+    {
+      "text": "Wóz strażacki",
+      "other": "jobs:Strażak; places:Remiza strażacka",
+      "decision": "zostaje; para z Remizą strażacką (wspólny rdzeń, ≥ 3 wspólne skojarzenia) – Pojazdy mają pierwszeństwo, Remiza do oceny D2"
+    },
+    {
+      "text": "Radiowóz",
+      "other": "jobs:Policjant; places:Komisariat",
+      "decision": "zostaje"
+    },
+    {
+      "text": "Karetka",
+      "other": "jobs:Lekarz; places:Szpital",
+      "decision": "zostaje"
+    },
+    {
+      "text": "Traktor",
+      "other": "jobs:Rolnik; places:Farma",
+      "decision": "zostaje"
+    },
+    {
+      "text": "Kamper",
+      "other": "places:Kemping",
+      "decision": "Kamper zostaje (Pojazdy przed Miejscami); para Kamper/Kemping ma ≥ 3 wspólne skojarzenia – do oceny D2"
+    },
+    {
+      "text": "Samochód",
+      "other": "places:Myjnia samochodowa",
+      "decision": "zostaje; ≤ 2 wspólne skojarzenia, do wglądu D2"
+    },
+    {
+      "text": "Sanie",
+      "other": "occasions:Kulig; poland:Kulig",
+      "decision": "Sanie zostają; uwaga D2: Kulig jest jednocześnie w occasions i poland (duplikat pisowni)"
+    },
+    {
+      "text": "Kareta",
+      "other": "characters:Kopciuszek",
+      "decision": "zostaje: typ vs postać"
+    },
+    {
+      "text": "Koparka",
+      "other": "places:Plac budowy",
+      "decision": "zostaje"
+    },
+    {
+      "text": "Czołg",
+      "other": "movies:Czterej pancerni",
+      "decision": "zostaje"
+    },
+    {
+      "text": "Riksza",
+      "other": "world:Indie, Tajlandia",
+      "decision": "zostaje"
+    }
+  ]
+}
