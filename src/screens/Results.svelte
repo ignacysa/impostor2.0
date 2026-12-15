@@ -121,7 +121,7 @@
       <div class="row head" role="row">
         <span class="name-col" role="columnheader">Gracz</span>
         {#if !noVotes}<span class="num" role="columnheader">Głosy</span>{/if}
-        <span role="columnheader">Rola</span>
+        <span class="role-col" role="columnheader">Rola</span>
         <span class="pts" role="columnheader">Pkt</span>
       </div>
       {#each game.ranking as id, i (id)}
@@ -293,7 +293,8 @@
   }
 
   .table {
-    --cols: minmax(0, 1fr) 52px 100px 52px;
+    /* The name column takes whatever the numbers and the stamp leave. */
+    --cols: minmax(0, 1fr) auto auto minmax(36px, auto);
     margin-top: var(--sp-5);
     overflow: hidden;
     border-radius: var(--r-md);
@@ -304,14 +305,14 @@
   }
 
   .table.no-votes {
-    --cols: minmax(0, 1fr) 100px 52px;
+    --cols: minmax(0, 1fr) auto minmax(36px, auto);
   }
 
   .row {
     display: grid;
     grid-template-columns: var(--cols);
     align-items: center;
-    column-gap: var(--sp-1);
+    column-gap: var(--sp-2);
     min-height: 52px;
     padding: 4px 14px 4px 12px;
   }
@@ -371,7 +372,9 @@
     display: flex;
     flex-direction: column;
     line-height: 1.15;
-    overflow-wrap: anywhere;
+    /* Long names break between syllables (lang="pl"), never letter by letter. */
+    overflow-wrap: break-word;
+    hyphens: auto;
   }
 
   .note {
@@ -478,6 +481,44 @@
   @keyframes fade {
     from {
       opacity: 0;
+    }
+  }
+
+  /* Narrow phones (320 px): the role stamp moves under the name so the name keeps its width. */
+  @media (max-width: 359px) {
+    .table {
+      --cols: minmax(0, 1fr) auto minmax(36px, auto);
+    }
+
+    .table.no-votes {
+      --cols: minmax(0, 1fr) minmax(36px, auto);
+    }
+
+    .head .role-col {
+      display: none;
+    }
+
+    .row:not(.head) {
+      row-gap: 2px;
+      padding-block: 6px;
+    }
+
+    .row:not(.head) .name {
+      grid-area: 1 / 1;
+    }
+
+    .row:not(.head) .role {
+      grid-area: 2 / 1;
+      padding-left: 28px;
+    }
+
+    .row:not(.head) .votes {
+      grid-area: 1 / 2 / 3;
+    }
+
+    .row:not(.head) .pts {
+      grid-row: 1 / 3;
+      grid-column: -2;
     }
   }
 

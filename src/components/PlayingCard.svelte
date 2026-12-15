@@ -280,12 +280,22 @@
     font-size: 1.25rem;
     font-weight: var(--fw-display-strong);
     line-height: var(--lh-heading);
-    overflow-wrap: anywhere;
+    /* Long names break between syllables (lang="pl"), never letter by letter. */
+    overflow-wrap: break-word;
+    hyphens: auto;
   }
 
   .long-name .plaque {
     padding-inline: 8px;
     font-size: 1.125rem;
+  }
+
+  /* Narrow phones (320 px): a long name fits on one line instead of breaking mid-word. */
+  @media (max-width: 359px) {
+    .grid.long-name .plaque {
+      padding-inline: 5px;
+      font-size: 0.9375rem;
+    }
   }
 
   .large .plaque {
