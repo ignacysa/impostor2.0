@@ -1,0 +1,561 @@
+{
+  "id": "places",
+  "name": "Miejsca",
+  "icon": "Drogowskaz",
+  "target": 55,
+  "words": [
+    {
+      "text": "Szkoła",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Szpital",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Restauracja",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Kino",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Teatr",
+      "level": 2,
+      "source": "v1"
+    },
+    {
+      "text": "Muzeum",
+      "level": 2,
+      "source": "v1",
+      "why": "poziom 1→2"
+    },
+    {
+      "text": "Biblioteka",
+      "level": 2,
+      "source": "v1",
+      "why": "poziom 1→2"
+    },
+    {
+      "text": "Basen",
+      "level": 1,
+      "source": "v1",
+      "why": "wybrany zamiast Aquaparku (bardziej uniwersalny, lekcje WF)"
+    },
+    {
+      "text": "Stadion",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Park",
+      "level": 2,
+      "source": "v1",
+      "why": "poziom 1→2"
+    },
+    {
+      "text": "Zoo",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Plac zabaw",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Supermarket",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Apteka",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Bank",
+      "level": 2,
+      "source": "v1"
+    },
+    {
+      "text": "Poczta",
+      "level": 2,
+      "source": "v1",
+      "why": "poziom 1→2"
+    },
+    {
+      "text": "Dworzec kolejowy",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Lotnisko",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Stacja benzynowa",
+      "level": 2,
+      "source": "v1",
+      "why": "poziom 1→2"
+    },
+    {
+      "text": "Hotel",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Kemping",
+      "level": 2,
+      "source": "v1"
+    },
+    {
+      "text": "Plaża",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Las",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Góry",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Jaskinia",
+      "level": 2,
+      "source": "v1"
+    },
+    {
+      "text": "Most",
+      "level": 2,
+      "source": "v1"
+    },
+    {
+      "text": "Tunel",
+      "level": 3,
+      "source": "v1"
+    },
+    {
+      "text": "Ratusz",
+      "level": 3,
+      "source": "v1"
+    },
+    {
+      "text": "Komisariat",
+      "level": 2,
+      "source": "v1"
+    },
+    {
+      "text": "Port",
+      "level": 2,
+      "source": "v1"
+    },
+    {
+      "text": "Kawiarnia",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Dyskoteka",
+      "level": 2,
+      "source": "v1",
+      "was": "Klub nocny",
+      "why": "„Klub nocny” bywa rozumiany jako lokal ze striptizem (18+) i kojarzy się z alkoholem; „Dyskoteka” to ta sama funkcja, znana obu pokoleniom"
+    },
+    {
+      "text": "Siłownia",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Lodowisko",
+      "level": 2,
+      "source": "v1"
+    },
+    {
+      "text": "Kręgielnia",
+      "level": 2,
+      "source": "v1",
+      "why": "Kręgle odpadły w audycie Sportu, więc kolizji już nie ma"
+    },
+    {
+      "text": "Escape room",
+      "level": 3,
+      "source": "v1",
+      "why": "nazwa angielska, ale przyjęta w PL; dla 50+ trudniejsze, stąd poziom 3"
+    },
+    {
+      "text": "Galeria handlowa",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Zamek",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Latarnia morska",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Wesołe miasteczko",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Cyrk",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Myjnia samochodowa",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Sauna",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Planetarium",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Farma",
+      "level": 2,
+      "source": "new",
+      "why": "poziom 1→2"
+    },
+    {
+      "text": "Fabryka",
+      "level": 3,
+      "source": "new",
+      "why": "poziom 2→3"
+    },
+    {
+      "text": "Więzienie",
+      "level": 2,
+      "source": "new",
+      "why": "poziom 1→2"
+    },
+    {
+      "text": "Uniwersytet",
+      "level": 2,
+      "source": "new",
+      "why": "para ze Szkołą sprawdzona: wspólne ≤ 2 z 5 skojarzeń (wykłady, sesja, akademik, profesor vs dzwonek, przerwa, klasówka)"
+    },
+    {
+      "text": "Bezludna wyspa",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Wulkan",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Dżungla",
+      "level": 2,
+      "source": "new",
+      "why": "para z Amazonią (Dookoła świata) sprawdzona: wspólne ≤ 2 (Amazonia: rzeka, Brazylia, wycinka; Dżungla: liany, Tarzan, Mowgli)"
+    },
+    {
+      "text": "Plac budowy",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Wysypisko śmieci",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Schronisko dla psów",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Strych",
+      "level": 3,
+      "source": "new",
+      "why": "pomieszczenie, ale „W domu” to przedmioty, nie pomieszczenia; wybrany zamiast Nawiedzonego domu"
+    },
+    {
+      "text": "Przymierzalnia",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Laboratorium",
+      "level": 3,
+      "source": "new"
+    }
+  ],
+  "rejected": [
+    {
+      "text": "Kościół",
+      "reason": "religia jako temat (msza, ksiądz, modlitwa to główne skojarzenia); decyzja właściciela: bez religii"
+    },
+    {
+      "text": "Aquapark",
+      "reason": "bliska para z Basen (woda, ratownik, zjeżdżalnie, kąpielówki); zostaje bardziej uniwersalny Basen"
+    },
+    {
+      "text": "Urząd",
+      "reason": "za ogólne (jaki urząd?) i bliska para z Poczta (kolejka, okienko, numerek, formularz)"
+    },
+    {
+      "text": "Remiza strażacka",
+      "reason": "nazwa zdradza hasło; klaster z Strażak (Zawody) i Wóz strażacki (Pojazdy)"
+    },
+    {
+      "text": "Cmentarz",
+      "reason": "temat śmierci i żałoby psuje lekki klimat gry (analogicznie: Okazje bez pogrzebów)"
+    },
+    {
+      "text": "Parking",
+      "reason": "mało skojarzeń (szlaban, bilet, miejsce), klaster samochodowy ze Stacją benzynową i Myjnią"
+    },
+    {
+      "text": "Salon fryzjerski",
+      "reason": "bliska para z Fryzjer w Zawodach (nożyczki, farba, suszarka, lustro); pierwszeństwo ma Zawody"
+    },
+    {
+      "text": "Piekarnia",
+      "reason": "bliska para z Piekarz w Zawodach (chleb, bułki, piec, rano); pierwszeństwo ma Zawody"
+    },
+    {
+      "text": "Drapacz chmur",
+      "reason": "typ budynku bez jednej funkcji; dzieli skojarzenia z Nowy Jork i Dubaj (Dookoła świata)"
+    },
+    {
+      "text": "Kopalnia",
+      "reason": "bliska para z Górnik w Zawodach (węgiel, kask, szyb, Śląsk) i z Wieliczką w Polskich klimatach"
+    },
+    {
+      "text": "Sąd",
+      "reason": "bliska para z Prawnik w Zawodach (toga, rozprawa, wyrok) i klaster z Komisariatem i Więzieniem"
+    },
+    {
+      "text": "Gabinet dentystyczny",
+      "reason": "bliska para z Dentysta w Zawodach (wiertło, fotel, plomba, ból); pierwszeństwo ma Zawody"
+    },
+    {
+      "text": "Pustynia",
+      "reason": "bliska para z Sahara w Dookoła świata (piasek, wielbłąd, upał, oaza); pierwszeństwo ma Dookoła świata"
+    },
+    {
+      "text": "Stok narciarski",
+      "reason": "bliska para z Narciarstwo w Sporcie (narty, śnieg, zima, gogle); pierwszeństwo ma Sport"
+    },
+    {
+      "text": "Stacja kosmiczna",
+      "reason": "bliska para z Astronauta (Zawody) i Rakieta (Pojazdy): kosmos, nieważkość, skafander"
+    },
+    {
+      "text": "Nawiedzony dom",
+      "reason": "miejsce z fikcji; bliska para ze Strych (kurz, pająki, skrzypienie, duchy) i z archetypem Duch"
+    },
+    {
+      "text": "Molo",
+      "reason": "bliska para z Sopot (Polskie klimaty): molo jest pierwszym skojarzeniem Sopotu; pierwszeństwo ma Polskie klimaty"
+    }
+  ],
+  "crossCategory": [
+    {
+      "text": "Basen",
+      "other": "sports:Pływanie, jobs:Ratownik wodny",
+      "decision": "zostaje; wspólne ≤ 2 (czepek, woda)"
+    },
+    {
+      "text": "Siłownia",
+      "other": "sports:Podnoszenie ciężarów",
+      "decision": "zostaje (Siłownia przypisana do Miejsc w 2.1); Kulturystyka odpadła w Sporcie"
+    },
+    {
+      "text": "Kręgielnia",
+      "other": "sports:Kręgle (odrzucone w audycie Sportu)",
+      "decision": "zostaje"
+    },
+    {
+      "text": "Stok narciarski",
+      "other": "sports:Narciarstwo",
+      "decision": "odrzucone w Miejscach (pierwszeństwo Sport)"
+    },
+    {
+      "text": "Lodowisko",
+      "other": "sports:Łyżwiarstwo figurowe, sports:Hokej",
+      "decision": "zostaje; wspólne ≤ 2 (łyżwy, lód)"
+    },
+    {
+      "text": "Stadion",
+      "other": "sports:Piłka nożna, poland:Stadion Narodowy",
+      "decision": "zostaje; Stadion Narodowy odrzucony"
+    },
+    {
+      "text": "Szpital",
+      "other": "movies:Na dobre i na złe",
+      "decision": "NIEROZSTRZYGNIĘTE (dla D2): serial dzieje się w szpitalu (lekarze, operacje, pacjenci); Szpital to prototyp Miejsc i zostaje; D2 oceni serial"
+    },
+    {
+      "text": "Więzienie",
+      "other": "movies:Skazany na śmierć",
+      "decision": "NIEROZSTRZYGNIĘTE (dla D2): wspólne cele, kraty, ucieczka, strażnicy; Więzienie zostaje; D2 oceni serial"
+    },
+    {
+      "text": "Apteka",
+      "other": "jobs:Farmaceuta (odrzucony w audycie Zawodów)",
+      "decision": "zostaje"
+    },
+    {
+      "text": "Biblioteka",
+      "other": "jobs:Bibliotekarz",
+      "decision": "zostaje; miejsce ma szersze skojarzenia (cisza, karta, wypożyczanie, regały); D2 może sprawdzić parę"
+    },
+    {
+      "text": "Farma",
+      "other": "jobs:Rolnik",
+      "decision": "zostaje; wspólne ≤ 2 (traktor, krowy)"
+    },
+    {
+      "text": "Szkoła",
+      "other": "jobs:Nauczyciel, occasions:Pierwszy dzień szkoły, poland:Librus, poland:Świadectwo z paskiem",
+      "decision": "zostaje; wspólne ≤ 2 z każdym"
+    },
+    {
+      "text": "Uniwersytet",
+      "other": "places:Szkoła",
+      "decision": "zostaje; wspólne ≤ 2"
+    },
+    {
+      "text": "Salon fryzjerski",
+      "other": "jobs:Fryzjer",
+      "decision": "odrzucone w Miejscach (pierwszeństwo Zawody)"
+    },
+    {
+      "text": "Gabinet dentystyczny",
+      "other": "jobs:Dentysta",
+      "decision": "odrzucone w Miejscach (pierwszeństwo Zawody)"
+    },
+    {
+      "text": "Piekarnia",
+      "other": "jobs:Piekarz",
+      "decision": "odrzucone w Miejscach (pierwszeństwo Zawody)"
+    },
+    {
+      "text": "Sąd",
+      "other": "jobs:Prawnik",
+      "decision": "odrzucone w Miejscach"
+    },
+    {
+      "text": "Remiza strażacka",
+      "other": "jobs:Strażak, vehicles:Wóz strażacki",
+      "decision": "odrzucone w Miejscach"
+    },
+    {
+      "text": "Kopalnia",
+      "other": "jobs:Górnik, poland:Wieliczka",
+      "decision": "odrzucone w Miejscach"
+    },
+    {
+      "text": "Stacja kosmiczna",
+      "other": "jobs:Astronauta, vehicles:Rakieta",
+      "decision": "odrzucone w Miejscach"
+    },
+    {
+      "text": "Port",
+      "other": "jobs:Marynarz, vehicles:Statek",
+      "decision": "zostaje; wspólne ≤ 2"
+    },
+    {
+      "text": "Lotnisko",
+      "other": "vehicles:Samolot, jobs:Pilot",
+      "decision": "zostaje; skojarzenia z odprawą, bagażem, kontrolą"
+    },
+    {
+      "text": "Dworzec kolejowy",
+      "other": "vehicles:Pociąg, jobs:Maszynista",
+      "decision": "zostaje; PKP odrzucone w Polskich klimatach"
+    },
+    {
+      "text": "Teatr",
+      "other": "jobs:Aktor",
+      "decision": "zostaje; wspólne ≤ 2"
+    },
+    {
+      "text": "Plac budowy",
+      "other": "vehicles:Koparka, jobs:Murarz",
+      "decision": "zostaje; wspólne ≤ 2"
+    },
+    {
+      "text": "Wysypisko śmieci",
+      "other": "jobs:Śmieciarz",
+      "decision": "zostaje; wspólne ≤ 2 (śmieci, smród)"
+    },
+    {
+      "text": "Pustynia",
+      "other": "world:Sahara",
+      "decision": "odrzucone w Miejscach (pierwszeństwo Dookoła świata)"
+    },
+    {
+      "text": "Dżungla",
+      "other": "world:Amazonia",
+      "decision": "zostaje; wspólne ≤ 2"
+    },
+    {
+      "text": "Molo",
+      "other": "poland:Sopot",
+      "decision": "odrzucone w Miejscach (pierwszeństwo Polskie klimaty)"
+    },
+    {
+      "text": "Plaża",
+      "other": "poland:Bałtyk, poland:Parawan",
+      "decision": "zostaje; wspólne ≤ 2"
+    },
+    {
+      "text": "Góry",
+      "other": "poland:Zakopane, poland:Giewont",
+      "decision": "zostaje; typ miejsca"
+    },
+    {
+      "text": "Zamek",
+      "other": "poland:Malbork",
+      "decision": "zostaje; wspólne ≤ 2 (rycerze)"
+    },
+    {
+      "text": "Wesołe miasteczko",
+      "other": "world:Disneyland, food:Wata cukrowa",
+      "decision": "zostaje; Disneyland odrzucony"
+    },
+    {
+      "text": "Dyskoteka",
+      "other": "poland:Disco polo",
+      "decision": "zostaje; różne skojarzenia"
+    },
+    {
+      "text": "Nawiedzony dom",
+      "other": "characters:Duch (odrzucony), places:Strych",
+      "decision": "odrzucone w Miejscach"
+    },
+    {
+      "text": "Schronisko dla psów",
+      "other": "animals:Pies",
+      "decision": "zostaje; wspólne ≤ 2"
+    }
+  ]
+}

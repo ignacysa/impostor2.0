@@ -1,0 +1,417 @@
+{
+  "id": "world",
+  "name": "Dookoła świata",
+  "icon": "Globus",
+  "target": 50,
+  "words": [
+    {
+      "text": "Niemcy",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Francja",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Wielka Brytania",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Stany Zjednoczone",
+      "level": 1,
+      "source": "v1",
+      "why": "forma pełna zamiast „USA” z v1 (przyjęta już w kandydatach)"
+    },
+    {
+      "text": "Meksyk",
+      "level": 2,
+      "source": "v1"
+    },
+    {
+      "text": "Chiny",
+      "level": 1,
+      "source": "v1"
+    },
+    {
+      "text": "Indie",
+      "level": 2,
+      "source": "v1"
+    },
+    {
+      "text": "Włochy",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Hiszpania",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Japonia",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Grecja",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Egipt",
+      "level": 1,
+      "source": "new",
+      "why": "z trójki Egipt/Piramidy/Nil zostaje kraj (piramidy, faraon, Hurghada, nurkowanie, all inclusive)"
+    },
+    {
+      "text": "Brazylia",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Australia",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Kanada",
+      "level": 1,
+      "source": "new",
+      "why": "poziom 2→1"
+    },
+    {
+      "text": "Szwecja",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Holandia",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Szwajcaria",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Turcja",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Chorwacja",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Islandia",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Argentyna",
+      "level": 2,
+      "source": "new",
+      "why": "poziom 3→2"
+    },
+    {
+      "text": "Tajlandia",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Maroko",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Nowy Jork",
+      "level": 1,
+      "source": "new",
+      "why": "z pary Nowy Jork/Statua Wolności zostaje miasto (więcej skojarzeń: Times Square, taksówki, Central Park)"
+    },
+    {
+      "text": "Berlin",
+      "level": 2,
+      "source": "new",
+      "why": "para z Niemcy sprawdzona: wspólne ≤ 2 (mur, Brama Brandenburska vs autostrady, porządek, Oktoberfest)"
+    },
+    {
+      "text": "Barcelona",
+      "level": 2,
+      "source": "new",
+      "why": "para z Hiszpania sprawdzona: wspólne ≤ 2 (Sagrada Familia, Gaudí, FC Barcelona vs corrida, flamenco, siesta)"
+    },
+    {
+      "text": "Wenecja",
+      "level": 2,
+      "source": "new",
+      "why": "Gondola odpadła w audycie Pojazdów, więc kolizji już nie ma"
+    },
+    {
+      "text": "Praga",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Wiedeń",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Tokio",
+      "level": 2,
+      "source": "new",
+      "why": "para z Japonia sprawdzona: wspólne ≤ 2 (neony, tłum w metrze, Shibuya vs samuraje, kimono, sakura)"
+    },
+    {
+      "text": "Dubaj",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Rio de Janeiro",
+      "level": 2,
+      "source": "new",
+      "why": "para z Brazylia na granicy (karnawał, samba); Rio ma własne skojarzenia: Copacabana, Głowa Cukru, fawele"
+    },
+    {
+      "text": "Stambuł",
+      "level": 3,
+      "source": "new",
+      "why": "para z Turcja sprawdzona: wspólne ≤ 2 (Bosfor, Europa/Azja vs all inclusive, Antalya)"
+    },
+    {
+      "text": "Wieża Eiffla",
+      "level": 1,
+      "source": "new",
+      "why": "z trójki Francja/Paryż/Wieża Eiffla odpada Paryż (dzieli ≥ 3 skojarzenia z oboma)"
+    },
+    {
+      "text": "Koloseum",
+      "level": 1,
+      "source": "new",
+      "why": "z trójki Włochy/Rzym/Koloseum odpada Rzym; Gladiator odpadł w audycie Filmów"
+    },
+    {
+      "text": "Big Ben",
+      "level": 1,
+      "source": "new",
+      "why": "z trójki Wielka Brytania/Londyn/Big Ben odpada Londyn"
+    },
+    {
+      "text": "Wielki Mur",
+      "level": 2,
+      "source": "new",
+      "was": "Wielki Mur Chiński",
+      "why": "„Chiński” w nazwie podpowiada sąsiednie hasło Chiny; w tej kategorii „Wielki Mur” jest jednoznaczny"
+    },
+    {
+      "text": "Tadź Mahal",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Machu Picchu",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Stonehenge",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Sahara",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Mount Everest",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Amazonia",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Wodospad Niagara",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Wielki Kanion",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Kilimandżaro",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Hawaje",
+      "level": 2,
+      "source": "new",
+      "why": "stan USA, ale osobne skojarzenia (hula, wulkany, wieńce z kwiatów); para z Surfing w Sporcie ≤ 2 wspólne"
+    },
+    {
+      "text": "Akropol",
+      "level": 3,
+      "source": "new",
+      "why": "para z Grecja sprawdzona: wspólne ≤ 2 (Partenon, kolumny vs wyspy, gyros, oliwki)"
+    },
+    {
+      "text": "Opera w Sydney",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Antarktyda",
+      "level": 2,
+      "source": "new",
+      "why": "wybrana zamiast Bieguna Północnego (bliska para: lód, zimno, polarnicy)"
+    }
+  ],
+  "rejected": [
+    {
+      "text": "Paryż",
+      "reason": "bliska para z Francja i z Wieża Eiffla (wieża, croissant, romantyzm, Luwr); zostają kraj i budowla"
+    },
+    {
+      "text": "Londyn",
+      "reason": "bliska para z Wielka Brytania i z Big Ben (Big Ben, królowa, deszcz, piętrowy autobus)"
+    },
+    {
+      "text": "Rzym",
+      "reason": "bliska para z Włochy i z Koloseum (Koloseum, starożytność, pizza, Watykan)"
+    },
+    {
+      "text": "Las Vegas",
+      "reason": "główne skojarzenia to hazard (kasyna, ruletka) i wieczory kawalerskie, czyli treści 18+; spójnie z zakazem alkoholu (gra 16+)"
+    },
+    {
+      "text": "Hollywood",
+      "reason": "dzielnica, nie miasto; bliska para z Gala Oscarów w Okazjach (gwiazdy, czerwony dywan, Oscary)"
+    },
+    {
+      "text": "Lizbona",
+      "reason": "test 17/50: mało kto poda 3 skojarzenia (weto A=2, C=2)"
+    },
+    {
+      "text": "Piramidy",
+      "reason": "bliska para z Egipt (faraon, mumie, pustynia, wielbłąd)"
+    },
+    {
+      "text": "Statua Wolności",
+      "reason": "bliska para z Nowy Jork (pochodnia i Manhattan to pierwsze skojarzenia z obu)"
+    },
+    {
+      "text": "Krzywa Wieża w Pizie",
+      "reason": "klaster włoski (Włochy, Koloseum, Wenecja = 3) i „Pizie” podsuwa skojarzenie z pizzą"
+    },
+    {
+      "text": "Alpy",
+      "reason": "bliska para z Szwajcaria (góry, narty, ser, krowy); leżą w kilku krajach"
+    },
+    {
+      "text": "Biegun Północny",
+      "reason": "bliska para z Antarktyda (lód, zimno, polarnicy); zostaje Antarktyda"
+    },
+    {
+      "text": "Disneyland",
+      "reason": "marka parku w kilku krajach; bliska para z Wesołe miasteczko (Miejsca) i Myszka Miki (Postacie)"
+    },
+    {
+      "text": "Nil",
+      "reason": "bliska para z Egipt i mało własnych skojarzeń (rzeka, krokodyle, Egipt)"
+    },
+    {
+      "text": "Wyspa Wielkanocna",
+      "reason": "test 17/50: jedno skojarzenie (posągi), nazwa myli z Wielkanocą (weto A=2, C=2)"
+    }
+  ],
+  "crossCategory": [
+    {
+      "text": "Koloseum",
+      "other": "movies:Gladiator (odrzucony w audycie Filmów)",
+      "decision": "zostaje"
+    },
+    {
+      "text": "Wenecja",
+      "other": "vehicles:Gondola (odrzucona w audycie Pojazdów)",
+      "decision": "zostaje"
+    },
+    {
+      "text": "Hollywood",
+      "other": "occasions:Gala Oscarów",
+      "decision": "odrzucone w Dookoła świata"
+    },
+    {
+      "text": "Disneyland",
+      "other": "places:Wesołe miasteczko, characters:Myszka Miki",
+      "decision": "odrzucone"
+    },
+    {
+      "text": "Las Vegas",
+      "other": "occasions:Wieczór kawalerski (odrzucony)",
+      "decision": "odrzucone (hazard 18+)"
+    },
+    {
+      "text": "Argentyna",
+      "other": "characters:Lionel Messi",
+      "decision": "zostaje; kraj ma więcej skojarzeń (tango, Buenos Aires, stek)"
+    },
+    {
+      "text": "Egipt",
+      "other": "characters:Kleopatra",
+      "decision": "zostaje; wspólne ≤ 2"
+    },
+    {
+      "text": "Australia",
+      "other": "animals:Kangur, animals:Koala",
+      "decision": "zostaje; wspólne ≤ 2"
+    },
+    {
+      "text": "Antarktyda",
+      "other": "animals:Pingwin",
+      "decision": "zostaje, ale na granicy (lód, zimno); D2 może sprawdzić parę"
+    },
+    {
+      "text": "Japonia",
+      "other": "food:Sushi",
+      "decision": "zostaje; wspólne ≤ 2"
+    },
+    {
+      "text": "Włochy",
+      "other": "food:Pizza, food:Spaghetti",
+      "decision": "zostaje; kraj ma szersze skojarzenia"
+    },
+    {
+      "text": "Hawaje",
+      "other": "sports:Surfing",
+      "decision": "zostaje; wspólne ≤ 2"
+    },
+    {
+      "text": "Sahara",
+      "other": "places:Pustynia (odrzucona), poland:Pustynia Błędowska",
+      "decision": "zostaje"
+    },
+    {
+      "text": "Amazonia",
+      "other": "places:Dżungla",
+      "decision": "zostaje; wspólne ≤ 2"
+    },
+    {
+      "text": "Nowy Jork",
+      "other": "places:Drapacz chmur (odrzucony)",
+      "decision": "zostaje"
+    }
+  ]
+}

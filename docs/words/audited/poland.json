@@ -1,0 +1,475 @@
+{
+  "id": "poland",
+  "name": "Polskie klimaty",
+  "icon": "Kogut z wycinanki łowickiej",
+  "target": 50,
+  "words": [
+    {
+      "text": "Zakopane",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Morskie Oko",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Giewont",
+      "level": 2,
+      "source": "new",
+      "why": "klaster tatrzański: Zakopane, Morskie Oko, Giewont = 3 (limit); Ciupaga i Zakopianka odpadły"
+    },
+    {
+      "text": "Hel",
+      "level": 2,
+      "source": "new",
+      "why": "homonim z gazem, ale w tej kategorii jednoznaczny; poziom 1→2"
+    },
+    {
+      "text": "Pałac Kultury",
+      "level": 1,
+      "source": "new",
+      "why": "para z Warszawa: wspólne ≤ 2 (patrz Warszawa)"
+    },
+    {
+      "text": "Bałtyk",
+      "level": 1,
+      "source": "new",
+      "why": "para z Parawan, Hel i Bursztyn sprawdzona: wspólna jest głównie plaża"
+    },
+    {
+      "text": "Mazury",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Kraków",
+      "level": 1,
+      "source": "new",
+      "why": "z pary Kraków/Wawel zostaje miasto (Rynek, Sukiennice, obwarzanki, hejnał); Wawel dzieli skojarzenia też ze Smokiem Wawelskim"
+    },
+    {
+      "text": "Gdańsk",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Wrocław",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Toruń",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Sopot",
+      "level": 1,
+      "source": "new",
+      "why": "para z Gdańsk (Trójmiasto) sprawdzona: wspólne ≤ 2 (molo, Monciak, Krzywy Domek vs Neptun, Żuraw, stocznia)"
+    },
+    {
+      "text": "Warszawa",
+      "level": 1,
+      "source": "v1",
+      "why": "przeniesiona z Miejsc v1; para z Pałac Kultury sprawdzona: wspólne ≤ 2 (stolica, korki, Syrenka vs Stalin, iglica, taras)"
+    },
+    {
+      "text": "Malbork",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Wieliczka",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Bieszczady",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Pustynia Błędowska",
+      "level": 3,
+      "source": "new",
+      "why": "polska ciekawostka (piasek, wojsko, „polska Sahara”); para z Sahara ≤ 2 wspólne"
+    },
+    {
+      "text": "Spodek",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Łazienki Królewskie",
+      "level": 3,
+      "source": "new"
+    },
+    {
+      "text": "Działka",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Grzybobranie",
+      "level": 1,
+      "source": "new",
+      "why": "czynność bez daty, więc nie Okazje; typowo polska"
+    },
+    {
+      "text": "Trzepak",
+      "level": 2,
+      "source": "new",
+      "why": "poziom 1→2"
+    },
+    {
+      "text": "Meblościanka",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Bar mleczny",
+      "level": 2,
+      "source": "new",
+      "why": "poziom 1→2"
+    },
+    {
+      "text": "Kiosk Ruchu",
+      "level": 3,
+      "source": "new",
+      "why": "kioski Ruchu znikają, 17-latek zna je słabiej, stąd poziom 3; poziom 2→3"
+    },
+    {
+      "text": "Blokowisko",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Dywan na ścianie",
+      "level": 3,
+      "source": "new",
+      "why": "PRL znany młodym z domów dziadków i memów; klaster wnętrz PRL = 3 (Meblościanka, Dywan na ścianie, Cerata)"
+    },
+    {
+      "text": "Maluch",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Bursztyn",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Żabka",
+      "level": 1,
+      "source": "new",
+      "why": "w tej kategorii jednoznacznie sklep; inna pisownia niż Żaba w Zwierzętach"
+    },
+    {
+      "text": "BLIK",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Paczkomat",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Disco polo",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Allegro",
+      "level": 1,
+      "source": "new",
+      "why": "marka, ale ikona współczesności; para z Paczkomat sprawdzona: wspólne ≤ 2 (aukcje, „kup teraz” vs kod, skrytka, 24 h)"
+    },
+    {
+      "text": "Empik",
+      "level": 2,
+      "source": "new",
+      "why": "marka, ale ikona współczesności (książki, płyty, prezenty, bon)"
+    },
+    {
+      "text": "Złotówka",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Orzeł Biały",
+      "level": 1,
+      "source": "new",
+      "why": "godło (korona, czerwone tło, mecze „Orłów”), inne skojarzenia niż drapieżnik Orzeł w Zwierzętach"
+    },
+    {
+      "text": "Mazurek Dąbrowskiego",
+      "level": 2,
+      "source": "new",
+      "why": "symbol narodowy, nie polityka; to utwór, stąd poziom 2; poziom 1→2"
+    },
+    {
+      "text": "Skakanie w gumę",
+      "level": 3,
+      "source": "new",
+      "why": "zabawa podwórkowa, dziś rzadsza; poziom 3; poziom 2→3"
+    },
+    {
+      "text": "Podchody",
+      "level": 2,
+      "source": "new"
+    },
+    {
+      "text": "Sanatorium",
+      "level": 3,
+      "source": "new",
+      "why": "skojarzenia typowo polskie (kuracjusze, NFZ, dancing), młodsi znają je słabiej; poziom 3; poziom 2→3"
+    },
+    {
+      "text": "Cerata",
+      "level": 3,
+      "source": "new",
+      "why": "pierwszeństwo Polskie klimaty > W domu; poziom 3, bo skojarzenia dzielone z Meblościanką (babcia, PRL)"
+    },
+    {
+      "text": "Parawan",
+      "level": 1,
+      "source": "new"
+    },
+    {
+      "text": "Dobranocka",
+      "level": 2,
+      "source": "new",
+      "why": "pasmo TV, nie tytuł; postacie z bajek są osobno w Postaciach"
+    },
+    {
+      "text": "Poznań",
+      "level": 2,
+      "source": "audit",
+      "why": "brakujące duże miasto (koziołki, rogale świętomarcińskie, Lech, pyry); klaster miast = 7"
+    },
+    {
+      "text": "Familiada",
+      "level": 2,
+      "source": "audit",
+      "why": "teleturniej od 1994, znany obu pokoleniom (Strasburger, suchary, „Mamy to!”); to nie film ani serial"
+    },
+    {
+      "text": "Librus",
+      "level": 2,
+      "source": "audit",
+      "why": "ikona współczesnej szkoły znana uczniom i rodzicom (oceny, uwagi, wiadomości od wychowawczyni)"
+    },
+    {
+      "text": "Świadectwo z paskiem",
+      "level": 2,
+      "source": "audit",
+      "why": "polski szkolny zwyczaj nieznany za granicą (czerwony pasek, średnia, nagroda książkowa)"
+    },
+    {
+      "text": "Biskupin",
+      "level": 3,
+      "source": "audit",
+      "why": "klasyk wycieczek szkolnych i podręcznika historii (gród, palisada, Słowianie)"
+    },
+    {
+      "text": "Kazimierz Dolny",
+      "level": 3,
+      "source": "audit",
+      "why": "miasteczko artystów nad Wisłą (rynek, kogut z ciasta, malarze); uzupełnia klaster zabytków poza Krakowem i Warszawą"
+    }
+  ],
+  "rejected": [
+    {
+      "text": "Wawel",
+      "reason": "bliska para z Kraków (smok, królowie, zamek, Wisła) i Smok Wawelski w Postaciach"
+    },
+    {
+      "text": "Wisła",
+      "reason": "homonim: rzeka, miasto (Małysz, skocznia) i klub, wszystkie polskie, więc kategoria nie rozstrzyga"
+    },
+    {
+      "text": "Śnieżka",
+      "reason": "homonim z marką farb (też polską) i bliskość z Królewna Śnieżka w Postaciach; klaster górski"
+    },
+    {
+      "text": "Puszcza Białowieska",
+      "reason": "bliska para z Żubr w Zwierzętach; część skojarzeń polityczna (wycinka, granica)"
+    },
+    {
+      "text": "Stadion Narodowy",
+      "reason": "bliska para ze Stadion w Miejscach (mecz, kibice, koncerty, trybuny) i klaster warszawski"
+    },
+    {
+      "text": "Hejnał mariacki",
+      "reason": "klaster krakowski; nazwa zdradza Kraków, a Kraków zostaje"
+    },
+    {
+      "text": "Pewex",
+      "reason": "test 17-latka: nie zna i nie poda 3 skojarzeń"
+    },
+    {
+      "text": "Polonez",
+      "reason": "homonim: samochód i taniec (studniówka), oba polskie, więc kategoria nie rozstrzyga"
+    },
+    {
+      "text": "Pralka Frania",
+      "reason": "test 17-latka: nie zna i nie poda 3 skojarzeń"
+    },
+    {
+      "text": "Saturator",
+      "reason": "test 17-latka: nie zna; granica z Jedzeniem (woda sodowa)"
+    },
+    {
+      "text": "Wycinanka łowicka",
+      "reason": "ikona kategorii to kogut z wycinanki łowickiej, więc Impostor dostaje podpowiedź"
+    },
+    {
+      "text": "Ciupaga",
+      "reason": "bliska para z Janosik w Postaciach (ciupaga to jego atrybut) i z Zakopanem"
+    },
+    {
+      "text": "Cepelia",
+      "reason": "niszowe dla młodych i części dorosłych"
+    },
+    {
+      "text": "PKP",
+      "reason": "skrót-marka; bliska para z Pociąg w Pojazdach i Dworzec kolejowy w Miejscach (opóźnienia, konduktor, peron, bilet)"
+    },
+    {
+      "text": "Gra w kapsle",
+      "reason": "test 17-latka: nie zna zasad; klaster zabaw podwórkowych (zostają Podchody i Skakanie w gumę)"
+    },
+    {
+      "text": "Lotto",
+      "reason": "gra losowa (hazard, 18+); spójnie z zakazem alkoholu i z odrzuceniem Las Vegas"
+    },
+    {
+      "text": "Sklepik szkolny",
+      "reason": "typ miejsca, nie tylko polski (Miejsca); bliska para ze Szkoła"
+    },
+    {
+      "text": "Kulig",
+      "reason": "to samo hasło jest w Okazjach; pierwszeństwo 2.2: Okazje > Polskie klimaty"
+    },
+    {
+      "text": "Zakopianka",
+      "reason": "bliska para z Zakopane i wąskie skojarzenia (korki, droga)"
+    },
+    {
+      "text": "Szklanka w koszyczku",
+      "reason": "test 17-latka i mało skojarzeń (herbata, PRL, pociąg); weto A=2, C=2"
+    }
+  ],
+  "crossCategory": [
+    {
+      "text": "Orzeł Biały",
+      "other": "animals:Orzeł",
+      "decision": "zostaje; różne skojarzenia (godło, korona, „Orły” vs drapieżnik, gniazdo, wzrok)"
+    },
+    {
+      "text": "Kulig",
+      "other": "occasions:Kulig",
+      "decision": "odrzucone w Polskich klimatach (pierwszeństwo Okazje)"
+    },
+    {
+      "text": "Żabka",
+      "other": "animals:Żaba",
+      "decision": "zostaje; inna pisownia, kategoria rozstrzyga"
+    },
+    {
+      "text": "Kraków",
+      "other": "characters:Smok Wawelski, food:Obwarzanek",
+      "decision": "zostaje; Wawel odrzucony"
+    },
+    {
+      "text": "Toruń",
+      "other": "characters:Mikołaj Kopernik, food:Piernik",
+      "decision": "zostaje; wspólne ≤ 2"
+    },
+    {
+      "text": "Malbork",
+      "other": "places:Zamek",
+      "decision": "zostaje; Krzyżacy odpadli w Filmach"
+    },
+    {
+      "text": "Zakopane",
+      "other": "food:Oscypek, characters:Janosik",
+      "decision": "zostaje; Ciupaga odrzucona"
+    },
+    {
+      "text": "Ciupaga",
+      "other": "characters:Janosik",
+      "decision": "odrzucone w Polskich klimatach (pierwszeństwo Postacie)"
+    },
+    {
+      "text": "Puszcza Białowieska",
+      "other": "animals:Żubr",
+      "decision": "odrzucone"
+    },
+    {
+      "text": "Stadion Narodowy",
+      "other": "places:Stadion",
+      "decision": "odrzucone"
+    },
+    {
+      "text": "PKP",
+      "other": "vehicles:Pociąg, places:Dworzec kolejowy",
+      "decision": "odrzucone"
+    },
+    {
+      "text": "Sopot",
+      "other": "places:Molo",
+      "decision": "zostaje; Molo odrzucone w Miejscach"
+    },
+    {
+      "text": "Bar mleczny",
+      "other": "food:Pierogi",
+      "decision": "zostaje (miejsce, 2.2 przykład)"
+    },
+    {
+      "text": "Dobranocka",
+      "other": "characters:Miś Uszatek, characters:Reksio",
+      "decision": "zostaje; to pasmo TV, wspólne ≤ 2"
+    },
+    {
+      "text": "Mazurek Dąbrowskiego",
+      "other": "occasions:Święto Niepodległości (odrzucone)",
+      "decision": "zostaje"
+    },
+    {
+      "text": "Disco polo",
+      "other": "occasions:Wesele, places:Dyskoteka",
+      "decision": "zostaje; wspólne ≤ 2"
+    },
+    {
+      "text": "Bałtyk",
+      "other": "places:Plaża",
+      "decision": "zostaje; wspólne ≤ 2"
+    },
+    {
+      "text": "Familiada",
+      "other": "movies (programy TV)",
+      "decision": "zostaje; teleturniej, nie film ani serial; D2 może potwierdzić granicę"
+    },
+    {
+      "text": "Librus",
+      "other": "places:Szkoła",
+      "decision": "zostaje; wspólne ≤ 2"
+    },
+    {
+      "text": "Cerata",
+      "other": "home (przedmioty domowe)",
+      "decision": "zostaje; pierwszeństwo Polskie klimaty > W domu"
+    },
+    {
+      "text": "Pustynia Błędowska",
+      "other": "world:Sahara",
+      "decision": "zostaje; wspólne ≤ 2"
+    }
+  ]
+}

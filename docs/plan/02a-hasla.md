@@ -68,3 +68,8 @@ Przyjęte rekomendacje z [02-kategorie.md](../words/research/02-kategorie.md):
 
 Status: faza B zamknięta, faza C (generowanie) w realizacji. Pliki robocze: `docs/words/candidates/<id>.json`.
 7. **Chleb, Lis i Klucze zostają** (decyzja 2026-12-15). Zamiast nich zmieniamy ikony kategorii food, animals i home. Zasada: ikona nie przedstawia żadnego hasła ze swojej kategorii (sprawdza to audytor D2 dla wszystkich 12 ikon).
+8. **Baza przyjęta po audycie D1** (2026-12-15): 644 hasła w 12 kategoriach. Audyt D2 (przerwany, bez zmian w plikach) i faza E pominięte na rzecz prototypu gry; można do nich wrócić. **Bez hazardu** (Las Vegas, Lotto odrzucone).
+
+## Integracja (faza F)
+
+Źródło prawdy: `docs/words/audited/<id>.json`. Po każdej zmianie: `npm run build:words` (skrypt `scripts/build-words.mjs`) generuje `src/lib/data/words.ts`. Testy liczności, unikalności i długości dochodzą w etapie 4.

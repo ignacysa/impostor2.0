@@ -13,7 +13,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "check": "svelte-check --tsconfig ./tsconfig.json --fail-on-warnings && tsc --noEmit -p src/lib/core/tsconfig.json && tsc --noEmit -p tsconfig.node.json",
-    "check:bundle": "node scripts/check-bundle.mjs"
+    "check:bundle": "node scripts/check-bundle.mjs",
+    "build:words": "node scripts/build-words.mjs"
   },
   "devDependencies": {
     "@capacitor/cli": "9.2.0",
