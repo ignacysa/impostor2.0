@@ -4,15 +4,32 @@
 |---|---|---|
 | 0 | Fundamenty: repo, CLAUDE.md, wtyczki, zasada orchestratora | ✅ gotowe |
 | 1 | Kierunek wizualny: styl, paleta, typografia, logo ([plan](01-styl-wizualny.md)) | ✅ zaakceptowany |
-| 2 | Projekt gry: ekrany, przepływ, zasady ([plan](02-projekt-gry.md)) | 🔄 makiety i specyfikacja logiki gotowe, czekają decyzje 5–7 |
-| 2a | Baza haseł: ≥500 haseł w ~10 kategoriach ([plan](02a-hasla.md)) | 🔄 faza A (research) gotowa, czeka faza B (decyzje 1–4) |
-| 3 | Scaffolding: Vite, Svelte 5, TS, Vitest, Capacitor | ⏳ |
+| 2 | Projekt gry: ekrany, przepływ, zasady ([plan](02-projekt-gry.md)) | ✅ makiety i specyfikacja logiki zaakceptowane (2026-12-15); do poprawki makieta ekranu głównego (kategorie, „Zeruj punkty”) |
+| 2a | Baza haseł: ≥500 haseł w ~10 kategoriach ([plan](02a-hasla.md)) | 🔄 fazy A–C gotowe (829 kandydatów), w realizacji faza D1 (audyt per grupa, 4 agentów) |
+| 3 | Scaffolding: Vite, Svelte 5, TS, Vitest, Capacitor ([plan](03-scaffolding.md)) | ✅ gotowe 2026-12-15 |
 | 4 | Logika gry (`core/`) z testami | ⏳ |
 | 5 | Ekrany i UI | ⏳ |
 | 6 | Android: APK, podpisywanie, release w GitHub Actions | ⏳ |
 | 7 | Audyt, testy na telefonie, wydanie v2.0.0 | ⏳ |
 
-## Gdzie skończyliśmy (2026-12-14)
+## Gdzie skończyliśmy (2026-12-15)
+
+**Decyzje właściciela (2026-12-15):** wszystkie 7 rekomendacji przyjęte (zapis w `CLAUDE.md`, `02a-hasla.md`, `02-logika.md`). Dodatkowo: bez Rosji, ubrania poza bazą.
+
+**W toku:**
+- etap 2a, faza D1: 4 audytorów równolegle (po 3 kategorie) → `docs/words/audited/<id>.json`; potem D2: jeden audytor na całości (kolizje między kategoriami, świeże oko);
+- etap 3 zamknięty: szkielet, style i czcionki, projekt Android, CI. Notatki na etap 6: [06-android-notatki.md](06-android-notatki.md).
+
+**Dalej:**
+- faza E: przegląd haseł przez właściciela (artefakt);
+- nowe ikony kategorii Jedzenie, Zwierzęta i W domu (obecne przedstawiają hasła Chleb, Lis, Klucze);
+- etap 4: logika `core/` z testami według `02-logika.md` (plan do akceptacji);
+- dług techniczny: własny podzbiór czcionek PL (teraz 264 KB woff2 latin + latin-ext, cel z STYLE.md ok. 70 KB); tekstury `--tex-paper`/`--tex-wood` (WebP) jeszcze nie istnieją;
+- aktualizacja makiety ekranu głównego o finalne kategorie i „Zeruj punkty”;
+
+---
+
+## Historia: stan na 2026-12-14
 
 **Gotowe:**
 - styl i logo (`docs/design/`)

@@ -144,6 +144,8 @@ Skrót: **zostaw** / **usuń** / **przenieś**. Hasła niewymienione zostają.
 
 ## Decyzje do fazy B
 
+> **Rozstrzygnięte 2026-12-15** (szczegóły w [02a-hasla.md](../../plan/02a-hasla.md)): 12 kategorii; Muzyka do rezerwy; prawdziwe osoby ≤ 40%; bez alkoholu; bez Rosji; ubrania poza bazą.
+
 1. Zestaw 12 kategorii z pkt 2.1, ewentualnie wersja z 10 kategoriami (bez Pojazdów i Okazji).
 2. Muzyka idzie do rezerwy, a jej legendy trafiają do Postaci. Czy właściciel się zgadza?
 3. Prawdziwi ludzie w Postaciach (≤ 40%) czy tylko postacie fikcyjne?

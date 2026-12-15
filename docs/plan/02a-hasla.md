@@ -1,6 +1,6 @@
 # Etap 2a: baza haseł i kategorii (duże zadanie)
 
-Status: ✅ plan zaakceptowany 2026-12-14. W realizacji: faza A (research).
+Status: ✅ plan zaakceptowany 2026-12-14. Faza A i B gotowe, w realizacji: faza C (generowanie).
 
 ## Cel
 
@@ -54,3 +54,17 @@ export const CATEGORIES: readonly Category[] = [ /* ... */ ];
 1. Lista proponowanych kategorii jest punktem wyjścia. Finalną zatwierdzamy w fazie B.
 2. **SGGW i wewnętrzne żarty z v1** nie trafiają do bazy wbudowanej. Ewentualnie wrócą jako przyszła funkcja „własne kategorie”.
 3. **Bez kategorii 18+.**
+
+## Decyzje właściciela, faza B (2026-12-15)
+
+Przyjęte rekomendacje z [02-kategorie.md](../words/research/02-kategorie.md):
+
+1. **12 kategorii** z pkt 2.1 (`food`, `animals`, `places`, `home`, `jobs`, `sports`, `vehicles`, `world`, `poland`, `movies`, `characters`, `occasions`), cel ok. 620 haseł.
+2. **Muzyka do rezerwy.** Ok. 10 legend muzyki trafia do Postaci.
+3. **Prawdziwe osoby w Postaciach do 40%**, bez polityków, postaci religijnych i influencerów.
+4. **Bez alkoholu** w Jedzeniu i piciu.
+5. **Bez Rosji** w „Dookoła świata” (domyślna rekomendacja researchu, lekki klimat gry).
+6. **Ubrania poza bazą.** 13. kategorią w przyszłości będzie raczej rezerwa nr 1 „Internet i technologia”.
+
+Status: faza B zamknięta, faza C (generowanie) w realizacji. Pliki robocze: `docs/words/candidates/<id>.json`.
+7. **Chleb, Lis i Klucze zostają** (decyzja 2026-12-15). Zamiast nich zmieniamy ikony kategorii food, animals i home. Zasada: ikona nie przedstawia żadnego hasła ze swojej kategorii (sprawdza to audytor D2 dla wszystkich 12 ikon).

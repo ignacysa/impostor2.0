@@ -78,13 +78,16 @@ Przepływ ekranów: `Setup → Cards → Discussion → Voting → Results → (
 
 ## Polecenia
 
-Zostaną uzupełnione przy scaffoldingu projektu. Planowane:
+Wymagany Node 24+ (w `.nvmrc`: 26). Zależności instalujemy przez `npm ci`, wersje są zapisane dokładnie (`.npmrc`: `save-exact=true`).
 
 ```
-npm run dev          # dev server (npm run dev -- --host: podgląd na telefonie w tej samej sieci Wi-Fi)
-npm run build        # build web do dist/
-npm test             # Vitest
-npm run check        # svelte-check (typy)
+npm ci               # instalacja zależności z package-lock.json
+npm run dev          # dev server Vite (npm run dev -- --host: podgląd na telefonie w tej samej sieci Wi-Fi)
+npm run build        # build web do dist/ (ścieżki względne, base './')
+npm run preview      # podgląd zbudowanego dist/
+npm test             # Vitest, jednorazowo (src/**/*.test.ts, środowisko node)
+npm run test:watch   # Vitest w trybie watch
+npm run check        # svelte-check (bez ostrzeżeń) + tsc dla src/lib/core (bez DOM i bez importów pakietów) + tsc dla vite.config.ts
 npx cap sync android # kopiuje dist/ do projektu Android
 ```
 
@@ -135,7 +138,7 @@ Orchestrator sam dobiera agenta do zadania. Agenci z wtyczek mają `subagent_typ
 
 - **Pełny brief:** agent startuje bez kontekstu rozmowy. Brief zawiera cel, pliki, które wolno zmieniać, kryteria akceptacji, format raportu i przypomnienie: *Svelte 5 z runes, TypeScript strict, nie React*. Agent ma też przestrzegać zasad z tego pliku.
 - **Równoległość bez konfliktów:** agenci pracujący jednocześnie mają **rozłączne zbiory plików**. Jeśli dwa zadania muszą zmienić te same pliki, idą po kolei albo w osobnych worktree (`isolation: "worktree"`), a orchestrator scala wyniki.
-- **Limit:** najwyżej **4 agentów naraz**, żeby nie przeciążać komputera.
+- **Limit:** najwyżej **6 agentów naraz**. Agenci myślą w chmurze, lokalnie obciążają komputer (6 rdzeni, 8 GB RAM) głównie poleceniami w terminalu. Dlatego naraz najwyżej **2 agentów z ciężkimi poleceniami** (`npm install`/`ci`, `build`, Playwright). Pozostali to zadania „lekkie” (pisanie plików, research, audyt).
 - **Kolejność typowa:** najpierw `core` i jego testy, potem UI, które z nich korzysta, na końcu audyt.
 - **Większe etapy:** gdy etap wymaga wielu agentów w kilku fazach (np. kodowanie, potem weryfikacja każdego wyniku), orchestrator może użyć narzędzia Workflow. Zapowiada to w jednym zdaniu przed startem.
 - **Drobne poprawki** (literówka, jedna linia) orchestrator robi sam, bez delegowania.
@@ -164,3 +167,8 @@ Orchestrator sam dobiera agenta do zadania. Agenci z wtyczek mają `subagent_typ
 - **2026-12-14:** Ekrany: Główny → Losowanie (karty w 2 kolumnach, odkrycie raz, potem blokada) → Głosowanie (zasady v1, tablica głosów ukryta) → Wyniki. Szczegóły w `docs/plan/02-projekt-gry.md`.
 - **2026-12-14:** Gracze: min. 3, bez górnego limitu. Baza haseł ≥ 500 w ~10 kategoriach, bez 18+ i bez SGGW (`docs/plan/02a-hasla.md`).
 - **2026-12-14:** Zasada orchestratora: główna sesja planuje etapy w `docs/plan/` i deleguje realizację do agentów, maksymalnie 4 równolegle, na rozłącznych plikach.
+- **2026-12-15:** Kategorie (faza B etapu 2a): 12 kategorii, Muzyka do rezerwy (legendy do Postaci), prawdziwe osoby w Postaciach ≤ 40%, bez alkoholu, bez Rosji, ubrania poza bazą.
+- **2026-12-15:** Logika (`02-logika.md`, Q1–Q3): pełne głosowanie z samymi „Pomiń” → wygrywają Impostorzy; punkty zerowane tylko ręcznie („Zeruj punkty”); runda w toku zapisywana i wznawiana, odkryta karta wraca zablokowana.
+- **2026-12-15:** Scaffolding (`docs/plan/03-scaffolding.md`): Node 26 LTS, TypeScript 6.0 (do wydania TS 7.1, które wspiera svelte-check), appId `io.github.ignacysa.impostor`, nazwa aplikacji „Impostor”.
+- **2026-12-15:** Limit równoległych agentów podniesiony z 4 do 6, w tym najwyżej 2 z ciężkimi poleceniami lokalnymi (install, build, Playwright).
+- **2026-12-15:** Hasła Chleb, Lis i Klucze zostają w bazie. Ikony kategorii Jedzenie (bochenek chleba), Zwierzęta (głowa lisa) i W domu (stary klucz) trzeba zmienić, bo podpowiadają hasło Impostorowi. Zasada: ikona kategorii nie może przedstawiać żadnego hasła z tej kategorii.

@@ -1,6 +1,6 @@
 # Etap 2.2: specyfikacja logiki gry (`src/lib/core`)
 
-Status: 📝 projekt do akceptacji. Podstawa: [02-projekt-gry.md](02-projekt-gry.md) (z „Decyzjami właściciela”), zasady v1, [02a-hasla.md](02a-hasla.md) (format bazy haseł).
+Status: ✅ zaakceptowany 2026-12-15 (pytania Q1–Q3 rozstrzygnięte zgodnie z rekomendacjami, patrz sekcja 6). Podstawa: [02-projekt-gry.md](02-projekt-gry.md) (z „Decyzjami właściciela”), zasady v1, [02a-hasla.md](02a-hasla.md) (format bazy haseł).
 Ten dokument jest kontraktem dla etapu 4: implementacja `core/` i testy Vitest mają się z nim zgadzać 1:1. Zmiana zasad oznacza zmianę tego pliku.
 
 ## 0. Konwencje
@@ -517,6 +517,8 @@ Fixtury: gracze `a, b, c, …` (id = mała litera, imię = wielka). Bank `BANK`:
 - **T48** (niemutowalność) Każda publiczna funkcja z sekcji 2 wywołana na zamrożonym wejściu nie rzuca `TypeError` i zwraca nowy obiekt (`!==` wejścia) przy zmianie stanu.
 
 ## 6. Pytania do właściciela
+
+> **Rozstrzygnięte 2026-12-15:** właściciel przyjął wszystkie trzy rekomendacje. Q1: pełne głosowanie z samymi „Pomiń” → wygrywają Impostorzy (+3), koniec przed czasem bez wskazań → `noVotes`. Q2: punkty zerowane tylko ręcznie przyciskiem „Zeruj punkty” na ekranie głównym (z potwierdzeniem). Q3: runda w toku jest zapisywana i wznawiana, odkryta karta wraca zablokowana.
 
 1. **Pełne głosowanie, w którym wszyscy wybrali „Pomiń”.** Decyzja nr 1 dotyczy tylko „Wyników głosowania” (koniec przed czasem). Proponuję:
    - koniec przed czasem bez żadnego wskazania (także po samych „Pomiń”) → tylko ujawnienie, 0 pkt;
