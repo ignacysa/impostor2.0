@@ -7,43 +7,41 @@
 | 2 | Projekt gry: ekrany, przepływ, zasady ([plan](02-projekt-gry.md)) | ✅ makiety i specyfikacja logiki zaakceptowane (2026-12-15); do poprawki makieta ekranu głównego (kategorie, „Zeruj punkty”) |
 | 2a | Baza haseł: ≥500 haseł w ~10 kategoriach ([plan](02a-hasla.md)) | ✅ 644 hasła po audycie D1, w aplikacji (`words.ts`). D2 i przegląd właściciela odłożone |
 | 3 | Scaffolding: Vite, Svelte 5, TS, Vitest, Capacitor ([plan](03-scaffolding.md)) | ✅ gotowe 2026-12-15 |
-| 4 | Logika gry (`core/`) z testami ([plan prototypu](04-prototyp.md)) | 🔄 P1 gotowe, P3 prawie: brak testów sesji |
-| 5 | Ekrany i UI ([plan prototypu](04-prototyp.md)) | 🔄 P2 w połowie: 13 komponentów, bez karty i zasłony |
+| 4 | Logika gry (`core/`) z testami ([plan prototypu](04-prototyp.md)) | ✅ gotowe 2026-12-15: T01–T48, 134 testy |
+| 5 | Ekrany i UI ([plan prototypu](04-prototyp.md)) | ✅ prototyp grywalny 2026-12-15 (przejście w Playwright 360×800); czeka na test właściciela na telefonie |
 | 6 | Android: APK, podpisywanie, release w GitHub Actions | ⏳ |
 | 7 | Audyt, testy na telefonie, wydanie v2.0.0 | ⏳ |
 
-## Gdzie skończyliśmy (2026-12-15)
+## Gdzie skończyliśmy (2026-12-15, wieczór)
 
-**Decyzje właściciela (2026-12-15):** wszystkie 7 rekomendacji przyjęte (zapis w `CLAUDE.md`, `02a-hasla.md`, `02-logika.md`). Dodatkowo: bez Rosji, ubrania poza bazą.
+**Prototyp jest grywalny od początku do końca** ([04-prototyp.md](04-prototyp.md), fazy F1–F5 zamknięte).
 
-**Praca przerwana w trakcie F1/F2 prototypu** ([04-prototyp.md](04-prototyp.md)), dalszy ciąg na innym urządzeniu. Żaden agent nie działa, wszystko jest w repo.
+### Co zrobiono
+- **P3:** testy sesji `src/lib/core/__tests__/session.test.ts` (T13–T18, T43–T48, w tym tabela przejść 4 fazy × 16 zdarzeń i niemutowalność). `session.ts` zgodny ze specyfikacją, bez zmian.
+- **P2:** `PlayingCard`, `CardReveal` (natywny `<dialog>`, awers w DOM tylko przy odkrytej karcie), `ConfirmDialog`, galeria komponentów pod `?gallery` (tylko dev). Ekran „podaj telefon” nie powstał, bo zastąpił go projekt z 02-projekt-gry.md.
+- **P4:** `storage.ts` (rekord `{version: 1, session}`, migracje, kopia nieczytelnych danych, tryb tylko do odczytu dla nowszej wersji), `game.svelte.ts` (`$state.raw`, akcje, karta otwarta tylko w pamięci), `back.ts` (`@capacitor/app` 9.0.2, stos obsługi przycisku wstecz, zamknięcie karty przy zejściu w tło), router w `App.svelte`.
+- **P5–P7:** ekrany Główny, Losowanie, Głosowanie i Wyniki według makiet.
+- **P8:** `npm test` 134/134, `check` 0/0, startowy JS 45,5 KB gzip, brak zewnętrznych URL. Przejście w Playwright 360×800: 3, 4, 5 i 6 graczy, Jester, Chaos, przeładowanie w trakcie losowania (otwarta karta wraca zablokowana) i głosowania, „Wyniki głosowania”, następna runda, punkty w menu. Bez przecieku hasła, zapytań sieciowych i błędów konsoli. `/code-review`: 6 drobnych uwag, 5 poprawionych (m.in. wstecz na wynikach nic nie robi, kopia nieczytelnych danych nie nadpisuje poprzedniej).
 
-### Stan zadań
-
-- **P1 (core: typy, RNG, gracze, pula haseł): gotowe**, testy T01–T12 i T28–T32.
-- **P3 (core: runda, głosowanie, punkty, sesja): prawie gotowe.** Kod wszystkich czterech modułów jest napisany. `round`, `voting` i `scoring` mają testy (T19–T27, T33–T42, część T17). `session.ts` razem z `normalizeSession` **nie ma własnych testów**. Zostało:
-  - testy T13–T16, T17 (`startBlockers` i `play`), T18 i T43–T48 w nowym pliku `src/lib/core/__tests__/session.test.ts` (komentarz w `scoring.test.ts` już się do niego odwołuje), w tym T46 tabela przejść faza × akcja i T48 niemutowalność każdej publicznej funkcji;
-  - przegląd `session.ts` względem `02-logika.md` (1.2 i 3.11).
-- **P2 (komponenty UI): w połowie.** Są: Button, CategoryTile, Icon, Medallion, Ornament, Panel, PlayerRow, RoleStamp, ScreenHeader, Stepper, TextField, Toggle, VoteToken, `card.ts` (typy karty), `plural.ts`. **Nikt ich jeszcze nie oglądał w przeglądarce** ani nie porównał z makietami. Zostało:
-  - `PlayingCard.svelte` (odwracanie tylko `transform`/`opacity`; treść awersu w DOM tylko wtedy, gdy karta jest odkryta);
-  - `HandoffScreen.svelte` („Podaj telefon: <imię>”) i `ConfirmDialog.svelte`;
-  - `src/dev/Gallery.svelte` pod `?gallery`, tylko w dev, poza buildem produkcyjnym;
-  - zrzuty 360×800 i porównanie z `docs/design/canvas/`.
+### Otwarte (do decyzji lub na później)
+- **Test właściciela na telefonie:** `npm run dev -- --host` i gra w tej samej sieci Wi-Fi.
+- Brak numeru rundy w stanie: nagłówki to „Losowanie” i „Wyniki rundy”, a makieta miała „Runda N”. Wymagałoby licznika w `Session` (migracja schematu).
+- Głosowanie da się przerwać tylko przyciskiem wstecz Androida, bez przycisku na ekranie (zgodnie ze specyfikacją).
+- Lista graczy na ekranie głównym ma 1 kolumnę przy 360 px (w makiecie 2), bo przy 2 kolumnach imiona się łamią.
+- Wątpliwości z przeglądu `normalizeSession` (raport P3): Jester nie jest porównywany z `settings.jester`; imię > 20 znaków ze storage zostaje.
+- Znaczenie korony na wynikach: makieta oznacza nią topkę, a STYLE.md §6 zwycięzcę. Zostało jak w makiecie.
+- Odłożone bez zmian: audyt D2 haseł, nowe ikony kategorii (w prototypie inicjał w medalionie), podzbiór czcionek PL, tekstury WebP, ikona `monochrome`.
 
 ### Dalej
-
-- dokończyć P3 i P2 (równolegle) → F3: P4 stan, zapis, router, przycisk wstecz → F4: P5–P7 ekrany (3 agentów) → F5: weryfikacja i przejście gry w Playwright;
-- odłożone: audyt D2 i przegląd haseł, nowe ikony kategorii (Jedzenie, Zwierzęta, W domu), własny podzbiór czcionek PL, tekstury WebP;
-- etap 6: APK w GitHub Actions ([notatki](06-android-notatki.md)).
+- etap 6: APK w GitHub Actions i podpisywanie ([notatki](06-android-notatki.md)), potem test przycisku wstecz na urządzeniu.
 
 ### Start na nowym urządzeniu
 
 ```
 git clone https://github.com/ignacysa/impostor2.0.git && cd impostor2.0
 npm ci && npm test && npm run check     # Node 24+, w .nvmrc jest 26
+npm run dev                             # gra; galeria komponentów: /?gallery
 ```
-
-Claude Code uruchom w folderze repo, żeby wczytał `CLAUDE.md`. Na początek wystarczy: „kontynuuj prototyp według docs/plan/ROADMAP.md”.
 
 ---
 

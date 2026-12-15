@@ -113,7 +113,7 @@
       </div>
     </div>
 
-    {#if endedEarly && !noVotes}
+    {#if endedEarly && round.result.outcome.kind === 'decided'}
       <p class="early">Głosowanie zakończone wcześniej: liczą się oddane głosy ({round.ballots.length} z {round.order.length}).</p>
     {/if}
 

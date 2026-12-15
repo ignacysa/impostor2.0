@@ -1,6 +1,6 @@
 # Etapy 4–5: grywalny prototyp
 
-Status: 🔄 w realizacji od 2026-12-15 (właściciel: „przejdźmy do budowy prototypu gry”).
+Status: ✅ grywalny 2026-12-15 (F1–F5 zamknięte, szczegóły i otwarte punkty w [ROADMAP.md](ROADMAP.md)). Start: 2026-12-15 (właściciel: „przejdźmy do budowy prototypu gry”).
 Kontrakty: logika [02-logika.md](02-logika.md) (zaakceptowana, 1:1), ekrany [02-projekt-gry.md](02-projekt-gry.md) i makiety `docs/design/canvas/`, styl [STYLE.md](../design/STYLE.md).
 
 ## Cel

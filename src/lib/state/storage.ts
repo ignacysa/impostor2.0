@@ -135,13 +135,18 @@ export function loadSession(store: KeyValueStore | null, bank: WordBank): Loaded
       warn(`record has version ${parsed.version} > ${SCHEMA_VERSION}; not saving during this run`);
       return { session: createSession(), storage: createSaver(null, 'readOnly') };
     case 'unreadable':
+      // Never overwrite an earlier backup: a second unreadable record goes under a timestamped key.
+      let backupKey = BACKUP_KEY;
       try {
-        store.setItem(BACKUP_KEY, raw ?? '');
+        if (store.getItem(BACKUP_KEY) !== null) {
+          backupKey = `${BACKUP_KEY}.${Date.now()}`;
+        }
+        store.setItem(backupKey, raw ?? '');
       } catch (error) {
         warn('unreadable record could not be backed up; not saving during this run', error);
         return { session: createSession(), storage: createSaver(null, 'readOnly') };
       }
-      warn(`unreadable record moved to ${BACKUP_KEY}`);
+      warn(`unreadable record moved to ${backupKey}`);
       return { session: createSession(), storage: createSaver(store, 'ok') };
   }
 }

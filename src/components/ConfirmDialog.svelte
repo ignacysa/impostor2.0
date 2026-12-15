@@ -42,15 +42,23 @@
       event.preventDefault();
       oncancel();
     };
-    // A tap outside the sheet lands on the dialog element itself (it spans the viewport).
-    const onclick = (event: MouseEvent): void => {
-      if (event.target === dialog) oncancel();
+    // A tap outside the sheet lands on the dialog element itself (it spans the viewport). The press must also
+    // start there: a press that starts on a button and slides off fires click on the dialog too.
+    let pressedBackdrop = false;
+    const onpointerdown = (event: PointerEvent): void => {
+      pressedBackdrop = event.target === dialog;
     };
+    const onclick = (event: MouseEvent): void => {
+      if (event.target === dialog && pressedBackdrop) oncancel();
+      pressedBackdrop = false;
+    };
+    dialog.addEventListener('pointerdown', onpointerdown);
     dialog.addEventListener('cancel', oncancelEvent);
     dialog.addEventListener('click', onclick);
     return () => {
       dialog.removeEventListener('cancel', oncancelEvent);
       dialog.removeEventListener('click', onclick);
+      dialog.removeEventListener('pointerdown', onpointerdown);
       if (previous?.isConnected) previous.focus({ preventScroll: true });
     };
   };

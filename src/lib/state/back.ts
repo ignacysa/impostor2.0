@@ -31,7 +31,7 @@ export function pushBackHandler(handler: BackHandler): () => void {
  * One back press: pushed handlers top-down, then the default for the phase:
  * pending "Koniec gry" dialog → dismiss it; setup → minimize the app (never exit, so a stray press loses
  * nothing); draw → close the open card, else ask to end the round; voting → ask to end the round;
- * results → menu.
+ * results → nothing (only the on-screen buttons leave the results).
  */
 export function handleBack(): void {
   for (let i = handlers.length - 1; i >= 0; i -= 1) {
@@ -46,7 +46,7 @@ export function handleBack(): void {
   switch (game.phase) {
     case 'setup':
       if (Capacitor.isNativePlatform()) {
-        void App.minimizeApp();
+        App.minimizeApp().catch((error: unknown) => console.warn('[back] minimizeApp failed', error));
       }
       return;
     case 'draw':
@@ -60,7 +60,8 @@ export function handleBack(): void {
       game.requestAbort();
       return;
     case 'results':
-      game.backToMenu();
+      // Ignored on purpose: a stray back press must not hide the results before everyone has read them.
+      // "Menu" and "Następna runda" are the only ways out.
       return;
   }
 }

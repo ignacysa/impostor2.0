@@ -144,6 +144,14 @@ describe('loadSession', () => {
     expect(store.data.get(BACKUP_KEY)).toBe('{broken');
   });
 
+  it('keeps an earlier backup when a second unreadable record is backed up', () => {
+    const store = new FakeStore({ [SESSION_KEY]: '{second', [BACKUP_KEY]: '{first' });
+    loadSession(store, BANK);
+    expect(store.data.get(BACKUP_KEY)).toBe('{first');
+    const extra = [...store.data.entries()].filter(([key]) => key.startsWith(`${BACKUP_KEY}.`));
+    expect(extra.map(([, value]) => value)).toEqual(['{second']);
+  });
+
   it('never overwrites an unreadable record it could not back up', () => {
     const store = new FakeStore({ [SESSION_KEY]: '{broken' });
     store.failWrites = true;
