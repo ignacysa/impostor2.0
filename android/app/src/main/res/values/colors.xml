@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Token c-table from docs/design/tokens.css: dark walnut app background. -->
+    <!-- Token c-table (src/styles/tokens.css, docs/design/STYLE.md): dark walnut app
+         background. Single source for the native shell: window background of every theme
+         and the splash screen. Keep in sync with backgroundColor in capacitor.config.ts. -->
     <color name="impostor_table">#2A1C14</color>
 </resources>
