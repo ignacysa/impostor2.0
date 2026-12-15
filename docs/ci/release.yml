@@ -1,4 +1,3 @@
-# Docelowo: .github/workflows/release.yml (przeniesienie przez właściciela, patrz docs/wydawanie.md).
 name: Release APK
 
 # Tag vX.Y.Z or vX.Y.Z-rc.N: build a signed APK and publish a GitHub Release.

@@ -8,8 +8,7 @@ Sesje Claude nie mogą tworzyć plików w `.github/workflows/` (token bez uprawn
 
 1. Otwórz plik do edycji: [docs/ci/release.yml na gałęzi claude/zen-archimedes-8tcc3p](https://github.com/ignacysa/impostor2.0/edit/claude/zen-archimedes-8tcc3p/docs/ci/release.yml).
 2. W polu z nazwą pliku na górze ustaw kursor na początku nazwy i naciskaj Backspace, aż znikną `docs/` i `ci/`. Potem wpisz `.github/workflows/release.yml` (każdy `/` tworzy folder).
-3. Usuń pierwszą linię pliku (komentarz „Docelowo: …”).
-4. **Commit changes…** → zostaw „Commit directly to the claude/zen-archimedes-8tcc3p branch” → **Commit changes**.
+3. **Commit changes…** → zostaw „Commit directly to the claude/zen-archimedes-8tcc3p branch” → **Commit changes**.
 
 To uruchomi pierwszy próbny build APK (bez podpisu) w zakładce **Actions**.
 
