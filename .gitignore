@@ -10,3 +10,16 @@ Thumbs.db
 
 # Claude Code (lokalne ustawienia)
 .claude/settings.local.json
+
+# Build and test outputs
+coverage/
+.vite/
+*.tsbuildinfo
+
+# Android (Capacitor) build outputs and signing
+android/app/build/
+android/build/
+android/.gradle/
+local.properties
+*.keystore
+*.jks

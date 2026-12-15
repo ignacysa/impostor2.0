@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Token c-oxblood from docs/design/tokens.css (the icon SVG was designed on #8B2A1F). -->
+    <color name="ic_launcher_background">#7E2222</color>
+</resources>

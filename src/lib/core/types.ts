@@ -1,0 +1,3 @@
+// Domain types: Player, Role, Settings, Round, Ballot, Outcome, Session, Result<T, E>...
+// See docs/plan/02-logika.md, section 1.1. Implemented in stage 4.
+export {};

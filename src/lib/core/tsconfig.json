@@ -1,0 +1,26 @@
+{
+  // Pure game logic: no DOM, no Svelte, no Node, no npm packages.
+  // Checked by `tsc --noEmit -p src/lib/core/tsconfig.json` (part of `npm run check`).
+  "compilerOptions": {
+    "target": "ES2023",
+    "lib": ["ES2023"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "types": [],
+    // Every bare import (svelte, @capacitor/*, ...) resolves to an empty stub module,
+    // so `core/` can only import its own relative modules.
+    "paths": { "*": ["./no-package-imports.d.ts"] },
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    "verbatimModuleSyntax": true,
+    "isolatedModules": true,
+    "noFallthroughCasesInSwitch": true,
+    "noImplicitOverride": true,
+    "noEmit": true,
+    "skipLibCheck": true
+  },
+  "include": ["./**/*.ts"],
+  // Tests import vitest; they are type-checked by the root tsconfig via svelte-check.
+  "exclude": ["./**/*.test.ts"]
+}
