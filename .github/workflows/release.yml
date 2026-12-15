@@ -2,6 +2,8 @@ name: Release APK
 
 # Tag vX.Y.Z or vX.Y.Z-rc.N: build a signed APK and publish a GitHub Release.
 # Branch push touching Android files, or manual run: build check only (no release).
+# The logic lives in scripts/ci/*.sh, so it can change without editing this file
+# (sessions without the GitHub `workflow` scope cannot push workflow files).
 on:
   push:
     tags: ['v*']
@@ -13,6 +15,7 @@ on:
       - 'package.json'
       - 'package-lock.json'
       - 'scripts/version-from-tag.mjs'
+      - 'scripts/ci/**'
       - '.github/workflows/release.yml'
   workflow_dispatch:
 
@@ -50,39 +53,18 @@ jobs:
           cache: npm
 
       # Version first, so an invalid tag fails before the long build.
-      - name: Version from tag
+      - name: Version
         id: version
-        run: |
-          if [ "$IS_RELEASE" = "true" ]; then
-            node scripts/version-from-tag.mjs "$GITHUB_REF_NAME" >> "$GITHUB_OUTPUT"
-          else
-            short_sha="${GITHUB_SHA::7}"
-            {
-              echo "version_name=0.0.0-${short_sha}"
-              echo "version_code=1"
-              echo "prerelease=false"
-              echo "apk_name=impostor-dev-${short_sha}.apk"
-            } >> "$GITHUB_OUTPUT"
-          fi
+        run: bash scripts/ci/version.sh >> "$GITHUB_OUTPUT"
 
-      # A release must be signed: fail early with a clear message when secrets are missing.
       - name: Check signing secrets (release only)
         if: env.IS_RELEASE == 'true'
         env:
-          KEYSTORE_BASE64: ${{ secrets.IMPOSTOR_KEYSTORE_BASE64 }}
-          KEYSTORE_PASSWORD: ${{ secrets.IMPOSTOR_KEYSTORE_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.IMPOSTOR_KEY_ALIAS }}
-          KEY_PASSWORD: ${{ secrets.IMPOSTOR_KEY_PASSWORD }}
-        run: |
-          missing=""
-          [ -n "$KEYSTORE_BASE64" ] || missing="$missing IMPOSTOR_KEYSTORE_BASE64"
-          [ -n "$KEYSTORE_PASSWORD" ] || missing="$missing IMPOSTOR_KEYSTORE_PASSWORD"
-          [ -n "$KEY_ALIAS" ] || missing="$missing IMPOSTOR_KEY_ALIAS"
-          [ -n "$KEY_PASSWORD" ] || missing="$missing IMPOSTOR_KEY_PASSWORD"
-          if [ -n "$missing" ]; then
-            echo "::error::Brak sekretów podpisu — zobacz docs/wydawanie.md (brakuje:$missing)"
-            exit 1
-          fi
+          IMPOSTOR_KEYSTORE_BASE64: ${{ secrets.IMPOSTOR_KEYSTORE_BASE64 }}
+          IMPOSTOR_KEYSTORE_PASSWORD: ${{ secrets.IMPOSTOR_KEYSTORE_PASSWORD }}
+          IMPOSTOR_KEY_ALIAS: ${{ secrets.IMPOSTOR_KEY_ALIAS }}
+          IMPOSTOR_KEY_PASSWORD: ${{ secrets.IMPOSTOR_KEY_PASSWORD }}
+        run: bash scripts/ci/check-secrets.sh
 
       - name: Validate Gradle wrapper
         uses: gradle/actions/wrapper-validation@v6
@@ -105,104 +87,25 @@ jobs:
             android/**/*.gradle*
             android/gradle/wrapper/gradle-wrapper.properties
 
-      # compileSdk/targetSdk 37. AGP installs its default build-tools itself (licenses accepted here).
-      - uses: android-actions/setup-android@v4
-        with:
-          packages: 'platform-tools platforms;android-37'
-          log-accepted-android-sdk-licenses: false
-
-      # Decode the keystore to a temp file outside the repo; the path goes to later steps only.
-      - name: Decode keystore
-        env:
-          KEYSTORE_BASE64: ${{ secrets.IMPOSTOR_KEYSTORE_BASE64 }}
-        run: |
-          if [ -n "$KEYSTORE_BASE64" ]; then
-            keystore="$RUNNER_TEMP/impostor.jks"
-            printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$keystore"
-            chmod 600 "$keystore"
-            echo "IMPOSTOR_KEYSTORE=$keystore" >> "$GITHUB_ENV"
-            echo "Keystore decoded."
-          else
-            echo "No keystore secret: building an unsigned APK (build check only)."
-          fi
+      - name: Android SDK packages
+        run: bash scripts/ci/android-sdk.sh
 
       - name: Build release APK
-        working-directory: android
         env:
+          IMPOSTOR_KEYSTORE_BASE64: ${{ secrets.IMPOSTOR_KEYSTORE_BASE64 }}
           IMPOSTOR_KEYSTORE_PASSWORD: ${{ secrets.IMPOSTOR_KEYSTORE_PASSWORD }}
           IMPOSTOR_KEY_ALIAS: ${{ secrets.IMPOSTOR_KEY_ALIAS }}
           IMPOSTOR_KEY_PASSWORD: ${{ secrets.IMPOSTOR_KEY_PASSWORD }}
           VERSION_CODE: ${{ steps.version.outputs.version_code }}
           VERSION_NAME: ${{ steps.version.outputs.version_name }}
-        run: ./gradlew assembleRelease --no-daemon -PversionCode="$VERSION_CODE" -PversionName="$VERSION_NAME"
+        run: bash scripts/ci/build-apk.sh
 
-      - name: Remove keystore
-        if: always()
-        run: rm -f "$RUNNER_TEMP/impostor.jks"
-
-      # Checks on the built APK: signature, no INTERNET permission, version matches.
       - name: Check APK
-        id: apk
         env:
           VERSION_CODE: ${{ steps.version.outputs.version_code }}
           VERSION_NAME: ${{ steps.version.outputs.version_name }}
           APK_NAME: ${{ steps.version.outputs.apk_name }}
-        run: |
-          out_dir=android/app/build/outputs/apk/release
-          ls -l "$out_dir"
-          if [ -f "$out_dir/app-release.apk" ]; then
-            apk="$out_dir/app-release.apk"
-          elif [ -f "$out_dir/app-release-unsigned.apk" ]; then
-            apk="$out_dir/app-release-unsigned.apk"
-          else
-            echo "::error::No release APK found in $out_dir"
-            exit 1
-          fi
-
-          # Newest installed build-tools (AGP may have just installed its default version).
-          build_tools="$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)"
-          echo "Using build-tools: $build_tools"
-
-          echo "::group::Signature (apksigner verify)"
-          if "$build_tools/apksigner" verify --verbose --print-certs "$apk"; then
-            signed=true
-          else
-            signed=false
-          fi
-          echo "::endgroup::"
-          if [ "$signed" = "true" ]; then
-            echo "APK is signed."
-          elif [ "$IS_RELEASE" = "true" ]; then
-            echo "::error::Release APK is not signed. Brak sekretów podpisu — zobacz docs/wydawanie.md"
-            exit 1
-          else
-            echo "::warning::APK is NOT signed (no signing secrets). Build check only, not installable."
-          fi
-
-          echo "::group::Permissions (aapt2 dump permissions)"
-          permissions="$("$build_tools/aapt2" dump permissions "$apk")"
-          echo "$permissions"
-          echo "::endgroup::"
-          if grep -qF 'android.permission.INTERNET' <<< "$permissions"; then
-            echo "::error::APK requests android.permission.INTERNET; the game must work offline."
-            exit 1
-          fi
-          echo "OK: no INTERNET permission."
-
-          package_line="$("$build_tools/aapt2" dump badging "$apk" | grep '^package:')"
-          echo "$package_line"
-          actual_code="$(grep -oP " versionCode='\K[^']+" <<< "$package_line" || true)"
-          actual_name="$(grep -oP " versionName='\K[^']+" <<< "$package_line" || true)"
-          if [ "$actual_code" != "$VERSION_CODE" ] || [ "$actual_name" != "$VERSION_NAME" ]; then
-            echo "::error::Version mismatch: APK has $actual_code / $actual_name, expected $VERSION_CODE / $VERSION_NAME"
-            exit 1
-          fi
-          echo "OK: versionCode=$actual_code versionName=$actual_name"
-
-          mkdir -p apk-out
-          cp "$apk" "apk-out/$APK_NAME"
-          (cd apk-out && sha256sum "$APK_NAME" > "$APK_NAME.sha256" && cat "$APK_NAME.sha256")
-          echo "APK size: $(du -h "apk-out/$APK_NAME" | cut -f1) ($(stat -c %s "apk-out/$APK_NAME") bytes)"
+        run: bash scripts/ci/check-apk.sh
 
       - uses: actions/upload-artifact@v7
         with:
@@ -219,6 +122,8 @@ jobs:
     permissions:
       contents: write
     steps:
+      - uses: actions/checkout@v7
+
       - uses: actions/download-artifact@v8
         with:
           name: apk
@@ -232,38 +137,4 @@ jobs:
           VERSION_NAME: ${{ needs.apk.outputs.version_name }}
           PRERELEASE: ${{ needs.apk.outputs.prerelease }}
           APK_NAME: ${{ needs.apk.outputs.apk_name }}
-        run: |
-          if gh release view "$TAG" > /dev/null 2>&1; then
-            echo "::error::Release $TAG already exists. Not overwriting it; delete it first or push a new tag."
-            exit 1
-          fi
-
-          sha256="$(cut -d' ' -f1 "apk-out/$APK_NAME.sha256")"
-          cat > release-notes.md <<EOF
-          ## Instalacja na telefonie
-
-          1. Na telefonie pobierz plik \`$APK_NAME\` (niżej, w sekcji Assets).
-          2. Otwórz pobrany plik. Android zapyta o zgodę na instalację z tego źródła (przeglądarki lub menedżera plików): zezwól.
-          3. Zainstaluj. Gra działa bez internetu.
-
-          Nowszą wersję instalujesz tak samo, na starą. Gracze, ustawienia i punkty zostają.
-
-          SHA-256 (\`$APK_NAME\`):
-
-          \`\`\`
-          $sha256
-          \`\`\`
-          EOF
-
-          prerelease_flag=()
-          if [ "$PRERELEASE" = "true" ]; then
-            prerelease_flag=(--prerelease)
-          fi
-
-          gh release create "$TAG" \
-            --verify-tag \
-            --title "Impostor $VERSION_NAME" \
-            --notes-file release-notes.md \
-            "${prerelease_flag[@]}" \
-            "apk-out/$APK_NAME" \
-            "apk-out/$APK_NAME.sha256"
+        run: bash scripts/ci/publish-release.sh
