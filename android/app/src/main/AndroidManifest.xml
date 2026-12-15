@@ -31,14 +31,8 @@
 
         </activity>
 
-        <provider
-            android:name="androidx.core.content.FileProvider"
-            android:authorities="${applicationId}.fileprovider"
-            android:exported="false"
-            android:grantUriPermissions="true">
-            <meta-data
-                android:name="android.support.FILE_PROVIDER_PATHS"
-                android:resource="@xml/file_paths"></meta-data>
-        </provider>
+        <!-- No FileProvider: the Capacitor template's one (exposing all external storage)
+             is only used for camera capture via <input type="file" capture>, which the
+             game does not have. -->
     </application>
 </manifest>
