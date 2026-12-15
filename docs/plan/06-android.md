@@ -11,7 +11,8 @@ Wypchnięcie tagu `vX.Y.Z` buduje w GitHub Actions **podpisany** plik `impostor-
 
 - **A1–A4 gotowe.** Logika CI przeniesiona do `scripts/ci/*.sh`, bo sesje Claude nie mają uprawnienia `workflow` i nie mogą zmieniać `.github/workflows/`. Workflow tylko wywołuje skrypty, więc poprawki nie wymagają już właściciela.
 - **A5 w połowie.** Build na gałęzi przechodzi (run 49637749011): APK 1,3 MB, bez `INTERNET`, wersja zgodna, na razie niepodpisany. Po drodze: nazwa pakietu platformy to `platforms;android-37.0` (skrypt wyszukuje ją sam), a Maven Central potrafi odpowiedzieć 429 (skrypt ponawia build do 3 razy).
-- **Czeka na właściciela:** klucz i 4 sekrety (`docs/wydawanie.md`, sekcja 1), potem tag `v0.1.0-rc.1` i test na telefonie (A6).
+- **Poprawka po audycie B1 (S1):** build nigdy nie dostaje klucza. Podpis robi osobny job `sign`, tylko przy tagu, w chronionym środowisku `release` z zatwierdzeniem właściciela. Nowy workflow w `docs/ci/release.yml` czeka na przeniesienie.
+- **Czeka na właściciela:** przeniesienie workflow, klucz, środowisko `release` z 4 sekretami (`docs/wydawanie.md`, sekcja 1), potem tag `v0.1.0-rc.1` i test na telefonie (A6).
 
 ## Co już jest (etap 3)
 

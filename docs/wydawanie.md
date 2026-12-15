@@ -1,6 +1,6 @@
 # Wydawanie APK (dla właściciela)
 
-APK buduje i podpisuje GitHub Actions (`.github/workflows/release.yml`). Ty robisz dwie rzeczy: **raz** tworzysz klucz podpisu, a przy każdym wydaniu wypychasz tag.
+APK buduje i podpisuje GitHub Actions (`.github/workflows/release.yml`). Ty robisz trzy rzeczy: **raz** tworzysz klucz podpisu i chronione środowisko `release`, przy każdym wydaniu wypychasz tag, a potem zatwierdzasz podpis jednym kliknięciem.
 
 ## 0. Workflow (`.github/workflows/release.yml`)
 
@@ -36,15 +36,15 @@ Potem, poza folderem repo (np. w katalogu domowym):
 
 Zapisz w menedżerze haseł (lub innym bezpiecznym miejscu) **plik `impostor-release.jks`, hasło i alias `impostor`**. Bez nich nie wydasz aktualizacji.
 
-### Dodaj sekrety w GitHubie
+### Utwórz chronione środowisko `release`
 
-Skopiuj plik klucza jako tekst base64 do schowka:
+Klucz dostaje tylko osobny krok podpisu, który rusza wyłącznie przy tagu `v*` i dopiero po Twoim zatwierdzeniu. Build (npm, Gradle, skrypty, które może zmieniać Claude) klucza nigdy nie widzi. Dlatego sekrety wpisujesz w środowisko, **nie** w sekrety repozytorium.
 
-```bash
-base64 -i impostor-release.jks | pbcopy
-```
+W repo na GitHubie: **Settings → Environments → New environment**, nazwa `release`, potem:
 
-Wejdź w repo na GitHubie: **Settings → Secrets and variables → Actions → New repository secret** i dodaj cztery sekrety:
+1. **Required reviewers:** zaznacz i dodaj siebie. Odznacz „Prevent self-review”, bo jesteś jedynym recenzentem.
+2. **Deployment branches and tags:** wybierz „Selected branches and tags” → **Add deployment branch or tag rule** → typ **Tag**, wzorzec `v*`.
+3. **Environment secrets → Add environment secret**, cztery razy:
 
 | Nazwa | Wartość |
 |---|---|
@@ -52,6 +52,16 @@ Wejdź w repo na GitHubie: **Settings → Secrets and variables → Actions → 
 | `IMPOSTOR_KEYSTORE_PASSWORD` | hasło z `keytool` |
 | `IMPOSTOR_KEY_ALIAS` | `impostor` |
 | `IMPOSTOR_KEY_PASSWORD` | to samo hasło co wyżej |
+
+Plik klucza skopiujesz jako tekst base64 do schowka tak:
+
+```bash
+base64 -i impostor-release.jks | pbcopy
+```
+
+**Nie dodawaj tych sekretów w „Secrets and variables → Actions” (sekrety repozytorium).** Stamtąd dostałby je każdy build na każdej gałęzi.
+
+Po wpisaniu sekretów wyczyść schowek (skopiuj cokolwiek innego).
 
 ## 2. Wydanie nowej wersji
 
@@ -65,11 +75,12 @@ git tag v0.1.0-rc.1
 git push origin v0.1.0-rc.1
 ```
 
-Workflow buduje APK (ok. 10 minut) i tworzy Release `v0.1.0-rc.1` z plikiem `impostor-0.1.0-rc.1.apk` i jego sumą SHA-256. Postęp widać w zakładce **Actions**.
+Workflow buduje APK (ok. 10 minut). Potem krok **sign** czeka na Ciebie: w zakładce **Actions** otwórz uruchomienie, kliknij **Review deployments**, zaznacz `release` i **Approve and deploy**. GitHub wyśle Ci też powiadomienie. Po zatwierdzeniu workflow podpisuje APK i tworzy Release `v0.1.0-rc.1` z plikiem `impostor-0.1.0-rc.1.apk` i jego sumą SHA-256. Postęp widać w zakładce **Actions**.
 
 - Tag `vX.Y.Z-rc.N` to wydanie testowe (oznaczone jako prerelease).
 - Tag `vX.Y.Z` to wydanie zwykłe. Numer wersji musi rosnąć: `versionCode = X·10000 + Y·100 + Z`, a Y i Z są mniejsze niż 100.
-- Bez sekretów wydanie się nie uda (workflow nie opublikuje niepodpisanego APK).
+- Bez sekretów w środowisku `release` wydanie się nie uda (workflow nie opublikuje niepodpisanego APK).
+- Zatwierdzaj tylko tagi, które sam wypchnąłeś. Prośba o zatwierdzenie, której się nie spodziewasz, to sygnał, żeby odrzucić (**Reject**).
 
 ## 3. Instalacja na telefonie
 

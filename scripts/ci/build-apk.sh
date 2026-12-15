@@ -1,21 +1,11 @@
 #!/usr/bin/env bash
-# Builds the release APK. When IMPOSTOR_KEYSTORE_BASE64 is set, the keystore is decoded to a
-# temp file (removed on exit) and android/app/build.gradle signs the APK with it.
-# Env: VERSION_CODE, VERSION_NAME, IMPOSTOR_KEYSTORE_BASE64, IMPOSTOR_KEYSTORE_PASSWORD,
-#      IMPOSTOR_KEY_ALIAS, IMPOSTOR_KEY_PASSWORD (secrets are never printed).
+# Builds the UNSIGNED release APK. This job never sees the signing key: signing happens in the
+# tag-only `sign` job of release.yml, inside the protected `release` environment, with no
+# repository code checked out. Env: VERSION_CODE, VERSION_NAME.
 set -euo pipefail
 
-keystore="${RUNNER_TEMP:-/tmp}/impostor.jks"
-trap 'rm -f "$keystore"' EXIT
-
-if [ -n "${IMPOSTOR_KEYSTORE_BASE64:-}" ]; then
-  (umask 077 && printf '%s' "$IMPOSTOR_KEYSTORE_BASE64" | base64 --decode > "$keystore")
-  export IMPOSTOR_KEYSTORE="$keystore"
-  echo "Keystore decoded."
-else
-  echo "No keystore secret: building an unsigned APK (build check only)."
-fi
-unset IMPOSTOR_KEYSTORE_BASE64
+# Belt and braces: android/app/build.gradle signs only when these are set (local builds).
+unset IMPOSTOR_KEYSTORE IMPOSTOR_KEYSTORE_BASE64 IMPOSTOR_KEYSTORE_PASSWORD IMPOSTOR_KEY_ALIAS IMPOSTOR_KEY_PASSWORD
 
 cd android
 # Maven Central sometimes answers 429 (Too Many Requests) to CI runners, and Gradle then

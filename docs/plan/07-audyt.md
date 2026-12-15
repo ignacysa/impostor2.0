@@ -48,3 +48,4 @@ Kryterium akceptacji 3 (ikony) nie dotyczy tego etapu.
 ## Postęp
 
 - 2026-12-15: plan zatwierdzony w zakresie audytów. Start B1–B3.
+- 2026-12-15: B2 gotowy (3 uwagi, `docs/audyt/B2-poprawnosc.md`). B1 gotowy (`docs/audyt/B1-bezpieczenstwo.md`): S1 (klucz dostępny dla buildów gałęzi) poprawiony od razu w wariancie wybranym przez właściciela, workflow czeka na przeniesienie.
