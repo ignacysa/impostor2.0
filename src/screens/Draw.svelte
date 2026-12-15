@@ -8,6 +8,7 @@
   import PlayingCard from '../components/PlayingCard.svelte';
   import ScreenHeader from '../components/ScreenHeader.svelte';
   import type { CardFace } from '../components/card';
+  import { focusFirst } from '../components/focus';
   import type { PlayerId } from '../lib/core/types';
   import { game } from '../lib/state/game.svelte';
   import { dealStepMs, metaLabel, remainingLabel, toCardFace } from './draw/labels';
@@ -26,18 +27,57 @@
 
   const remaining = $derived(game.cardsRemaining);
   const canVote = $derived(remaining === 0 && openId === null);
+
+  // A double tap on "Graj" / "Następna runda" must not reveal a freshly dealt card: card taps are
+  // ignored for a moment after the screen appears (the cards look normal meanwhile).
+  const TAP_GUARD_MS = 400;
+  let ready = $state(false);
+  $effect(() => {
+    const timer = setTimeout(() => (ready = true), TAP_GUARD_MS);
+    return () => clearTimeout(timer);
+  });
+
+  let grid: HTMLUListElement | undefined = $state();
+  let footer: HTMLElement | undefined = $state();
+  // Seat index of the card that was opened last, so focus can move on to the next card after it.
+  let lastOpened = -1;
+
+  function reveal(id: PlayerId, index: number): void {
+    if (!ready) return;
+    if (game.openCardFor(id)) lastOpened = index;
+  }
+
+  /**
+   * The covered card's grid button is gone and its replacement is disabled, so focus would drop to
+   * <body>. Move it to the next card still to reveal (after the one just covered, wrapping), else to
+   * "Etap głosowania" once it is enabled, else to "Koniec gry". Only card backs or buttons get focus.
+   */
+  function focusNext(): void {
+    const seats = grid ? [...grid.children] : [];
+    for (let step = 1; step <= seats.length; step += 1) {
+      const seat = seats[(lastOpened + step + seats.length) % seats.length];
+      const card = seat?.querySelector<HTMLButtonElement>('button.card:not(:disabled)');
+      if (card) {
+        card.focus({ preventScroll: true });
+        return;
+      }
+    }
+    focusFirst(footer, '[data-vote]:not(:disabled)');
+    if (!footer?.contains(document.activeElement)) focusFirst(footer, 'button:not(:disabled)');
+  }
 </script>
 
-<section class="draw">
+<main class="draw">
   <div class="top">
     <ScreenHeader
       title="Losowanie"
+      focusTitle
       meta={metaLabel(order.length, game.drawRound?.impostorCount ?? 0)}
       subtitle={remaining > 0 ? 'Kliknij swoją kartę' : 'Wszyscy znają już swoje karty'}
     />
   </div>
 
-  <ul class="grid" role="list" style:--rows={rows} style:--deal-step="{dealStep}ms">
+  <ul class="grid" role="list" style:--rows={rows} style:--deal-step="{dealStep}ms" bind:this={grid}>
     {#each order as id, i (id)}
       <li class={['seat', i % 2 === 0 ? 'left' : 'right']} style:--i={i}>
         {#if openId === id}
@@ -48,29 +88,30 @@
             name={game.playerName(id)}
             face={null}
             status={game.isSeen(id) ? 'locked' : 'hidden'}
-            onclick={() => game.openCardFor(id)}
+            onclick={() => reveal(id, i)}
           />
         {/if}
       </li>
     {/each}
   </ul>
 
-  <footer class="bar">
+  <footer class="bar" bind:this={footer}>
     <p class="remaining" id="{uid}-remaining" aria-live="polite">{remainingLabel(remaining)}</p>
     <div class="actions">
       <Button variant="secondary" onclick={() => game.requestAbort()}>Koniec gry</Button>
-      <Button disabled={!canVote} aria-describedby="{uid}-remaining" onclick={() => game.beginVoting()}>
+      <Button disabled={!canVote} data-vote aria-describedby="{uid}-remaining" onclick={() => game.beginVoting()}>
         Etap głosowania
       </Button>
     </div>
   </footer>
-</section>
+</main>
 
 <CardReveal
   open={openId !== null}
   name={openId !== null ? game.playerName(openId) : ''}
   face={openFace}
   onclose={() => game.closeCard()}
+  onclosed={focusNext}
 />
 
 <ConfirmDialog
@@ -93,6 +134,8 @@
     flex-direction: column;
     /* Reach into #app's bottom safe-area padding, so the bar's paper ends at the screen edge. */
     margin-bottom: calc(-1 * var(--safe-bottom));
+    /* Query container for the large-font layout of the bar (em here follows the system font size). */
+    container-type: inline-size;
   }
 
   .top {
@@ -100,13 +143,15 @@
   }
 
   .grid {
-    --card-grid-h: clamp(160px, calc((100dvh - var(--chrome-h)) / min(var(--rows), 3) - 14px), 188px);
+    /* In rem, so the cards grow with the system font size and names stay readable (audit D6). */
+    --card-grid-h: clamp(10rem, calc((100dvh - var(--chrome-h)) / min(var(--rows), 3) - 14px), 11.75rem);
     flex: 1;
     display: grid;
     grid-template-columns: 1fr 1fr;
     align-content: center;
     gap: 14px;
-    padding: var(--sp-3) var(--screen-pad-x) var(--sp-5);
+    /* Side padding capped in px: with a large font the two columns keep their width for the names. */
+    padding: var(--sp-3) min(var(--screen-pad-x), 20px) var(--sp-5);
   }
 
   .seat {
@@ -131,10 +176,18 @@
     flex-direction: column;
     gap: 10px;
     margin: 0 calc(-1 * var(--safe-right)) 0 calc(-1 * var(--safe-left));
-    padding: var(--sp-3) calc(var(--screen-pad-x) + var(--safe-right)) calc(var(--sp-5) + var(--safe-bottom))
-      calc(var(--screen-pad-x) + var(--safe-left));
+    padding: var(--sp-3) calc(min(var(--screen-pad-x), 20px) + var(--safe-right))
+      calc(var(--sp-5) + var(--safe-bottom)) calc(min(var(--screen-pad-x), 20px) + var(--safe-left));
     background: var(--c-table-raised);
     box-shadow: 0 -6px 14px rgb(10 5 2 / 0.35);
+  }
+
+  /* Large system font (about 140% and up): the stacked buttons would cover most of the cards, so
+     the bar stops sticking and simply follows the grid (audit D1). */
+  @container (max-width: 16em) {
+    .bar {
+      position: static;
+    }
   }
 
   .remaining {
@@ -143,9 +196,12 @@
     text-align: center;
   }
 
+  /* Both buttons share one row while their labels fit; with a large font each gets its own
+     full-width row instead of squeezing "Etap głosowania" into a narrow column (audit D1). */
   .actions {
     display: flex;
-    gap: var(--sp-3);
+    flex-wrap: wrap;
+    gap: var(--sp-2) var(--sp-3);
   }
 
   .actions > :global(.btn) {
@@ -158,12 +214,13 @@
     padding-inline: var(--sp-3);
   }
 
-  .actions > :global(.btn:first-child) {
-    flex: 0 0 auto;
+  .actions > :global(.btn) {
+    flex: 1 1 auto;
   }
 
+  /* On a shared row the free space goes to the primary action. */
   .actions > :global(.btn:last-child) {
-    flex: 1;
+    flex-grow: 100;
   }
 
   /* Cards are dealt onto the table one after another (transform and opacity only). */

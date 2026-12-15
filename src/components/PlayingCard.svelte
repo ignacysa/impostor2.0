@@ -92,8 +92,13 @@
     wasRevealed = revealed;
   });
 
+  // The reveal ends with the flip of .inner or, under reduced motion, with the front's fade-in.
   function onanimationend(event: AnimationEvent): void {
-    if (event.target === event.currentTarget && status === 'revealed') settled = true;
+    if (status !== 'revealed') return;
+    const target = event.target;
+    if (target === event.currentTarget || (target instanceof Element && target.classList.contains('front'))) {
+      settled = true;
+    }
   }
 </script>
 
@@ -156,9 +161,13 @@
     transition: transform var(--dur-instant) var(--ease-out);
   }
 
+  /* Both sizes are query containers: text on the card is capped by the card's width (cqi), so a
+     large system font never pushes a name or the secret past the edge or breaks it mid-word. At the
+     default font size the caps are above the design sizes and change nothing. */
   .grid {
     width: 100%;
     height: var(--card-grid-h, 188px);
+    container-type: size;
   }
 
   .large {
@@ -167,6 +176,24 @@
     width: var(--card-w);
     aspect-ratio: var(--card-ratio);
     border-radius: var(--r-card);
+    container-type: inline-size;
+  }
+
+  /* Once the flip is over (3D is off), the revealed card may grow taller than 7:12 when a large
+     font needs the room, instead of letting the stamp and labels overlap the word (audit D2). */
+  .large.settled {
+    aspect-ratio: auto;
+    min-height: calc(var(--card-w) * 12 / 7);
+  }
+
+  .large.settled .inner,
+  .large.settled .front {
+    position: relative;
+    min-height: inherit;
+  }
+
+  .large.settled .middle {
+    min-height: auto;
   }
 
   .hidden:active {
@@ -277,7 +304,7 @@
     background: var(--c-paper);
     box-shadow: 0 0 0 2px var(--c-oxblood-deep), 0 2px 0 3px rgb(10 5 2 / 0.25);
     font-family: var(--font-display);
-    font-size: 1.25rem;
+    font-size: min(1.25rem, 16cqi);
     font-weight: var(--fw-display-strong);
     line-height: var(--lh-heading);
     /* Long names break between syllables (lang="pl"), never letter by letter. */
@@ -287,7 +314,7 @@
 
   .long-name .plaque {
     padding-inline: 8px;
-    font-size: 1.125rem;
+    font-size: min(1.125rem, 11.5cqi);
   }
 
   /* Narrow phones (320 px): a long name fits on one line instead of breaking mid-word. */
@@ -299,7 +326,7 @@
   }
 
   .large .plaque {
-    font-size: var(--fs-h3);
+    font-size: min(var(--fs-h3), 10cqi);
   }
 
   /* Locked back */
@@ -349,35 +376,38 @@
   }
 
   .seen {
+    max-width: 100%;
     padding: 1px 8px;
     border: 2px solid currentColor;
     border-radius: var(--r-xs);
     color: var(--c-gold-light);
-    font-size: var(--fs-caption);
+    font-size: min(var(--fs-caption), 9.2cqi);
     font-weight: var(--fw-bold);
     letter-spacing: 0.1em;
     line-height: var(--lh-ui);
     text-transform: uppercase;
+    overflow-wrap: break-word;
     transform: rotate(-3deg);
   }
 
   .large .seen {
     margin-top: var(--sp-2);
     padding: 3px 12px;
-    font-size: var(--fs-body);
+    font-size: min(var(--fs-body), 7cqi);
   }
 
   .seen-name {
     max-width: 100%;
     font-family: var(--font-display);
-    font-size: 1.125rem;
+    font-size: min(1.125rem, 12cqi);
     font-weight: var(--fw-display-strong);
     line-height: var(--lh-heading);
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
+    hyphens: auto;
   }
 
   .large .seen-name {
-    font-size: var(--fs-h3);
+    font-size: min(var(--fs-h3), 10cqi);
   }
 
   /* ---------- Front ---------- */
@@ -450,12 +480,12 @@
     font-size: var(--fs-label);
     font-weight: var(--fw-bold);
     line-height: var(--lh-ui);
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
   }
 
   .large .category {
     font-family: var(--font-display);
-    font-size: var(--fs-h3);
+    font-size: min(var(--fs-h3), 11cqi);
     font-weight: var(--fw-display-strong);
     line-height: var(--lh-heading);
   }
@@ -487,7 +517,8 @@
     font-weight: var(--fw-secret);
     line-height: var(--lh-tight);
     text-wrap: balance;
-    overflow-wrap: anywhere;
+    /* Last resort only: the size caps below keep the longest word of the bank on one line. */
+    overflow-wrap: break-word;
   }
 
   /* Grid tile: Texturina never below 18px (STYLE.md 3). */
@@ -505,20 +536,20 @@
   }
 
   .large .secret.l {
-    font-size: var(--fs-secret);
+    font-size: min(var(--fs-secret), 15cqi);
   }
 
   .large .secret.m {
-    font-size: var(--fs-secret-m);
+    font-size: min(var(--fs-secret-m), 12cqi);
   }
 
   .large .secret.s {
-    font-size: var(--fs-secret-s);
+    font-size: min(var(--fs-secret-s), 10cqi);
   }
 
   /* Longest unbreakable word in the bank (17 letters) still fits on one line. */
   .large .secret.xs {
-    font-size: 1.375rem;
+    font-size: min(1.375rem, 8cqi);
   }
 
   .foot {
