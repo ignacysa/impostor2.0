@@ -2,6 +2,17 @@
 
 APK buduje i podpisuje GitHub Actions (`.github/workflows/release.yml`). Ty robisz dwie rzeczy: **raz** tworzysz klucz podpisu, a przy każdym wydaniu wypychasz tag.
 
+## 0. Włączenie workflow (jednorazowo)
+
+Sesje Claude nie mogą tworzyć plików w `.github/workflows/` (token bez uprawnienia `workflow`), więc workflow leży w `docs/ci/release.yml` i trzeba go raz przenieść przez stronę GitHuba:
+
+1. Otwórz plik do edycji: [docs/ci/release.yml na gałęzi claude/zen-archimedes-8tcc3p](https://github.com/ignacysa/impostor2.0/edit/claude/zen-archimedes-8tcc3p/docs/ci/release.yml).
+2. W polu z nazwą pliku na górze ustaw kursor na początku nazwy i naciskaj Backspace, aż znikną `docs/` i `ci/`. Potem wpisz `.github/workflows/release.yml` (każdy `/` tworzy folder).
+3. Usuń pierwszą linię pliku (komentarz „Docelowo: …”).
+4. **Commit changes…** → zostaw „Commit directly to the claude/zen-archimedes-8tcc3p branch” → **Commit changes**.
+
+To uruchomi pierwszy próbny build APK (bez podpisu) w zakładce **Actions**.
+
 ## 1. Klucz podpisu (jednorazowo)
 
 Klucz (keystore) podpisuje każdą wersję. Android instaluje aktualizację na starą wersję tylko wtedy, gdy podpis się zgadza. **Jeśli zgubisz klucz, gracze będą musieli odinstalować grę (i stracić punkty), żeby dostać nowszą wersję.** Klucz nigdy nie trafia do repo.
