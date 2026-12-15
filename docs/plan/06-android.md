@@ -1,6 +1,6 @@
 # Etap 6: APK na Androida przez GitHub Releases
 
-Status: 📝 plan do zatwierdzenia (2026-12-15).
+Status: 🔄 w realizacji. Plan zatwierdzony 2026-12-15: decyzje 1A (keystore tworzy właściciel lokalnie), 2 (`v0.1.0-rc.1` testowo, `v2.0.0` po etapie 7), 3 (kontrola budowania tylko przy zmianach Androida).
 Podstawa: [CLAUDE.md](../../CLAUDE.md) (sekcja „Dystrybucja”), [06-android-notatki.md](06-android-notatki.md) (wymagania z etapu 3), stan po prototypie ([ROADMAP.md](ROADMAP.md)).
 
 ## Cel

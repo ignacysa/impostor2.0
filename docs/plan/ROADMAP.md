@@ -9,7 +9,7 @@
 | 3 | Scaffolding: Vite, Svelte 5, TS, Vitest, Capacitor ([plan](03-scaffolding.md)) | ✅ gotowe 2026-12-15 |
 | 4 | Logika gry (`core/`) z testami ([plan prototypu](04-prototyp.md)) | ✅ gotowe 2026-12-15: T01–T48, 134 testy |
 | 5 | Ekrany i UI ([plan prototypu](04-prototyp.md)) | ✅ prototyp grywalny 2026-12-15 (przejście w Playwright 360×800); czeka na test właściciela na telefonie |
-| 6 | Android: APK, podpisywanie, release w GitHub Actions ([plan](06-android.md)) | 📝 plan do zatwierdzenia (2026-12-15) |
+| 6 | Android: APK, podpisywanie, release w GitHub Actions ([plan](06-android.md)) | 🔄 plan zatwierdzony 2026-12-15, w realizacji |
 | 7 | Audyt, testy na telefonie, wydanie v2.0.0 | ⏳ |
 
 ## Gdzie skończyliśmy (2026-12-15, wieczór)
