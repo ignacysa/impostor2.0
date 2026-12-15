@@ -2,15 +2,15 @@
 
 APK buduje i podpisuje GitHub Actions (`.github/workflows/release.yml`). Ty robisz dwie rzeczy: **raz** tworzysz klucz podpisu, a przy każdym wydaniu wypychasz tag.
 
-## 0. Włączenie workflow (jednorazowo)
+## 0. Workflow (`.github/workflows/release.yml`)
 
-Sesje Claude nie mogą tworzyć plików w `.github/workflows/` (token bez uprawnienia `workflow`), więc workflow leży w `docs/ci/release.yml` i trzeba go raz przenieść przez stronę GitHuba:
+Workflow jest już w repo. Cała logika buildu siedzi w `scripts/ci/*.sh`, więc poprawki zwykle go nie dotykają.
 
-1. Otwórz plik do edycji: [docs/ci/release.yml na gałęzi claude/zen-archimedes-8tcc3p](https://github.com/ignacysa/impostor2.0/edit/claude/zen-archimedes-8tcc3p/docs/ci/release.yml).
-2. W polu z nazwą pliku na górze ustaw kursor na początku nazwy i naciskaj Backspace, aż znikną `docs/` i `ci/`. Potem wpisz `.github/workflows/release.yml` (każdy `/` tworzy folder).
-3. **Commit changes…** → zostaw „Commit directly to the claude/zen-archimedes-8tcc3p branch” → **Commit changes**.
+Sesje Claude nie mogą zmieniać plików w `.github/workflows/` (token bez uprawnienia `workflow`). Jeśli Claude przygotuje nową wersję workflow, położy ją w `docs/ci/release.yml`. Wtedy przenieś ją w swoim klonie repo:
 
-To uruchomi pierwszy próbny build APK (bez podpisu) w zakładce **Actions**.
+```bash
+git pull && git mv -f docs/ci/release.yml .github/workflows/release.yml && git commit -m "Update release workflow" && git push
+```
 
 ## 1. Klucz podpisu (jednorazowo)
 

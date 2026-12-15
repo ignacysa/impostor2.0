@@ -1,0 +1,140 @@
+name: Release APK
+
+# Tag vX.Y.Z or vX.Y.Z-rc.N: build a signed APK and publish a GitHub Release.
+# Branch push touching Android files, or manual run: build check only (no release).
+# The logic lives in scripts/ci/*.sh, so it can change without editing this file
+# (sessions without the GitHub `workflow` scope cannot push workflow files).
+on:
+  push:
+    tags: ['v*']
+    branches: ['**']
+    # Path filters apply to branch pushes only; tag pushes always run.
+    paths:
+      - 'android/**'
+      - 'capacitor.config.ts'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'scripts/version-from-tag.mjs'
+      - 'scripts/ci/**'
+      - '.github/workflows/release.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    # Explicit bash adds -o pipefail to GitHub's default -e.
+    shell: bash
+
+concurrency:
+  group: release-${{ github.ref }}
+  # Never cancel a release in progress; superseded branch checks may be cancelled.
+  cancel-in-progress: ${{ github.ref_type != 'tag' }}
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      # 'true' only for a pushed tag; workflow_dispatch on a tag is still a build check.
+      IS_RELEASE: ${{ github.event_name == 'push' && github.ref_type == 'tag' }}
+    outputs:
+      version_name: ${{ steps.version.outputs.version_name }}
+      version_code: ${{ steps.version.outputs.version_code }}
+      prerelease: ${{ steps.version.outputs.prerelease }}
+      apk_name: ${{ steps.version.outputs.apk_name }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      # Version first, so an invalid tag fails before the long build.
+      - name: Version
+        id: version
+        run: bash scripts/ci/version.sh >> "$GITHUB_OUTPUT"
+
+      - name: Check signing secrets (release only)
+        if: env.IS_RELEASE == 'true'
+        env:
+          IMPOSTOR_KEYSTORE_BASE64: ${{ secrets.IMPOSTOR_KEYSTORE_BASE64 }}
+          IMPOSTOR_KEYSTORE_PASSWORD: ${{ secrets.IMPOSTOR_KEYSTORE_PASSWORD }}
+          IMPOSTOR_KEY_ALIAS: ${{ secrets.IMPOSTOR_KEY_ALIAS }}
+          IMPOSTOR_KEY_PASSWORD: ${{ secrets.IMPOSTOR_KEY_PASSWORD }}
+        run: bash scripts/ci/check-secrets.sh
+
+      - name: Validate Gradle wrapper
+        uses: gradle/actions/wrapper-validation@v6
+
+      - run: npm ci
+      - run: npm test
+      - run: npm run check
+      - run: npm run build
+      - run: npm run check:bundle
+
+      # settings.gradle points to ../node_modules/@capacitor/android, so sync after npm ci and build.
+      - run: npx cap sync android
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: gradle
+          cache-dependency-path: |
+            android/**/*.gradle*
+            android/gradle/wrapper/gradle-wrapper.properties
+
+      - name: Android SDK packages
+        run: bash scripts/ci/android-sdk.sh
+
+      - name: Build release APK
+        env:
+          IMPOSTOR_KEYSTORE_BASE64: ${{ secrets.IMPOSTOR_KEYSTORE_BASE64 }}
+          IMPOSTOR_KEYSTORE_PASSWORD: ${{ secrets.IMPOSTOR_KEYSTORE_PASSWORD }}
+          IMPOSTOR_KEY_ALIAS: ${{ secrets.IMPOSTOR_KEY_ALIAS }}
+          IMPOSTOR_KEY_PASSWORD: ${{ secrets.IMPOSTOR_KEY_PASSWORD }}
+          VERSION_CODE: ${{ steps.version.outputs.version_code }}
+          VERSION_NAME: ${{ steps.version.outputs.version_name }}
+        run: bash scripts/ci/build-apk.sh
+
+      - name: Check APK
+        env:
+          VERSION_CODE: ${{ steps.version.outputs.version_code }}
+          VERSION_NAME: ${{ steps.version.outputs.version_name }}
+          APK_NAME: ${{ steps.version.outputs.apk_name }}
+        run: bash scripts/ci/check-apk.sh
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: apk
+          path: apk-out/
+          if-no-files-found: error
+          retention-days: 14
+
+  release:
+    needs: apk
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: apk
+          path: apk-out
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+          VERSION_NAME: ${{ needs.apk.outputs.version_name }}
+          PRERELEASE: ${{ needs.apk.outputs.prerelease }}
+          APK_NAME: ${{ needs.apk.outputs.apk_name }}
+        run: bash scripts/ci/publish-release.sh
