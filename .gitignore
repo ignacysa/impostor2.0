@@ -23,3 +23,6 @@ android/.gradle/
 local.properties
 *.keystore
 *.jks
+keystore.properties
+*.keystore.base64
+*.jks.base64

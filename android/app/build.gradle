@@ -7,6 +7,38 @@ apply plugin: 'com.android.application'
 def appVersionCode = (project.findProperty('versionCode') ?: '1').toString().toInteger()
 def appVersionName = (project.findProperty('versionName') ?: '0.0.0').toString()
 
+// Release signing. CI decodes the keystore secret to a temp file and passes:
+//   IMPOSTOR_KEYSTORE           path to the .jks file (relative paths resolve against android/app)
+//   IMPOSTOR_KEYSTORE_PASSWORD  keystore password
+//   IMPOSTOR_KEY_ALIAS          key alias
+//   IMPOSTOR_KEY_PASSWORD       key password
+// Each may also be given as a Gradle property (-PIMPOSTOR_KEYSTORE=...); env wins.
+// Only when all four are set and the file exists is the release APK signed; otherwise
+// the release build still succeeds and produces app-release-unsigned.apk.
+// Never log the values: only names of missing inputs are printed.
+def signingInput = { String name ->
+    def value = System.getenv(name) ?: project.findProperty(name)
+    value ? value.toString() : null
+}
+def releaseKeystorePath = signingInput('IMPOSTOR_KEYSTORE')
+def releaseKeystorePassword = signingInput('IMPOSTOR_KEYSTORE_PASSWORD')
+def releaseKeyAlias = signingInput('IMPOSTOR_KEY_ALIAS')
+def releaseKeyPassword = signingInput('IMPOSTOR_KEY_PASSWORD')
+def releaseKeystoreFile = releaseKeystorePath ? file(releaseKeystorePath) : null
+def missingSigningInputs = []
+if (!releaseKeystorePath) missingSigningInputs << 'IMPOSTOR_KEYSTORE'
+if (!releaseKeystorePassword) missingSigningInputs << 'IMPOSTOR_KEYSTORE_PASSWORD'
+if (!releaseKeyAlias) missingSigningInputs << 'IMPOSTOR_KEY_ALIAS'
+if (!releaseKeyPassword) missingSigningInputs << 'IMPOSTOR_KEY_PASSWORD'
+def hasReleaseSigning = missingSigningInputs.isEmpty() && releaseKeystoreFile.isFile()
+if (hasReleaseSigning) {
+    logger.lifecycle("Impostor: release APK will be signed (key alias from IMPOSTOR_KEY_ALIAS).")
+} else if (!missingSigningInputs.isEmpty()) {
+    logger.lifecycle("Impostor: release APK will be UNSIGNED (missing: ${missingSigningInputs.join(', ')}).")
+} else {
+    logger.lifecycle("Impostor: release APK will be UNSIGNED (IMPOSTOR_KEYSTORE does not point to an existing file).")
+}
+
 def androidxAppCompatVersion = rootProject.ext.androidxAppCompatVersion
 def androidxCoordinatorLayoutVersion = rootProject.ext.androidxCoordinatorLayoutVersion
 def coreSplashScreenVersion = rootProject.ext.coreSplashScreenVersion
@@ -31,8 +63,21 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    signingConfigs {
+        if (hasReleaseSigning) {
+            create('release') {
+                storeFile = releaseKeystoreFile
+                storePassword = releaseKeystorePassword
+                keyAlias = releaseKeyAlias
+                keyPassword = releaseKeyPassword
+            }
+        }
+    }
     buildTypes {
         release {
+            if (hasReleaseSigning) {
+                signingConfig = signingConfigs.getByName('release')
+            }
             minifyEnabled true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
