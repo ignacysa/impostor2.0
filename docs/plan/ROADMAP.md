@@ -10,7 +10,7 @@
 | 4 | Logika gry (`core/`) z testami ([plan prototypu](04-prototyp.md)) | ✅ gotowe 2026-12-15: T01–T48, 134 testy |
 | 5 | Ekrany i UI ([plan prototypu](04-prototyp.md)) | ✅ prototyp grywalny 2026-12-15 (przejście w Playwright 360×800); czeka na test właściciela na telefonie |
 | 6 | Android: APK, podpisywanie, release w GitHub Actions ([plan](06-android.md)) | 🔄 build APK w CI działa (2026-12-15); czeka na klucz podpisu i sekrety właściciela, potem tag `v0.1.0-rc.1` |
-| 7 | Audyt, testy na telefonie, wydanie v2.0.0 | ⏳ |
+| 7 | Audyt, testy na telefonie, wydanie v2.0.0 ([plan](07-audyt.md)) | 🔄 audyty B1–B3 w toku (ikony, numer rundy i D2 odłożone) |
 
 ## Gdzie skończyliśmy (2026-12-15, wieczór)
 
@@ -33,7 +33,8 @@
 - Odłożone bez zmian: audyt D2 haseł, nowe ikony kategorii (w prototypie inicjał w medalionie), podzbiór czcionek PL, tekstury WebP, ikona `monochrome`.
 
 ### Dalej
-- etap 6: APK w GitHub Actions i podpisywanie ([notatki](06-android-notatki.md)), potem test przycisku wstecz na urządzeniu.
+- etap 6: klucz i sekrety właściciela, tag `v0.1.0-rc.1`, test na telefonie.
+- etap 7: audyty bezpieczeństwa, poprawności i dostępności, poprawki, `v2.0.0` ([plan](07-audyt.md)).
 
 ### Start na nowym urządzeniu
 
