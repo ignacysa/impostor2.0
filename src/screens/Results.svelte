@@ -1,64 +1,492 @@
 <script lang="ts">
-  // STUB (task P4): proves the state API end to end. Replaced entirely by the real screen (task P7).
+  // Results screen: the word and category revealed, the outcome banner, the ranked table (votes, role,
+  // topka, points) and the way on: next round or menu. Rules: docs/plan/02-logika.md 3.9–3.10.
+  import Button from '../components/Button.svelte';
+  import Icon from '../components/Icon.svelte';
+  import Panel from '../components/Panel.svelte';
+  import RoleStamp from '../components/RoleStamp.svelte';
+  import { plural } from '../components/plural';
+  import type { Outcome, PlayerId, ResultsRound, StartBlocker } from '../lib/core/types';
   import { game } from '../lib/state/game.svelte';
-  import type { Outcome, Role } from '../lib/core/types';
 
-  const ROLE_NAMES: Record<Role, string> = {
-    player: 'Gracz',
-    impostor: 'Impostor',
-    jester: 'Jester',
-    chaos: 'Chaos',
-  };
+  /** Rows after this index enter together, so a big group does not wait for its stagger. */
+  const MAX_STAGGER = 8;
 
-  function outcomeText(outcome: Outcome): string {
+  interface Banner {
+    tone: 'players' | 'impostors' | 'chaos' | 'neutral';
+    title: string;
+    lines: string[];
+    jester: boolean;
+    crown: boolean;
+  }
+
+  function names(ids: readonly PlayerId[]): string {
+    return ids.map((id) => game.playerName(id)).join(', ');
+  }
+
+  function bannerFor(round: ResultsRound, outcome: Outcome): Banner {
     switch (outcome.kind) {
       case 'chaos':
-        return 'Chaos! Wszyscy byli Impostorami. Nikt nie wygrywa.';
+        return {
+          tone: 'chaos',
+          title: 'Tryb Chaosu!',
+          lines: ['Wszyscy byli Impostorami — nikt nie znał hasła i nikt nie wygrywa.'],
+          jester: false,
+          crown: false,
+        };
       case 'noVotes':
-        return 'Brak głosów: tylko ujawnienie.';
-      case 'decided':
-        return (
-          (outcome.winner === 'players' ? 'Gracze wygrywają!' : 'Impostorzy wygrywają!') +
-          (outcome.jesterWins ? ' Jester też wygrywa!' : '')
-        );
+        return {
+          tone: 'neutral',
+          title: 'Brak głosów',
+          lines: ['Nikt nie wskazał podejrzanego. Bez zwycięzcy i bez punktów.'],
+          jester: false,
+          crown: false,
+        };
+      case 'decided': {
+        const impostors = round.order.filter((id) => round.roles[id] === 'impostor').length;
+        if (outcome.winner === 'players') {
+          return {
+            tone: 'players',
+            title: 'Gracze wygrywają!',
+            lines: [
+              impostors === 1 ? 'Impostor złapany w topce. Gracze +2 pkt.' : 'Wszyscy Impostorzy w topce. Gracze +2 pkt.',
+            ],
+            jester: outcome.jesterWins,
+            crown: true,
+          };
+        }
+        const escaped = outcome.escapedImpostors;
+        return {
+          tone: 'impostors',
+          title: impostors === 1 ? 'Impostor wygrywa!' : 'Impostorzy wygrywają!',
+          lines: [
+            `${escaped.length === 1 ? 'Uciekł z topki' : 'Uciekli z topki'}: ${names(escaped)}.`,
+            impostors === 1 ? 'Impostor +3 pkt.' : 'Każdy Impostor +3 pkt.',
+          ],
+          jester: outcome.jesterWins,
+          crown: true,
+        };
+      }
     }
   }
+
+  function blockerText(blocker: StartBlocker): string {
+    switch (blocker.kind) {
+      case 'notEnoughPlayers':
+        return `Brakuje ${blocker.missing} ${plural(blocker.missing, 'gracza', 'graczy', 'graczy')}. Dodaj ich w menu.`;
+      case 'noCategories':
+        return 'Włącz co najmniej jedną kategorię w menu.';
+    }
+  }
+
+  const round = $derived(game.resultsRound);
+  const banner = $derived(round ? bannerFor(round, round.result.outcome) : null);
+  const noVotes = $derived(round?.result.outcome.kind === 'noVotes');
+  const escaped: readonly PlayerId[] = $derived(
+    round?.result.outcome.kind === 'decided' ? round.result.outcome.escapedImpostors : [],
+  );
+  const endedEarly = $derived(round !== null && round.ballots.length < round.order.length);
 </script>
 
-<section class="stub">
-  <h1>Wyniki</h1>
-  {#if game.resultsRound}
-    {@const round = game.resultsRound}
-    <p data-testid="outcome">{outcomeText(round.result.outcome)}</p>
-    <p>Kategoria: {game.categoryName(round.categoryId)}, hasło: <strong>{round.word}</strong></p>
-    <table>
-      <thead><tr><th>Gracz</th><th>Głosy</th><th>Rola</th><th>Topka</th><th>+</th><th>Razem</th></tr></thead>
-      <tbody>
-        {#each game.ranking as id (id)}
-          <tr>
-            <td>{game.playerName(id)}</td>
-            <td>{round.result.tally[id] ?? 0}</td>
-            <td>{ROLE_NAMES[round.roles[id] ?? 'player']}</td>
-            <td>{round.result.topka.includes(id) ? '★' : ''}</td>
-            <td>{round.result.deltas[id] ?? 0}</td>
-            <td>{game.scores[id] ?? 0}</td>
-          </tr>
-        {/each}
-      </tbody>
-    </table>
+<main class="screen">
+  <h1 class="kicker">Wyniki rundy</h1>
+
+  {#if round && banner}
+    <div class="secret">
+      <Panel framed>
+        <div class="secret-body">
+          <p class="secret-label">Hasło</p>
+          <p class="word">{round.word}</p>
+          <p class="category">Kategoria: {game.categoryName(round.categoryId)}</p>
+        </div>
+      </Panel>
+    </div>
+
+    <div class={['banner', banner.tone]} role="status" data-testid="outcome">
+      {#if banner.crown}<span class="banner-icon"><Icon name="crown" size={32} /></span>{/if}
+      <div class="banner-text">
+        <p class="banner-title">{banner.title}</p>
+        {#each banner.lines as line (line)}<p class="banner-line">{line}</p>{/each}
+        {#if banner.jester}
+          <p class="banner-jester" data-testid="jester-wins">Jester też wygrywa! +3 pkt.</p>
+        {/if}
+      </div>
+    </div>
+
+    {#if endedEarly && !noVotes}
+      <p class="early">Głosowanie zakończone wcześniej: liczą się oddane głosy ({round.ballots.length} z {round.order.length}).</p>
+    {/if}
+
+    <section class={['table', { 'no-votes': noVotes }]} role="table" aria-label="Wyniki rundy">
+      <div class="row head" role="row">
+        <span class="name-col" role="columnheader">Gracz</span>
+        {#if !noVotes}<span class="num" role="columnheader">Głosy</span>{/if}
+        <span role="columnheader">Rola</span>
+        <span class="pts" role="columnheader">Pkt</span>
+      </div>
+      {#each game.ranking as id, i (id)}
+        {@const inTopka = round.result.topka.includes(id)}
+        {@const delta = round.result.deltas[id] ?? 0}
+        {@const role = round.roles[id]}
+        <div
+          class={['row', { topka: inTopka, escaped: escaped.includes(id) }]}
+          role="row"
+          data-testid="result-row"
+          style:--i={Math.min(i, MAX_STAGGER)}
+        >
+          <span class="name-col name" role="cell">
+            <span class="mark">
+              {#if inTopka}<Icon name="crown" size={20} label="w topce" />{/if}
+            </span>
+            <span class="who">
+              {game.playerName(id)}
+              {#if escaped.includes(id)}<span class="note">uciekł z topki</span>{/if}
+            </span>
+          </span>
+          {#if !noVotes}
+            <span class="num votes" role="cell">
+              {round.result.tally[id] ?? 0}<span class="sr-only"> {plural(round.result.tally[id] ?? 0, 'głos', 'głosy', 'głosów')}</span>
+            </span>
+          {/if}
+          <span class="role" role="cell">{#if role}<RoleStamp {role} size="sm" />{/if}</span>
+          <span class="pts" role="cell">
+            <b class="total"><span class="sr-only">Razem </span>{game.scores[id] ?? 0}</b>
+            {#if delta > 0}<span class="delta"><span class="sr-only">w tej rundzie </span>+{delta}</span>{/if}
+          </span>
+        </div>
+      {/each}
+      <p class="legend">
+        {#if !noVotes}<Icon name="crown" size={18} /> topka: najwięcej głosów ·{/if} Pkt: suma w sesji
+      </p>
+    </section>
   {/if}
-  <button type="button" disabled={!game.canStart} onclick={() => game.nextRound()}>Następna runda</button>
-  <button type="button" onclick={() => game.backToMenu()}>Menu</button>
-</section>
+
+  <div class="spacer"></div>
+
+  <footer class="actions">
+    {#if game.startBlockers.length > 0}
+      <p id="next-hint" class="hint">{game.startBlockers.map(blockerText).join(' ')}</p>
+    {/if}
+    <div class="buttons">
+      <span class="menu"><Button variant="secondary" fullWidth onclick={() => game.backToMenu()}>Menu</Button></span>
+      <span class="next">
+        <Button
+          fullWidth
+          disabled={!game.canStart}
+          aria-describedby={game.canStart ? undefined : 'next-hint'}
+          onclick={() => game.nextRound()}
+        >
+          Następna runda
+        </Button>
+      </span>
+    </div>
+  </footer>
+</main>
 
 <style>
-  .stub {
+  .screen {
+    flex: 1;
     display: flex;
     flex-direction: column;
-    gap: 8px;
-    padding: 16px;
+    padding: var(--sp-6) var(--screen-pad-x);
   }
-  button {
-    min-height: 48px;
+
+  .kicker {
+    font-family: var(--font-text);
+    font-size: var(--fs-label);
+    font-weight: var(--fw-bold);
+    letter-spacing: 0.1em;
+    line-height: var(--lh-ui);
+    text-transform: uppercase;
+    color: var(--c-gold-light);
+  }
+
+  .secret {
+    margin-top: var(--sp-3);
+    animation: rise var(--dur-slow) var(--ease-out) backwards;
+  }
+
+  .secret-body {
+    text-align: center;
+  }
+
+  .secret-label {
+    font-size: var(--fs-label);
+    font-weight: var(--fw-bold);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--c-ink-soft);
+  }
+
+  .word {
+    font-family: var(--font-display);
+    font-size: 2.5rem;
+    font-weight: var(--fw-secret);
+    line-height: var(--lh-tight);
+    overflow-wrap: anywhere;
+  }
+
+  .category {
+    margin-top: var(--sp-1);
+    font-family: var(--font-display);
+    font-size: var(--fs-body-lg);
+    font-weight: var(--fw-display);
+    color: var(--c-ink-soft);
+  }
+
+  /* Ribbon with notched ends, coloured by the outcome (always with a text title). */
+  .banner {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+    margin-top: var(--sp-5);
+    padding: 10px 30px;
+    clip-path: polygon(0 0, 100% 0, 96% 50%, 100% 100%, 0 100%, 4% 50%);
+    color: var(--c-paper);
+    animation: stamp-in var(--dur-slow) var(--ease-stamp) 120ms backwards;
+  }
+
+  .banner.players {
+    background: var(--c-forest);
+  }
+
+  .banner.impostors {
+    background: var(--c-oxblood);
+  }
+
+  .banner.chaos {
+    background: var(--c-ember);
+  }
+
+  .banner.neutral {
+    background: var(--c-table-raised);
+    color: var(--c-on-table);
+  }
+
+  .banner-icon {
+    flex: none;
+    display: flex;
+  }
+
+  .banner-title {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: var(--fw-display-strong);
+    line-height: var(--lh-heading);
+  }
+
+  .banner-line {
+    font-size: var(--fs-label);
+  }
+
+  .banner-jester {
+    margin-top: var(--sp-1);
+    font-size: var(--fs-label);
+    font-weight: var(--fw-bold);
+  }
+
+  .early {
+    margin-top: var(--sp-3);
+    font-size: var(--fs-label);
+    color: var(--c-on-table-soft);
+    text-align: center;
+  }
+
+  .table {
+    --cols: minmax(0, 1fr) 52px 100px 52px;
+    margin-top: var(--sp-5);
+    overflow: hidden;
+    border-radius: var(--r-md);
+    background: var(--c-paper);
+    box-shadow: var(--shadow-sheet);
+    color: var(--c-ink);
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+
+  .table.no-votes {
+    --cols: minmax(0, 1fr) 100px 52px;
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: var(--cols);
+    align-items: center;
+    column-gap: var(--sp-1);
+    min-height: 52px;
+    padding: 4px 14px 4px 12px;
+  }
+
+  .row:not(.head) {
+    animation: row-in var(--dur-base) var(--ease-out) backwards;
+    animation-delay: calc(240ms + var(--i) * 45ms);
+  }
+
+  .row:nth-child(odd):not(.head) {
+    background: var(--c-paper-shade);
+  }
+
+  .row.topka {
+    box-shadow: inset 4px 0 0 var(--c-gold-dark);
+  }
+
+  .head {
+    min-height: 34px;
+    border-bottom: 1px solid var(--c-paper-edge);
+    font-size: var(--fs-caption);
+    font-weight: var(--fw-bold);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--c-ink-soft);
+  }
+
+  .head .name-col {
+    padding-left: 28px;
+  }
+
+  .num {
+    text-align: center;
+  }
+
+  .name {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+    font-size: 1.125rem;
+    font-weight: var(--fw-medium);
+  }
+
+  .topka .name {
+    font-weight: var(--fw-bold);
+  }
+
+  .mark {
+    flex: none;
+    display: flex;
+    width: 20px;
+    color: var(--c-gold-dark);
+  }
+
+  .who {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+  }
+
+  .note {
+    font-size: var(--fs-caption);
+    font-weight: var(--fw-bold);
+    color: var(--c-oxblood);
+  }
+
+  .votes {
+    font-size: 1.125rem;
+    font-weight: var(--fw-bold);
+  }
+
+  .role {
+    display: flex;
+  }
+
+  .pts {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    line-height: 1.1;
+    text-align: right;
+  }
+
+  .total {
+    font-size: var(--fs-body-lg);
+  }
+
+  .delta {
+    font-size: var(--fs-caption);
+    font-weight: var(--fw-bold);
+    color: var(--c-forest);
+  }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sp-1) var(--sp-2);
+    padding: var(--sp-2) var(--sp-3);
+    border-top: 1px solid var(--c-paper-edge);
+    font-size: var(--fs-caption);
+    color: var(--c-ink-soft);
+  }
+
+  .legend :global(svg) {
+    color: var(--c-gold-dark);
+  }
+
+  .spacer {
+    flex: 1;
+    min-height: var(--sp-6);
+  }
+
+  .actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-3);
+  }
+
+  .hint {
+    text-align: center;
+    font-size: var(--fs-label);
+    color: var(--c-gold-light);
+  }
+
+  .buttons {
+    display: flex;
+    gap: var(--sp-3);
+  }
+
+  .menu {
+    flex: none;
+    width: 112px;
+  }
+
+  .next {
+    flex: 1;
+    min-width: 0;
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
+
+  @keyframes stamp-in {
+    from {
+      opacity: 0;
+      transform: scale(1.15);
+    }
+  }
+
+  @keyframes row-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+
+  @keyframes fade {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .secret,
+    .banner,
+    .row:not(.head) {
+      animation-name: fade;
+      animation-delay: 0ms;
+    }
   }
 </style>

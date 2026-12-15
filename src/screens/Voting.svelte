@@ -1,65 +1,291 @@
 <script lang="ts">
-  // STUB (task P4): proves the state API end to end. Replaced entirely by the real screen (task P7).
-  import { game } from '../lib/state/game.svelte';
+  // Voting screen: ballots in player order, one voter at a time, the running tally stays hidden
+  // (owner decision 3). "Wyniki głosowania" skips the remaining ballots after a confirmation.
+  import Button from '../components/Button.svelte';
+  import ConfirmDialog from '../components/ConfirmDialog.svelte';
+  import Ornament from '../components/Ornament.svelte';
+  import Panel from '../components/Panel.svelte';
+  import ScreenHeader from '../components/ScreenHeader.svelte';
+  import VoteToken from '../components/VoteToken.svelte';
+  import { plural } from '../components/plural';
   import type { PlayerId } from '../lib/core/types';
+  import { pushBackHandler } from '../lib/state/back';
+  import { game } from '../lib/state/game.svelte';
 
-  let picked = $state<PlayerId[]>([]);
+  /** Progress diamonds are drawn only for groups that fit on one line; the text always shows. */
+  const MAX_DIAMONDS = 8;
 
-  // A new voter starts with an empty selection.
+  const voter = $derived(game.currentVoter);
+  const limit = $derived(game.voteLimit);
+  const order = $derived(game.votingRound?.order ?? []);
+  const cast = $derived(game.votingRound?.ballots.length ?? 0);
+  const nextVoter = $derived(order[cast + 1] ?? null);
+
+  // The selection is tied to the voter it was made by, so the next voter starts empty in the same
+  // render (an effect-based reset would show the previous choice for one frame).
+  let selection = $state<{ voter: PlayerId | null; ids: PlayerId[] }>({ voter: null, ids: [] });
+  const selected: readonly PlayerId[] = $derived(selection.voter === voter ? selection.ids : []);
+  const atLimit = $derived(selected.length >= limit);
+
+  let confirmFinish = $state(false);
+
   $effect(() => {
-    void game.currentVoter;
-    picked = [];
+    if (confirmFinish) {
+      return pushBackHandler(() => {
+        confirmFinish = false;
+        return true;
+      });
+    }
   });
 
+  const pickPrompt = $derived(
+    limit === 1 ? 'Wybierz jednego podejrzanego' : `Wybierz maksymalnie ${limit} ${plural(limit, 'podejrzanego', 'podejrzanych', 'podejrzanych')}`,
+  );
+
+  const pickStatus = $derived(
+    selected.length === 0
+      ? 'Dotknij żetonu, aby wskazać podejrzanego.'
+      : atLimit
+        ? `Wybrano ${selected.length} z ${limit}. Dotknij ponownie, aby odznaczyć.`
+        : `Wybrano ${selected.length} z ${limit}.`,
+  );
+
+  const finishMessage = $derived(
+    cast === 0
+      ? 'Nikt jeszcze nie głosował: zobaczycie tylko role i hasło, bez zwycięzcy i bez punktów.'
+      : `Policzymy tylko oddane głosy (${cast} z ${order.length}). Role zostaną ujawnione.`,
+  );
+
   function toggle(id: PlayerId): void {
-    picked = picked.includes(id) ? picked.filter((other) => other !== id) : [...picked, id];
+    if (voter === null) return;
+    if (selected.includes(id)) {
+      selection = { voter, ids: selected.filter((other) => other !== id) };
+    } else if (!atLimit) {
+      selection = { voter, ids: [...selected, id] };
+    }
   }
 
-  function submit(targets: readonly PlayerId[]): void {
-    if (game.currentVoter !== null) {
-      game.vote(game.currentVoter, targets);
-    }
+  /** Always casts for the voter shown on screen: a double tap is rejected for the next voter. */
+  function submit(shownVoter: PlayerId, targets: readonly PlayerId[]): void {
+    game.vote(shownVoter, targets);
+  }
+
+  function finishEarly(): void {
+    confirmFinish = false;
+    game.finishVotingEarly();
   }
 </script>
 
-<section class="stub">
-  <h1>Głosowanie</h1>
-  {#if game.currentVoter !== null}
-    <p>Głosuje: <strong>{game.playerName(game.currentVoter)}</strong> (max {game.voteLimit})</p>
-    {#each game.candidates as id (id)}
-      <label>
-        <input
-          type="checkbox"
-          checked={picked.includes(id)}
-          disabled={!picked.includes(id) && picked.length >= game.voteLimit}
-          onchange={() => toggle(id)}
-        />
-        {game.playerName(id)}
-      </label>
-    {/each}
-    <button type="button" disabled={picked.length === 0} onclick={() => submit(picked)}>Zatwierdź głos</button>
-    <button type="button" onclick={() => submit([])}>Pomiń</button>
-  {/if}
-  <button type="button" onclick={() => game.finishVotingEarly()}>Wyniki głosowania</button>
+<main class="screen">
+  <div class="top">
+    <span class="kicker">Głosowanie</span>
+    <span class="progress">
+      Głos {Math.min(cast + 1, order.length)} z {order.length}
+      {#if order.length <= MAX_DIAMONDS}
+        <span class="diamonds" aria-hidden="true">
+          {#each order as id, i (id)}
+            <span class={['diamond', { done: i < cast, current: i === cast }]}></span>
+          {/each}
+        </span>
+      {/if}
+    </span>
+  </div>
 
-  {#if game.abortRequested}
-    <div role="dialog" aria-label="Koniec gry">
-      <p>Przerwać rundę? Punkty nie zostaną przyznane.</p>
-      <button type="button" onclick={() => game.abortRound()}>Tak, zakończ</button>
-      <button type="button" onclick={() => game.cancelAbort()}>Wróć</button>
-    </div>
+  {#if voter !== null}
+    {@const shownVoter = voter}
+    {#key shownVoter}
+      <div class="turn">
+        <ScreenHeader lead="Głosuje:" title={game.playerName(shownVoter)} size="lg" subtitle="Pozostali nie patrzą na ekran." />
+
+        <Panel title={pickPrompt}>
+          <p class="status" aria-live="polite">{pickStatus}</p>
+          <div class="tokens" role="group" aria-label="Podejrzani" data-testid="vote-tokens">
+            {#each game.candidates as id (id)}
+              <VoteToken
+                name={game.playerName(id)}
+                selected={selected.includes(id)}
+                disabled={atLimit && !selected.includes(id)}
+                onclick={() => toggle(id)}
+              />
+            {/each}
+          </div>
+        </Panel>
+
+        <div class="ballot-actions">
+          <Button fullWidth disabled={selected.length === 0} onclick={() => submit(shownVoter, [...selected])}>
+            Zatwierdź głos
+          </Button>
+          <Button variant="text" fullWidth onclick={() => submit(shownVoter, [])}>Pomiń (pusty głos)</Button>
+          <p class="handoff">
+            {#if nextVoter !== null}
+              Potem podaj telefon: <strong>{game.playerName(nextVoter)}</strong>
+            {:else}
+              To ostatni głos. Potem zobaczycie wyniki.
+            {/if}
+          </p>
+        </div>
+      </div>
+    {/key}
   {/if}
-</section>
+
+  <div class="spacer"></div>
+
+  <footer class="finish">
+    <Ornament surface="table" />
+    <p id="finish-hint" class="finish-hint">Głosowaliście na głos? Pomiń pozostałe głosy.</p>
+    <Button variant="secondary" fullWidth aria-describedby="finish-hint" onclick={() => (confirmFinish = true)}>
+      Wyniki głosowania
+    </Button>
+  </footer>
+</main>
+
+<ConfirmDialog
+  open={confirmFinish}
+  title="Pominąć pozostałe głosy i pokazać wyniki?"
+  message={finishMessage}
+  confirmLabel="Pokaż wyniki"
+  cancelLabel="Wróć"
+  onconfirm={finishEarly}
+  oncancel={() => (confirmFinish = false)}
+/>
+
+<ConfirmDialog
+  open={game.abortRequested}
+  title="Zakończyć rundę?"
+  message="Runda zostanie przerwana i nikt nie dostanie punktów. Gracze, ustawienia i dotychczasowe punkty zostaną zachowane."
+  confirmLabel="Zakończ"
+  cancelLabel="Wróć"
+  danger
+  onconfirm={() => game.abortRound()}
+  oncancel={() => game.cancelAbort()}
+/>
 
 <style>
-  .stub {
+  .screen {
+    flex: 1;
     display: flex;
     flex-direction: column;
-    gap: 8px;
-    padding: 16px;
+    padding: var(--sp-6) var(--screen-pad-x);
   }
-  button,
-  label {
-    min-height: 48px;
+
+  .top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-3);
+    margin-bottom: var(--sp-2);
+  }
+
+  .kicker {
+    font-size: var(--fs-label);
+    font-weight: var(--fw-bold);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--c-gold-light);
+  }
+
+  .progress {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+    font-size: var(--fs-label);
+    color: var(--c-on-table-soft);
+    font-variant-numeric: lining-nums tabular-nums;
+    white-space: nowrap;
+  }
+
+  .diamonds {
+    display: flex;
+    gap: 5px;
+  }
+
+  .diamond {
+    width: 10px;
+    height: 10px;
+    border: 1.5px solid var(--c-ink-faint);
+    transform: rotate(45deg);
+  }
+
+  .diamond.done {
+    border-color: var(--c-gold);
+    background: var(--c-gold);
+  }
+
+  .diamond.current {
+    border: 2px solid var(--c-gold-light);
+    background: var(--c-oxblood);
+  }
+
+  /* Keyed by voter: each new voter fades in; the previous ballot is never animated out. */
+  .turn {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-6);
+    animation: turn-in var(--dur-slow) var(--ease-out);
+  }
+
+  .status {
+    margin-top: calc(-1 * var(--sp-2));
+    font-size: var(--fs-label);
+    color: var(--c-ink-soft);
+  }
+
+  .tokens {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: var(--sp-3);
+  }
+
+  .ballot-actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-2);
+  }
+
+  .handoff {
+    text-align: center;
+    font-size: var(--fs-label);
+    color: var(--c-on-table-soft);
+  }
+
+  .handoff strong {
+    color: var(--c-on-table);
+  }
+
+  .spacer {
+    flex: 1;
+    min-height: var(--sp-6);
+  }
+
+  .finish {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-3);
+  }
+
+  .finish-hint {
+    text-align: center;
+    font-size: var(--fs-label);
+    color: var(--c-on-table-soft);
+  }
+
+  @keyframes turn-in {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
+
+  @keyframes turn-fade {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .turn {
+      animation-name: turn-fade;
+    }
   }
 </style>
