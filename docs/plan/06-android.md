@@ -1,6 +1,6 @@
 # Etap 6: APK na Androida przez GitHub Releases
 
-Status: 🔄 w realizacji. Plan zatwierdzony 2026-12-15: decyzje 1A (keystore tworzy właściciel lokalnie), 2 (`v0.1.0-rc.1` testowo, `v2.0.0` po etapie 7), 3 (kontrola budowania tylko przy zmianach Androida).
+Status: ✅ gotowe 2026-12-16 (A1–A5); A6 przeniesione do etapu 7 jako B7. Plan zatwierdzony 2026-12-15: decyzje 1A (keystore tworzy właściciel lokalnie), 2 (`v0.1.0-rc.1` testowo, `v2.0.0` po etapie 7), 3 (kontrola budowania tylko przy zmianach Androida).
 Podstawa: [CLAUDE.md](../../CLAUDE.md) (sekcja „Dystrybucja”), [06-android-notatki.md](06-android-notatki.md) (wymagania z etapu 3), stan po prototypie ([ROADMAP.md](ROADMAP.md)).
 
 ## Cel
@@ -13,6 +13,7 @@ Wypchnięcie tagu `vX.Y.Z` buduje w GitHub Actions **podpisany** plik `impostor-
 - **A5 w połowie.** Build na gałęzi przechodzi (run 49637749011): APK 1,3 MB, bez `INTERNET`, wersja zgodna, na razie niepodpisany. Po drodze: nazwa pakietu platformy to `platforms;android-37.0` (skrypt wyszukuje ją sam), a Maven Central potrafi odpowiedzieć 429 (skrypt ponawia build do 3 razy).
 - **Poprawka po audycie B1 (S1):** build nigdy nie dostaje klucza. Podpis robi osobny job `sign`, tylko przy tagu, w chronionym środowisku `release` z zatwierdzeniem właściciela. Nowy workflow w `docs/ci/release.yml` czeka na przeniesienie.
 - **Czeka na właściciela:** przeniesienie workflow, klucz, środowisko `release` z 4 sekretami (`docs/wydawanie.md`, sekcja 1), potem tag `v0.1.0-rc.1` i test na telefonie (A6).
+- **2026-12-16: A5 gotowe.** Workflow w `.github/workflows/release.yml`, klucz i środowisko `release` ustawione przez właściciela. Tag `v0.1.0-rc.1`: joby `apk`, `sign` i `release` przeszły, w Releases jest podpisany `impostor-0.1.0-rc.1.apk` (prerelease) z sumą `.sha256`. A6 (test na telefonie) idzie dalej jako B7 etapu 7.
 
 ## Co już jest (etap 3)
 
