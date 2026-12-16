@@ -1,6 +1,6 @@
 # Etap 6: APK na Androida przez GitHub Releases
 
-Status: 🔄 w realizacji. Plan zatwierdzony 2026-12-15: decyzje 1A (keystore tworzy właściciel lokalnie), 2 (`v0.1.0-rc.1` testowo, `v2.0.0` po etapie 7), 3 (kontrola budowania tylko przy zmianach Androida).
+Status: ✅ gotowe 2026-12-16 (A1–A5); test na telefonie (A6) przechodzi do etapu 7 jako B7. Plan zatwierdzony 2026-12-15: decyzje 1A (keystore tworzy właściciel lokalnie), 2 (`v0.1.0-rc.1` testowo, `v2.0.0` po etapie 7), 3 (kontrola budowania tylko przy zmianach Androida).
 Podstawa: [CLAUDE.md](../../CLAUDE.md) (sekcja „Dystrybucja”), [06-android-notatki.md](06-android-notatki.md) (wymagania z etapu 3), stan po prototypie ([ROADMAP.md](ROADMAP.md)).
 
 ## Cel
@@ -12,7 +12,8 @@ Wypchnięcie tagu `vX.Y.Z` buduje w GitHub Actions **podpisany** plik `impostor-
 - **A1–A4 gotowe.** Logika CI przeniesiona do `scripts/ci/*.sh`, bo sesje Claude nie mają uprawnienia `workflow` i nie mogą zmieniać `.github/workflows/`. Workflow tylko wywołuje skrypty, więc poprawki nie wymagają już właściciela.
 - **A5 w połowie.** Build na gałęzi przechodzi (run 49637749011): APK 1,3 MB, bez `INTERNET`, wersja zgodna, na razie niepodpisany. Po drodze: nazwa pakietu platformy to `platforms;android-37.0` (skrypt wyszukuje ją sam), a Maven Central potrafi odpowiedzieć 429 (skrypt ponawia build do 3 razy).
 - **Poprawka po audycie B1 (S1):** build nigdy nie dostaje klucza. Podpis robi osobny job `sign`, tylko przy tagu, w chronionym środowisku `release` z zatwierdzeniem właściciela. Nowy workflow w `docs/ci/release.yml` czeka na przeniesienie.
-- **Czeka na właściciela:** przeniesienie workflow, klucz, środowisko `release` z 4 sekretami (`docs/wydawanie.md`, sekcja 1), potem tag `v0.1.0-rc.1` i test na telefonie (A6).
+- **A5 gotowe (2026-12-16).** Po audycie B1 klucz jest tylko w środowisku `release`, a podpis robi osobny job bez checkoutu. Tag `v0.1.0-rc.1`, run 49740776559: APK `versionCode` 100, bez `INTERNET`, podpis v2+v3, certyfikat `CN=Impostor`, SHA-256 `e63ab0d6…b314`. [Release](https://github.com/ignacysa/impostor2.0/releases/tag/v0.1.0-rc.1) (prerelease) z `impostor-0.1.0-rc.1.apk` i sumą. Podpis padł 5 razy przez sekrety (brak sekretu, potem znaki nowej linii z Entera w polu sekretu). W `docs/ci/release.yml` jest poprawka: obcinanie nowej linii i kontrola odcisku certyfikatu. Właściciel musi przenieść plik przed kolejnym tagiem.
+- **A6 → B7:** test na telefonie, lista w `docs/wydawanie.md`, sekcja 4.
 
 ## Co już jest (etap 3)
 
