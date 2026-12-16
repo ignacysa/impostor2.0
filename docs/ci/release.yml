@@ -132,6 +132,9 @@ jobs:
           IMPOSTOR_KEY_ALIAS: ${{ secrets.IMPOSTOR_KEY_ALIAS }}
           IMPOSTOR_KEY_PASSWORD: ${{ secrets.IMPOSTOR_KEY_PASSWORD }}
           APK_NAME: ${{ needs.apk.outputs.apk_name }}
+          # Public fingerprint of the release certificate (not a secret). Change it only together
+          # with the key, knowing that phones will then refuse to update over older installs.
+          EXPECTED_CERT_SHA256: e63ab0d6ae6f7628b37f55b30e0ae9ea80e640db3264c5f6b11285085024b314
         run: |
           set -euo pipefail
           missing=""
@@ -142,6 +145,12 @@ jobs:
             echo "::error::Brak sekretów podpisu w środowisku release (brakuje:$missing). Zobacz docs/wydawanie.md"
             exit 1
           fi
+
+          # The GitHub secret field is multi-line: a stray Enter adds a newline that apksigner
+          # would take literally (v0.1.0-rc.1 failed twice on it). Cut every value at its first line break.
+          for name in IMPOSTOR_KEYSTORE_PASSWORD IMPOSTOR_KEY_ALIAS IMPOSTOR_KEY_PASSWORD; do
+            printf -v "$name" '%s' "${!name%%[$'\r\n']*}"
+          done
 
           keystore="$RUNNER_TEMP/impostor.jks"
           trap 'rm -f "$keystore"' EXIT
@@ -164,8 +173,17 @@ jobs:
           rm -f "$keystore"
 
           echo "::group::Signature (apksigner verify)"
-          "$build_tools/apksigner" verify --verbose --print-certs "apk-out/$APK_NAME"
+          verify="$("$build_tools/apksigner" verify --verbose --print-certs "apk-out/$APK_NAME")"
+          echo "$verify"
           echo "::endgroup::"
+          # Every release must carry the same certificate, or phones refuse the update. A different
+          # key in the secrets fails here instead of shipping an APK that cannot update the old one.
+          actual_cert="$(grep -m1 -oP 'certificate SHA-256 digest: \K[0-9a-f]{64}' <<< "$verify" || true)"
+          echo "Certificate SHA-256: ${actual_cert:-?}"
+          if [ "$actual_cert" != "$EXPECTED_CERT_SHA256" ]; then
+            echo "::error::Certyfikat podpisu (${actual_cert:-nieznany}) nie jest certyfikatem Impostora ($EXPECTED_CERT_SHA256). Zły keystore w sekretach? Zobacz docs/wydawanie.md"
+            exit 1
+          fi
           (cd apk-out && sha256sum "$APK_NAME" > "$APK_NAME.sha256" && cat "$APK_NAME.sha256")
 
       - uses: actions/upload-artifact@v7

@@ -9,7 +9,7 @@
 | 3 | Scaffolding: Vite, Svelte 5, TS, Vitest, Capacitor ([plan](03-scaffolding.md)) | ✅ gotowe 2026-12-15 |
 | 4 | Logika gry (`core/`) z testami ([plan prototypu](04-prototyp.md)) | ✅ gotowe 2026-12-15: T01–T48, 134 testy |
 | 5 | Ekrany i UI ([plan prototypu](04-prototyp.md)) | ✅ prototyp grywalny 2026-12-15 (przejście w Playwright 360×800); czeka na test właściciela na telefonie |
-| 6 | Android: APK, podpisywanie, release w GitHub Actions ([plan](06-android.md)) | 🔄 build APK w CI działa (2026-12-15); czeka na klucz podpisu i sekrety właściciela, potem tag `v0.1.0-rc.1` |
+| 6 | Android: APK, podpisywanie, release w GitHub Actions ([plan](06-android.md)) | ✅ gotowe 2026-12-16: podpisany `v0.1.0-rc.1` w [Releases](https://github.com/ignacysa/impostor2.0/releases/tag/v0.1.0-rc.1) |
 | 8 | Poprawki po teście: punkty, topka, ikony kategorii, kolory ról, baza ~1000 haseł ([plan](08-poprawki.md)) | ✅ gotowe 2026-12-17: 14 kategorii, 993 hasła, 14 ikon |
 | 7 | Audyt, testy na telefonie, wydanie v2.0.0 ([plan](07-audyt.md)) | 🔄 audyty B1–B3 i poprawki B6 gotowe (2026-12-15); czeka na test na telefonie (B7) i `v2.0.0`. Ikony zrobione w etapie 8; numer rundy i D2 odłożone |
 
@@ -34,8 +34,8 @@
 - Odłożone bez zmian: audyt D2 haseł, nowe ikony kategorii (w prototypie inicjał w medalionie), podzbiór czcionek PL, tekstury WebP, ikona `monochrome`.
 
 ### Dalej
-- etap 6: klucz i sekrety właściciela, tag `v0.1.0-rc.1`, test na telefonie.
-- etap 7: audyty bezpieczeństwa, poprawności i dostępności, poprawki, `v2.0.0` ([plan](07-audyt.md)).
+- etap 7: test właściciela na telefonie na `v0.1.0-rc.1` (B7, lista w `docs/wydawanie.md`), poprawki, kolejny `rc`, potem `v2.0.0` ([plan](07-audyt.md)).
+- przed następnym tagiem: przenieść `docs/ci/release.yml` do `.github/workflows/` (obcinanie nowej linii z sekretów, kontrola odcisku certyfikatu).
 
 ### Start na nowym urządzeniu
 
