@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { Snippet } from 'svelte';
   import Icon from './Icon.svelte';
+  import { focusOnMount } from './focus';
 
   interface Props {
     title: string;
@@ -18,6 +19,12 @@
     backLabel?: string;
     /** Custom content on the right (replaces meta). */
     action?: Snippet;
+    /**
+     * Moves focus to the title (tabindex="-1", no focus ring) when the header mounts, so TalkBack reads
+     * the new screen instead of losing focus to <body>. Set it on the one header that names a screen;
+     * inside a {#key} block it fires again for every new key (e.g. each voter).
+     */
+    focusTitle?: boolean;
   }
 
   let {
@@ -30,6 +37,7 @@
     onback,
     backLabel = 'Wstecz',
     action,
+    focusTitle = false,
   }: Props = $props();
 </script>
 
@@ -42,7 +50,9 @@
   <div class="text">
     {#if kicker}<p class="kicker">{kicker}</p>{/if}
     <div class="row">
-      <h1 class={['title', size]}>
+      <!-- tabindex is only ever -1 (focus by script, never in the tab order). -->
+      <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+      <h1 class={['title', size]} tabindex={focusTitle ? -1 : undefined} {@attach focusTitle && focusOnMount}>
         {#if lead}<span class="lead">{lead}</span>{/if}
         {title}
       </h1>
@@ -94,15 +104,18 @@
     column-gap: var(--sp-3);
   }
 
+  /* Large system font: the vw caps keep the longest word on one line (they never bite at 100%). */
   .title {
     min-width: 0;
-    font-size: var(--fs-h2);
+    font-size: min(var(--fs-h2), 12vw);
     font-weight: var(--fw-display-strong);
-    overflow-wrap: anywhere;
+    /* Hyphenate long words (lang="pl") instead of cutting them anywhere. */
+    overflow-wrap: break-word;
+    hyphens: auto;
   }
 
   .title.lg {
-    font-size: var(--fs-h1);
+    font-size: min(var(--fs-h1), 11vw);
   }
 
   .lead,

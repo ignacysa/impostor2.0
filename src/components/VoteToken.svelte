@@ -11,6 +11,8 @@
   let { name, selected, disabled = false, onclick }: Props = $props();
 
   const initial = $derived(([...name.trim()][0] ?? '?').toLocaleUpperCase('pl'));
+  // A word longer than the token is wide gets a smaller size rather than a mid-word break.
+  const longWord = $derived(Math.max(...name.split(/[\s-]+/).map((part) => [...part].length)) > 8);
 </script>
 
 <button
@@ -24,7 +26,7 @@
     {initial}
     {#if selected}<span class="seal"><Icon name="check" size={18} /></span>{/if}
   </span>
-  <span class="name">{name}</span>
+  <span class={['name', { long: longWord }]}>{name}</span>
 </button>
 
 <style>
@@ -93,7 +95,18 @@
     font-size: 1.125rem;
     font-weight: var(--fw-medium);
     line-height: 1.15;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+
+  .name.long {
+    font-size: 1rem;
+  }
+
+  @media (max-width: 359px) {
+    .name.long {
+      font-size: 0.875rem;
+    }
   }
 
   .selected .name {

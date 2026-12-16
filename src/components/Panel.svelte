@@ -64,20 +64,24 @@
     pointer-events: none;
   }
 
+  /* With large system text the action wraps below the heading instead of overlapping the meta:
+     the heading's basis is its natural width, so the line breaks only when both do not fit. */
   .header {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: var(--sp-2);
+    gap: 0 var(--sp-2);
   }
 
   .heading {
-    flex: 1;
+    flex: 1 1 auto;
     min-width: 0;
     display: flex;
+    flex-wrap: wrap;
     align-items: baseline;
     justify-content: space-between;
-    gap: var(--sp-2);
+    gap: 0 var(--sp-2);
   }
 
   .stacked {
@@ -87,8 +91,10 @@
   }
 
   .title {
-    font-size: var(--fs-h3);
+    /* Capped by the screen width for large system font (no effect at 100%). */
+    font-size: min(var(--fs-h3), 8.5vw);
     font-weight: var(--fw-display-strong);
+    hyphens: auto;
   }
 
   .meta {

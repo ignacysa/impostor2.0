@@ -24,7 +24,7 @@
     {/if}
   </span>
   {#if onremove}
-    <button type="button" class="remove" aria-label="Usuń {name}" onclick={() => onremove()}>
+    <button type="button" class="remove" data-remove aria-label="Usuń {name}" onclick={() => onremove()}>
       <Icon name="close" size={16} />
     </button>
   {/if}
@@ -52,13 +52,17 @@
   }
 
   .name {
-    font-size: 1.125rem;
+    /* The row is narrow next to the medallion and the remove button: with a large system font
+       the name stays about its 100% size instead of breaking mid-word (no effect at 100%). */
+    font-size: min(1.125rem, 5.5vw);
     font-weight: var(--fw-medium);
-    overflow-wrap: anywhere;
+    /* Hyphenate long names (lang="pl") instead of cutting them anywhere. */
+    overflow-wrap: break-word;
+    hyphens: auto;
   }
 
   .long {
-    font-size: 1rem;
+    font-size: min(1rem, 5vw);
   }
 
   .points {

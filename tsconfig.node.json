@@ -11,7 +11,10 @@
     "verbatimModuleSyntax": true,
     "isolatedModules": true,
     "noEmit": true,
-    "skipLibCheck": true
+    "skipLibCheck": true,
+    // Type-check scripts/version-from-tag.mjs through its JSDoc, so its test gets real types.
+    "allowJs": true,
+    "checkJs": true
   },
-  "include": ["vite.config.ts"]
+  "include": ["vite.config.ts", "scripts/version-from-tag.mjs", "scripts/version-from-tag.test.ts"]
 }
