@@ -186,6 +186,7 @@
     <div class="tiles">
       {#each game.categories as category (category.id)}
         <CategoryTile
+          categoryId={category.id}
           name={category.name}
           wordCount={category.words.length}
           selected={game.isCategoryEnabled(category.id)}
@@ -225,7 +226,6 @@
           checked={game.settings.chaos}
           onchange={(on) => game.setChaos(on)}
         />
-        <p class="more">Tu pojawią się kolejne opcje.</p>
       </div>
     </Panel>
   </section>
@@ -370,15 +370,6 @@
 
   .option-list > :global(*:not(:last-child)) {
     border-bottom: 1px solid var(--c-divider);
-  }
-
-  .more {
-    display: flex;
-    align-items: center;
-    min-height: 40px;
-    font-size: var(--fs-label);
-    font-style: italic;
-    color: var(--c-ink-soft);
   }
 
   .storage {

@@ -1,0 +1,577 @@
+{
+  "id": "hobbies",
+  "name": "Hobby i zabawy",
+  "icon": "Dwie kości do gry",
+  "target": 63,
+  "words": [
+    {
+      "text": "Grzybobranie",
+      "level": 1,
+      "source": "new",
+      "why": "czynność bez daty, więc nie Okazje; typowo polska; v2: przeniesione z poland: czynności, gry i zabawy należą do nowej kategorii Hobby i zabawy (pierwszeństwo przed Polskimi klimatami)"
+    },
+    {
+      "text": "Skakanie w gumę",
+      "level": 3,
+      "source": "new",
+      "why": "zabawa podwórkowa, dziś rzadsza; poziom 3; poziom 2→3; v2: przeniesione z poland: czynności, gry i zabawy należą do nowej kategorii Hobby i zabawy (pierwszeństwo przed Polskimi klimatami)"
+    },
+    {
+      "text": "Podchody",
+      "level": 2,
+      "source": "new",
+      "why": "v2: przeniesione z poland: czynności, gry i zabawy należą do nowej kategorii Hobby i zabawy (pierwszeństwo przed Polskimi klimatami)"
+    },
+    {
+      "text": "Szachy",
+      "level": 1,
+      "source": "v2",
+      "why": "przeniesione z granic sports wg audytu v2 3.3; klaster gier na planszy: Szachy, Warcaby, Chińczyk (≤ 3)"
+    },
+    {
+      "text": "Warcaby",
+      "level": 1,
+      "source": "v2"
+    },
+    {
+      "text": "Chińczyk",
+      "level": 1,
+      "source": "v2",
+      "why": "standardowa nazwa gry planszowej (ludo)"
+    },
+    {
+      "text": "Monopoly",
+      "level": 2,
+      "source": "v2",
+      "why": "marka 1/3"
+    },
+    {
+      "text": "Scrabble",
+      "level": 2,
+      "source": "v2",
+      "why": "marka 2/3"
+    },
+    {
+      "text": "Domino",
+      "level": 2,
+      "source": "v2"
+    },
+    {
+      "text": "Kalambury",
+      "level": 1,
+      "source": "v2"
+    },
+    {
+      "text": "Kółko i krzyżyk",
+      "level": 1,
+      "source": "v2",
+      "why": "klaster gier na kartce: Kółko i krzyżyk, Państwa-miasta (≤ 3)"
+    },
+    {
+      "text": "Państwa-miasta",
+      "level": 2,
+      "source": "v2"
+    },
+    {
+      "text": "Makao",
+      "level": 1,
+      "source": "v2"
+    },
+    {
+      "text": "Pasjans",
+      "level": 2,
+      "source": "v2"
+    },
+    {
+      "text": "Brydż",
+      "level": 3,
+      "source": "v2",
+      "why": "przeniesione z granic sports wg audytu v2 3.3; A=2, C=1"
+    },
+    {
+      "text": "Berek",
+      "level": 1,
+      "source": "v2"
+    },
+    {
+      "text": "Chowany",
+      "level": 1,
+      "source": "v2",
+      "why": "forma z audytu v2 3.2 („zabawa w chowanego”)"
+    },
+    {
+      "text": "Bitwa na śnieżki",
+      "level": 1,
+      "source": "v2"
+    },
+    {
+      "text": "Gra w klasy",
+      "level": 2,
+      "source": "v2",
+      "why": "„Klasy” samo w sobie to homonim (klasa szkolna)"
+    },
+    {
+      "text": "Dwa ognie",
+      "level": 2,
+      "source": "v2"
+    },
+    {
+      "text": "Ciuciubabka",
+      "level": 3,
+      "source": "v2"
+    },
+    {
+      "text": "Klocki",
+      "level": 1,
+      "source": "v2",
+      "why": "forma ogólna zamiast marki Lego"
+    },
+    {
+      "text": "Lalka",
+      "level": 1,
+      "source": "v2",
+      "why": "zabawka; tytuł Prusa w movies jest zakazany, więc brak kolizji"
+    },
+    {
+      "text": "Pluszak",
+      "level": 1,
+      "source": "v2",
+      "why": "zamiast „Miś pluszowy” (zawiera movies:Miś)"
+    },
+    {
+      "text": "Latawiec",
+      "level": 1,
+      "source": "v2",
+      "why": "wybrana forma zamiast „Puszczanie latawca”"
+    },
+    {
+      "text": "Bańki mydlane",
+      "level": 1,
+      "source": "v2",
+      "why": "przymiotnik od home:Mydło, nie całe hasło; test pary ≤ 2"
+    },
+    {
+      "text": "Kostka Rubika",
+      "level": 2,
+      "source": "v2",
+      "why": "wprost w przykładach audytu v2 3.2; to nie kostka do gry z ikony; marka 3/3"
+    },
+    {
+      "text": "Jo-jo",
+      "level": 2,
+      "source": "v2",
+      "why": "pisownia PWN"
+    },
+    {
+      "text": "Kalejdoskop",
+      "level": 3,
+      "source": "v2"
+    },
+    {
+      "text": "Pacynka",
+      "level": 3,
+      "source": "v2"
+    },
+    {
+      "text": "Rysowanie",
+      "level": 1,
+      "source": "v2",
+      "why": "wybrane zamiast Malowania (homonim z malowaniem ścian)"
+    },
+    {
+      "text": "Plastelina",
+      "level": 1,
+      "source": "v2"
+    },
+    {
+      "text": "Origami",
+      "level": 2,
+      "source": "v2"
+    },
+    {
+      "text": "Szydełkowanie",
+      "level": 2,
+      "source": "v2",
+      "why": "wybrane zamiast Robienia na drutach"
+    },
+    {
+      "text": "Majsterkowanie",
+      "level": 2,
+      "source": "v2"
+    },
+    {
+      "text": "Koraliki",
+      "level": 2,
+      "source": "v2"
+    },
+    {
+      "text": "Haftowanie",
+      "level": 3,
+      "source": "v2",
+      "why": "robótki ręczne: Szydełkowanie, Haftowanie (≤ 3); test pary ≤ 2"
+    },
+    {
+      "text": "Modelarstwo",
+      "level": 3,
+      "source": "v2"
+    },
+    {
+      "text": "Kaligrafia",
+      "level": 3,
+      "source": "v2"
+    },
+    {
+      "text": "Wędkowanie",
+      "level": 1,
+      "source": "v2"
+    },
+    {
+      "text": "Lepienie bałwana",
+      "level": 1,
+      "source": "v2"
+    },
+    {
+      "text": "Morsowanie",
+      "level": 2,
+      "source": "v2"
+    },
+    {
+      "text": "Puszczanie kaczek",
+      "level": 2,
+      "source": "v2",
+      "why": "rzucanie płaskich kamieni po wodzie"
+    },
+    {
+      "text": "Ludziki z kasztanów",
+      "level": 2,
+      "source": "v2"
+    },
+    {
+      "text": "Babki z piasku",
+      "level": 2,
+      "source": "v2"
+    },
+    {
+      "text": "Obserwowanie ptaków",
+      "level": 3,
+      "source": "v2"
+    },
+    {
+      "text": "Wykrywacz metali",
+      "level": 3,
+      "source": "v2"
+    },
+    {
+      "text": "Bonsai",
+      "level": 3,
+      "source": "v2"
+    },
+    {
+      "text": "Krzyżówki",
+      "level": 1,
+      "source": "v2"
+    },
+    {
+      "text": "Puzzle",
+      "level": 1,
+      "source": "v2"
+    },
+    {
+      "text": "Karaoke",
+      "level": 1,
+      "source": "v2"
+    },
+    {
+      "text": "Sudoku",
+      "level": 2,
+      "source": "v2"
+    },
+    {
+      "text": "Zbieranie znaczków",
+      "level": 2,
+      "source": "v2"
+    },
+    {
+      "text": "Domek z kart",
+      "level": 2,
+      "source": "v2"
+    },
+    {
+      "text": "Bierki",
+      "level": 2,
+      "source": "v2"
+    },
+    {
+      "text": "Rebusy",
+      "level": 3,
+      "source": "v2",
+      "why": "łamigłówki: Krzyżówki, Sudoku, Rebusy (≤ 3)"
+    },
+    {
+      "text": "Joga",
+      "level": 1,
+      "source": "v2",
+      "why": "należy do hobbies wg audytu v2 (sports: zakazane)"
+    },
+    {
+      "text": "Jazda na rolkach",
+      "level": 1,
+      "source": "v2",
+      "why": "przykład z audytu v2; „Rolki” odrzucone w vehicles, ta forma to czynność"
+    },
+    {
+      "text": "Trampolina",
+      "level": 1,
+      "source": "v2"
+    },
+    {
+      "text": "Hula-hoop",
+      "level": 2,
+      "source": "v2",
+      "why": "pisownia PWN (audyt pisał „hula-hop”)"
+    },
+    {
+      "text": "Frisbee",
+      "level": 2,
+      "source": "v2",
+      "why": "nazwa zgeneralizowana, nie liczę jako marki"
+    },
+    {
+      "text": "Przeciąganie liny",
+      "level": 2,
+      "source": "v2"
+    },
+    {
+      "text": "Wyścig w workach",
+      "level": 2,
+      "source": "v2"
+    }
+  ],
+  "rejected": [
+    {
+      "text": "Wisielec",
+      "reason": "v2: śmierć jako temat (szubienica)"
+    },
+    {
+      "text": "Statki",
+      "reason": "v2: zawiera vehicles:Statek (l. mn.)"
+    },
+    {
+      "text": "Wojna",
+      "reason": "v2: gra karciana, ale nazwa = wojna (zakaz)"
+    },
+    {
+      "text": "Piotruś",
+      "reason": "v2: gra karciana; koliduje z ewentualnym characters:Piotruś Pan (hasło w haśle)"
+    },
+    {
+      "text": "Uno",
+      "reason": "v2: limit marek (3: Monopoly, Scrabble, Kostka Rubika)"
+    },
+    {
+      "text": "Lego",
+      "reason": "v2: bliźniak Klocków; marka"
+    },
+    {
+      "text": "Kolorowanka",
+      "reason": "v2: bliźniak Rysowania (kredki, dzieci, kartka)"
+    },
+    {
+      "text": "Robienie na drutach",
+      "reason": "v2: bliźniak Szydełkowania (audyt: wybierz jedno)"
+    },
+    {
+      "text": "Malowanie",
+      "reason": "v2: wybrano Rysowanie (audyt: wybierz jedno); homonim z malowaniem ścian"
+    },
+    {
+      "text": "Puszczanie latawca",
+      "reason": "v2: wybrano Latawiec (audyt: jedna forma)"
+    },
+    {
+      "text": "Skakanka",
+      "reason": "v2: bliźniak i wspólny rdzeń ze Skakaniem w gumę"
+    },
+    {
+      "text": "Miś pluszowy",
+      "reason": "v2: zawiera movies:Miś"
+    },
+    {
+      "text": "Konik na biegunach",
+      "reason": "v2: zawiera animals:Konik polny / Koń"
+    },
+    {
+      "text": "Domek dla lalek",
+      "reason": "v2: zawiera hasło Lalka"
+    },
+    {
+      "text": "Kolejka elektryczna",
+      "reason": "v2: wspólny rdzeń z vehicles:Kolejka linowa (ta sama rzecz: kolej)"
+    },
+    {
+      "text": "Samochodzik",
+      "reason": "v2: zdrobnienie vehicles:Samochód"
+    },
+    {
+      "text": "Huśtawka",
+      "reason": "v2: ≥ 3 wspólne z places:Plac zabaw"
+    },
+    {
+      "text": "Piaskownica",
+      "reason": "v2: ≥ 3 wspólne z places:Plac zabaw"
+    },
+    {
+      "text": "Policjanci i złodzieje",
+      "reason": "v2: zawiera jobs:Policjant (l. mn.)"
+    },
+    {
+      "text": "Stary niedźwiedź",
+      "reason": "v2: zawiera animals:Niedźwiedź"
+    },
+    {
+      "text": "Baba Jaga patrzy",
+      "reason": "v2: zawiera characters:Baba Jaga"
+    },
+    {
+      "text": "Zbieranie jagód",
+      "reason": "v2: bliźniak Grzybobrania (las, koszyk, zbieranie)"
+    },
+    {
+      "text": "Grillowanie",
+      "reason": "v2: ≥ 3 wspólne z occasions:Ognisko (ogień, kiełbaski, wieczór)"
+    },
+    {
+      "text": "Opalanie",
+      "reason": "v2: ≥ 3 wspólne z places:Plaża"
+    },
+    {
+      "text": "Chodzenie po górach",
+      "reason": "v2: zawiera places:Góry"
+    },
+    {
+      "text": "Oglądanie gwiazd",
+      "reason": "v2: ≥ 3 wspólne z places:Planetarium"
+    },
+    {
+      "text": "Akwarium",
+      "reason": "v2: bliźniak możliwego places:Oceanarium (luki Miejsc)"
+    },
+    {
+      "text": "Gotowanie",
+      "reason": "v2: ≥ 3 wspólne z jobs:Kucharz"
+    },
+    {
+      "text": "Szycie",
+      "reason": "v2: ≥ 3 wspólne z jobs:Krawiec"
+    },
+    {
+      "text": "Żonglowanie",
+      "reason": "v2: rdzeń z jobs:Żongler (w lukach Zawodów)"
+    },
+    {
+      "text": "Rzeźbienie",
+      "reason": "v2: rdzeń z możliwym jobs:Rzeźbiarz (luki Zawodów)"
+    },
+    {
+      "text": "Aerobik",
+      "reason": "v2: fitness należy do sports (kierunki Sportu)"
+    },
+    {
+      "text": "Kometka",
+      "reason": "v2: bliźniak sports:Badminton"
+    },
+    {
+      "text": "Jazda na deskorolce",
+      "reason": "v2: zawiera vehicles:Deskorolka"
+    },
+    {
+      "text": "Zośka",
+      "reason": "v2: rozpoznawalność: 17-latek często nie zna"
+    },
+    {
+      "text": "Filatelistyka",
+      "reason": "v2: bliźniak Zbierania znaczków"
+    },
+    {
+      "text": "Numizmatyka",
+      "reason": "v2: bliźniak Zbierania znaczków (kolekcja, klaser, lupa)"
+    },
+    {
+      "text": "Teatrzyk cieni",
+      "reason": "v2: bliźniak Pacynki (teatrzyk, ręka, dzieci)"
+    },
+    {
+      "text": "Myślistwo",
+      "reason": "v2: przemoc wobec zwierząt jako temat"
+    },
+    {
+      "text": "Geocaching",
+      "reason": "v2: anglicyzm; 50+ nie zna"
+    },
+    {
+      "text": "Budowanie zamków z piasku",
+      "reason": "v2: zawiera places:Zamek; > 3 słowa"
+    },
+    {
+      "text": "Łamigłówki",
+      "reason": "v2: hiperonim Krzyżówek, Sudoku i Rebusów"
+    },
+    {
+      "text": "Czytanie",
+      "reason": "v2: zbyt ogólne, prototyp bez dowodu wiedzy"
+    },
+    {
+      "text": "Sztuczki karciane",
+      "reason": "v2: ≥ 3 wspólne z jobs:Magik"
+    },
+    {
+      "text": "Skakanie na trampolinie",
+      "reason": "v2: wariant Trampoliny"
+    },
+    {
+      "text": "Remik",
+      "reason": "v2 (Z7): czwarta gra karciana (Makao, Pasjans, Brydż), limit klastra ≤ 3; najmniej znana"
+    },
+    {
+      "text": "Gry komputerowe",
+      "reason": "v2 (Z7): hiperonim całej grupy gier, inny poziom ogólności niż Szachy czy Chińczyk"
+    }
+  ],
+  "crossCategory": [
+    {
+      "text": "Grzybobranie",
+      "other": "poland:Działka",
+      "decision": "v2: zostają oba, różne rzeczy"
+    },
+    {
+      "text": "Bańki mydlane",
+      "other": "home:Mydło",
+      "decision": "v2: zostają oba, przymiotnik zamiast całego hasła, test pary ≤ 2"
+    },
+    {
+      "text": "Gry komputerowe",
+      "other": "tech:Komputer",
+      "decision": "v2: zostają oba, audyt v2 przypisuje Gry komputerowe do hobbies; test pary ≤ 2"
+    },
+    {
+      "text": "Wędkowanie",
+      "other": "jobs:Rybak",
+      "decision": "v2: zostają oba, hobby vs zawód, test pary ≤ 2"
+    },
+    {
+      "text": "Trampolina",
+      "other": "sports:Skoki do wody",
+      "decision": "v2: zostają oba, trampolina ogrodowa vs dyscyplina, test pary ≤ 2"
+    },
+    {
+      "text": "Babki z piasku",
+      "other": "places:Plac zabaw",
+      "decision": "v2: zostają oba, test pary ≤ 2"
+    },
+    {
+      "text": "Kostka Rubika",
+      "other": "ikona hobbies (kości)",
+      "decision": "v2: zostaje, ikona przedstawia kości do gry, nie kostkę Rubika; zakazana jest sama „Kostka”"
+    }
+  ]
+}

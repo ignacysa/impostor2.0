@@ -8,11 +8,11 @@ import { byPlayer, castAll, codeOf, drawRound, ids, roundOf, sessionWith, voting
 
 describe('scoring.ts', () => {
   it('constants', () => {
-    expect(POINTS).toEqual({ playersWin: 2, impostorWin: 3, jesterWin: 3 });
+    expect(POINTS).toEqual({ playersWin: 1, impostorWin: 1, jesterWin: 1 });
     expect(CHAOS_CHANCE).toEqual({ num: 1, den: 5 });
   });
 
-  it('T37: with k = 2, catching one Impostor is a win for both; a tie that catches both is a Players win', () => {
+  it('T37: with k = 2, catching one Impostor is a win for both; catching both is a Players win; a tie at the boundary catches nobody', () => {
     const one = resolveRound(votingRound({ players: 6, impostors: 'ab' }, ['c', 'c', 'a', 'a', '', ''])).result;
     expect(one.topka).toEqual(['a', 'c']);
     expect(one.outcome).toStrictEqual({
@@ -21,42 +21,49 @@ describe('scoring.ts', () => {
       jesterWins: false,
       escapedImpostors: ['b'],
     });
-    expect(one.deltas).toStrictEqual({ a: 3, b: 3, c: 0, d: 0, e: 0, f: 0 });
+    expect(one.deltas).toStrictEqual({ a: 1, b: 1, c: 0, d: 0, e: 0, f: 0 });
 
-    const both = resolveRound(votingRound({ players: 6, impostors: 'ab' }, ['bc', 'ac', 'ab', '', '', ''])).result;
-    expect(both.topka).toEqual(['a', 'b', 'c']);
+    const both = resolveRound(votingRound({ players: 6, impostors: 'ab' }, ['bc', 'ac', 'ab', 'ab', '', ''])).result;
+    expect(both.topka).toEqual(['a', 'b']);
     expect(both.outcome).toStrictEqual({
       kind: 'decided',
       winner: 'players',
       jesterWins: false,
       escapedImpostors: [],
     });
-    expect(both.deltas).toStrictEqual({ a: 0, b: 0, c: 2, d: 2, e: 2, f: 2 });
+    expect(both.deltas).toStrictEqual({ a: 0, b: 0, c: 1, d: 1, e: 1, f: 1 });
+
+    // a, b and c have 2 votes each for 2 places: the whole tied group stays out, both Impostors escape.
+    const tie = resolveRound(votingRound({ players: 6, impostors: 'ab' }, ['bc', 'ac', 'ab', '', '', ''])).result;
+    expect(tie.topka).toEqual([]);
+    expect(tie.outcome).toMatchObject({ winner: 'impostors', escapedImpostors: ['a', 'b'] });
+    expect(tie.deltas).toStrictEqual({ a: 1, b: 1, c: 0, d: 0, e: 0, f: 0 });
   });
 
   it('T37 (extra): resolveOutcome and scoreDeltas work from the given topka', () => {
     const round = votingRound({ players: 6, impostors: 'ab' }, ['', '', '', '', '', '']);
     const outcome = deepFreeze(resolveOutcome(round, deepFreeze(ids('ac')), 4));
     expect(outcome).toMatchObject({ winner: 'impostors', escapedImpostors: ['b'] });
-    expect(scoreDeltas(round, outcome)).toStrictEqual({ a: 3, b: 3, c: 0, d: 0, e: 0, f: 0 });
+    expect(scoreDeltas(round, outcome)).toStrictEqual({ a: 1, b: 1, c: 0, d: 0, e: 0, f: 0 });
   });
 
-  it('T38: the Jester wins together with the Impostors or with the Players', () => {
+  it('T38: the Jester in the topka wins together with the Impostors; a Jester outside it gets nothing', () => {
     const spec = { players: 4, impostors: 'a', jester: 'b' };
     const withImpostors = resolveRound(votingRound(spec, ['b', 'c', 'b', 'b'])).result;
     expect(withImpostors.topka).toEqual(['b']);
     expect(withImpostors.outcome).toMatchObject({ kind: 'decided', winner: 'impostors', jesterWins: true });
-    expect(withImpostors.deltas).toStrictEqual({ a: 3, b: 3, c: 0, d: 0 });
+    expect(withImpostors.deltas).toStrictEqual({ a: 1, b: 1, c: 0, d: 0 });
 
-    const withPlayers = resolveRound(votingRound(spec, ['b', 'a', 'a', 'b'])).result;
-    expect(withPlayers.topka).toEqual(['a', 'b']);
-    expect(withPlayers.outcome).toMatchObject({ kind: 'decided', winner: 'players', jesterWins: true });
-    expect(withPlayers.deltas).toStrictEqual({ a: 0, b: 3, c: 2, d: 2 });
+    // The topka has k places, so a Jester in it always pushes an Impostor out: no Jester win with the Players.
+    const tie = resolveRound(votingRound(spec, ['b', 'a', 'a', 'b'])).result;
+    expect(tie.topka).toEqual([]);
+    expect(tie.outcome).toMatchObject({ kind: 'decided', winner: 'impostors', jesterWins: false });
+    expect(tie.deltas).toStrictEqual({ a: 1, b: 0, c: 0, d: 0 });
 
     // A Jester outside the topka gets nothing, also when the Players win.
     const missed = resolveRound(votingRound(spec, ['c', 'a', 'a', 'a'])).result;
     expect(missed.outcome).toMatchObject({ winner: 'players', jesterWins: false });
-    expect(missed.deltas).toStrictEqual({ a: 0, b: 0, c: 2, d: 2 });
+    expect(missed.deltas).toStrictEqual({ a: 0, b: 0, c: 1, d: 1 });
   });
 
   it('T39: a Chaos round has a tally and a topka, but no winner and no points', () => {
@@ -100,7 +107,7 @@ describe('scoring.ts', () => {
     expect(roundOf(ended)).toMatchObject({
       result: { totalVotes: 1, topka: ['a'], outcome: { kind: 'decided', winner: 'players', escapedImpostors: [] } },
     });
-    expect(ended.scores).toEqual({ a: 0, b: 2, c: 2, d: 2 });
+    expect(ended.scores).toEqual({ a: 0, b: 1, c: 1, d: 1 });
   });
 
   it('T42: a complete vote in which everyone skipped is won by the Impostors', () => {
@@ -112,7 +119,7 @@ describe('scoring.ts', () => {
       jesterWins: false,
       escapedImpostors: ['a', 'b'],
     });
-    expect(result.deltas).toStrictEqual({ a: 3, b: 3, c: 0, d: 0, e: 0 });
+    expect(result.deltas).toStrictEqual({ a: 1, b: 1, c: 0, d: 0, e: 0 });
   });
 
   it('resolveRound requires the voting phase; applyDeltas adds to the previous scores', () => {

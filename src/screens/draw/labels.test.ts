@@ -7,18 +7,18 @@ const cat = 'animals' as CategoryId;
 describe('toCardFace', () => {
   it('maps a player card to a word face', () => {
     const view: CardView = { kind: 'word', role: 'player', categoryId: cat, word: 'Wielbłąd' };
-    expect(toCardFace(view, 'Zwierzęta')).toEqual({ kind: 'word', word: 'Wielbłąd', categoryName: 'Zwierzęta' });
+    expect(toCardFace(view, 'Zwierzęta')).toEqual({ kind: 'word', word: 'Wielbłąd', categoryName: 'Zwierzęta', categoryId: cat });
   });
 
   it('maps a jester card to a jester face with the word', () => {
     const view: CardView = { kind: 'word', role: 'jester', categoryId: cat, word: 'Wielbłąd' };
-    expect(toCardFace(view, 'Zwierzęta')).toEqual({ kind: 'jester', word: 'Wielbłąd', categoryName: 'Zwierzęta' });
+    expect(toCardFace(view, 'Zwierzęta')).toEqual({ kind: 'jester', word: 'Wielbłąd', categoryName: 'Zwierzęta', categoryId: cat });
   });
 
   it('maps an impostor (and chaos) card to an impostor face without a word', () => {
     const view: CardView = { kind: 'impostor', categoryId: cat };
     const face = toCardFace(view, 'Zwierzęta');
-    expect(face).toEqual({ kind: 'impostor', categoryName: 'Zwierzęta' });
+    expect(face).toEqual({ kind: 'impostor', categoryName: 'Zwierzęta', categoryId: cat });
     expect('word' in face).toBe(false);
   });
 });

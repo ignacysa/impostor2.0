@@ -1,8 +1,8 @@
 {
   "id": "occasions",
   "name": "Okazje i święta",
-  "icon": "Tort ze świeczkami",
-  "target": 45,
+  "icon": "Prezent z kokardą",
+  "target": 53,
   "words": [
     {
       "text": "Wigilia",
@@ -152,11 +152,6 @@
       "why": "egzamin, ale ogólnopolskie wydarzenie, które „się odbywa” (2.2); para ze Studniówką ≤ 2 wspólne"
     },
     {
-      "text": "Pierwszy dzień szkoły",
-      "level": 2,
-      "source": "new"
-    },
-    {
       "text": "Randka",
       "level": 2,
       "source": "new"
@@ -186,11 +181,6 @@
       "level": 3,
       "source": "new",
       "why": "poziom 2→3; 17-latek z miasta zna słabiej"
-    },
-    {
-      "text": "Jarmark świąteczny",
-      "level": 2,
-      "source": "new"
     },
     {
       "text": "Kulig",
@@ -234,15 +224,65 @@
       "source": "new"
     },
     {
-      "text": "Noc Muzeów",
-      "level": 3,
-      "source": "new"
-    },
-    {
       "text": "Bal przebierańców",
       "level": 2,
       "source": "new",
       "why": "z Halloween ≤ 2 wspólne skojarzenia (przebrania)"
+    },
+    {
+      "text": "Koncert",
+      "level": 1,
+      "source": "v2",
+      "why": "test pary z jobs:Piosenkarz ≤ 2"
+    },
+    {
+      "text": "Impreza-niespodzianka",
+      "level": 1,
+      "source": "v2"
+    },
+    {
+      "text": "Maraton",
+      "level": 2,
+      "source": "v2",
+      "why": "należy do occasions wg audytu v2 3.3"
+    },
+    {
+      "text": "Przeprowadzka",
+      "level": 2,
+      "source": "v2"
+    },
+    {
+      "text": "Jarmark",
+      "level": 2,
+      "source": "v2",
+      "why": "bez dopisku „świąteczny” (rdzeń święt-); skojarzenia: stragany, rękodzieło, pierniki"
+    },
+    {
+      "text": "Rajd Dakar",
+      "level": 3,
+      "source": "v2",
+      "why": "nazwa własna imprezy jak Eurowizja; rajdy nie są w sports"
+    },
+    {
+      "text": "Pokaz lotniczy",
+      "level": 3,
+      "source": "v2"
+    },
+    {
+      "text": "Targi",
+      "level": 3,
+      "source": "v2"
+    },
+    {
+      "text": "Pasowanie na ucznia",
+      "level": 3,
+      "source": "v2",
+      "why": "uroczystości szkolne: Studniówka, Matura, Pasowanie (≤ 3)"
+    },
+    {
+      "text": "Spotkanie autorskie",
+      "level": 3,
+      "source": "v2"
     }
   ],
   "rejected": [
@@ -305,6 +345,110 @@
     {
       "text": "Festiwal w Opolu",
       "reason": "skojarzenia polityczne (spory wokół TVP); luka pokoleniowa"
+    },
+    {
+      "text": "Jarmark świąteczny",
+      "reason": "v2: nazwa zawiera rdzeń nazwy kategorii (święta, kryterium 10); skojarzenie z grzańcem (alkohol); klaster bożonarodzeniowy (Wigilia, Mikołajki) wystarcza"
+    },
+    {
+      "text": "Pierwszy dzień szkoły",
+      "reason": "v2: nazwa zawiera hasło places:Szkoła i ≥ 3 wspólne skojarzenia (uczniowie, nauczyciel, klasa); prefiks „Pierwszy dzień” dubluje Pierwszy dzień wiosny"
+    },
+    {
+      "text": "Noc Muzeów",
+      "reason": "v2: nazwa zawiera hasło places:Muzeum (zwiedzanie, muzea, kolejki); poziom 3 i słabsza rozpoznawalność poza dużymi miastami"
+    },
+    {
+      "text": "Karnawał",
+      "reason": "v2: ≥ 3 wspólne z world:Rio de Janeiro (samba, parady); bliski Balowi przebierańców"
+    },
+    {
+      "text": "Festiwal",
+      "reason": "v2: bliźniak Koncertu i Festynu"
+    },
+    {
+      "text": "Pokaz mody",
+      "reason": "v2: ≥ 3 wspólne z jobs:Modelka"
+    },
+    {
+      "text": "Premiera filmu",
+      "reason": "v2: ≥ 3 wspólne z Galą Oscarów"
+    },
+    {
+      "text": "Egzamin na prawo jazdy",
+      "reason": "v2: 4 słowa; „Prawo jazdy” to dokument, nie okazja"
+    },
+    {
+      "text": "Finał WOŚP",
+      "reason": "v2: spory polityczne"
+    },
+    {
+      "text": "Mecz",
+      "reason": "v2: ≥ 3 wspólne z places:Stadion"
+    },
+    {
+      "text": "Pokaz fajerwerków",
+      "reason": "v2: bliźniak Sylwestra"
+    },
+    {
+      "text": "Poprawiny",
+      "reason": "v2: bliźniak Wesela; alkohol"
+    },
+    {
+      "text": "Roczek",
+      "reason": "v2: bliźniak Osiemnastki i Urodzin (tort, świeczka, prezenty)"
+    },
+    {
+      "text": "Wagary",
+      "reason": "v2: bliźniak Pierwszego dnia wiosny"
+    },
+    {
+      "text": "Jasełka",
+      "reason": "v2: religia jako temat"
+    },
+    {
+      "text": "Barbórka",
+      "reason": "v2: ≥ 3 wspólne z jobs:Górnik; alkohol (karczma piwna)"
+    },
+    {
+      "text": "Dni miasta",
+      "reason": "v2: bliźniak Festynu"
+    },
+    {
+      "text": "Turniej rycerski",
+      "reason": "v2: ≥ 3 wspólne z możliwym characters:Rycerz"
+    },
+    {
+      "text": "Zjazd rodzinny",
+      "reason": "v2: wariant Zjazdu klasowego"
+    },
+    {
+      "text": "Sesja egzaminacyjna",
+      "reason": "v2: bliźniak Matury"
+    },
+    {
+      "text": "Otrzęsiny",
+      "reason": "v2: alkohol"
+    },
+    {
+      "text": "Konkurs Chopinowski",
+      "reason": "v2: ≥ 3 wspólne z characters:Fryderyk Chopin"
+    },
+    {
+      "text": "Pchli targ",
+      "reason": "v2: rdzeń z możliwym places:Targ"
+    },
+    {
+      "text": "Tomatina",
+      "reason": "v2: rozpoznawalność 50+"
+    },
+    {
+      "text": "Konkurs piękności",
+      "reason": "v2: ≥ 3 wspólne z jobs:Modelka; słabsza przynależność do okazji"
+    },
+    {
+      "text": "Parada",
+      "reason": "v2: skojarzenia polityczne (Parada Równości)"
     }
   ],
   "crossCategory": [
@@ -352,6 +496,36 @@
       "text": "Pierwszy dzień szkoły",
       "other": "places:Szkoła",
       "decision": "zostają oba, różne typy (też Studniówka, Matura)"
+    },
+    {
+      "text": "Maraton",
+      "other": "sports:Bieganie",
+      "decision": "v2: zostają oba, impreza vs dyscyplina (jak Mundial)"
+    },
+    {
+      "text": "Koncert",
+      "other": "jobs:Piosenkarz",
+      "decision": "v2: zostają oba, test pary ≤ 2"
+    },
+    {
+      "text": "Rajd Dakar",
+      "other": "world:Sahara",
+      "decision": "v2: zostają oba, impreza vs miejsce, test pary ≤ 2"
+    },
+    {
+      "text": "Pokaz lotniczy",
+      "other": "vehicles:Samolot, jobs:Pilot",
+      "decision": "v2: zostają oba, impreza vs pojazd/zawód, test pary ≤ 2; „lotniczy” nie zawiera places:Lotnisko"
+    },
+    {
+      "text": "Przeprowadzka",
+      "other": "occasions:Parapetówka",
+      "decision": "v2: zostają oba, test pary ≤ 2 (kartony, meble vs goście, prezent)"
+    },
+    {
+      "text": "Jarmark",
+      "other": "places:Targ (jeśli dopisany)",
+      "decision": "v2: zostają oba, wydarzenie vs miejsce, test pary ≤ 2"
     }
   ]
 }

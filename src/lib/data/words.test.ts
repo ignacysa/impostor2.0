@@ -2,6 +2,7 @@
 // and compatibility with core's WordBank (checked at compile time by `npm run check`).
 import { describe, expect, it } from 'vitest';
 import type { WordBank } from '../core/types';
+import { CATEGORY_ICONS } from '../../components/category-icons';
 import { CATEGORIES } from './words';
 
 const MAX_WORD_LENGTH = 22;
@@ -12,12 +13,18 @@ describe('data/words.ts', () => {
     expect(bank).toBe(CATEGORIES);
   });
 
-  it('has at least 600 words and at least 40 in every category', () => {
+  it('has about 1000 words (at least 950) and at least 40 in every category', () => {
     const total = CATEGORIES.reduce((sum, c) => sum + c.words.length, 0);
-    expect(total).toBeGreaterThanOrEqual(600);
+    expect(total).toBeGreaterThanOrEqual(950);
     for (const category of CATEGORIES) {
       expect(category.words.length, category.id).toBeGreaterThanOrEqual(40);
     }
+  });
+
+  it('every category has a drawn icon, and every icon belongs to a category', () => {
+    const ids = CATEGORIES.map((c) => c.id as string);
+    expect(ids.filter((id) => !(id in CATEGORY_ICONS))).toEqual([]);
+    expect(Object.keys(CATEGORY_ICONS).filter((id) => !ids.includes(id))).toEqual([]);
   });
 
   it('category ids are unique and non-empty', () => {

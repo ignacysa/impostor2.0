@@ -2,7 +2,7 @@
   "id": "vehicles",
   "name": "Pojazdy",
   "icon": "Koło od wozu",
-  "target": 45,
+  "target": 48,
   "words": [
     {
       "text": "Samochód",
@@ -84,11 +84,6 @@
     },
     {
       "text": "Karetka",
-      "level": 1,
-      "source": "new"
-    },
-    {
-      "text": "Wóz strażacki",
       "level": 1,
       "source": "new"
     },
@@ -186,11 +181,6 @@
       "why": "nazwa potoczna („kolejka na Kasprowy”)"
     },
     {
-      "text": "Kareta",
-      "level": 2,
-      "source": "new"
-    },
-    {
       "text": "Skuter śnieżny",
       "level": 3,
       "source": "new",
@@ -211,11 +201,6 @@
       "text": "Poduszkowiec",
       "level": 3,
       "source": "v1"
-    },
-    {
-      "text": "Lotniskowiec",
-      "level": 3,
-      "source": "new"
     },
     {
       "text": "Szybowiec",
@@ -242,6 +227,42 @@
       "level": 3,
       "source": "new",
       "why": "mniej znany osobom, które nie jeżdżą na nartach – stąd poziom 3"
+    },
+    {
+      "text": "Pług śnieżny",
+      "level": 1,
+      "source": "v2",
+      "why": "służby komunalne; drogowcy, sól, „zima zaskoczyła drogowców”; ≤ 2 wspólne ze Skuterem śnieżnym i Ratrakiem (śnieg, zima)"
+    },
+    {
+      "text": "Lodołamacz",
+      "level": 2,
+      "source": "v2",
+      "why": "statki specjalne; woda 7/48 (15%); ≤ 2 wspólne z world:Antarktyda; nie zawiera hasła places:Lodowisko"
+    },
+    {
+      "text": "Zamiatarka",
+      "level": 2,
+      "source": "v2",
+      "why": "służby komunalne; w Pojazdach tylko zamiatarka uliczna; ≤ 2 wspólne z home:Odkurzacz"
+    },
+    {
+      "text": "Spychacz",
+      "level": 2,
+      "source": "v2",
+      "why": "maszyny budowlane 3/3 (z Koparką i Walcem drogowym); lemiesz, pchanie, buldożer; ≤ 2 wspólne z Koparką (budowa, ziemia)"
+    },
+    {
+      "text": "Segway",
+      "level": 3,
+      "source": "v2",
+      "why": "przykład z raportu v2; nazwa rodzajowa, bez polskiego odpowiednika; ≤ 2 wspólne z Hulajnogą"
+    },
+    {
+      "text": "Lektyka",
+      "level": 3,
+      "source": "v2",
+      "why": "dawny środek transportu niesiony przez ludzi (nie konny, ikona nie podpowiada); ≤ 2 wspólne z Rikszą"
     }
   ],
   "rejected": [
@@ -296,6 +317,82 @@
     {
       "text": "Drezyna",
       "reason": "niszowe, weto A=2 i C=2"
+    },
+    {
+      "text": "Wóz strażacki",
+      "reason": "v2: wspólny rdzeń i ≥ 3 wspólne skojarzenia z jobs:Strażak (pożar, drabina, syrena); ta sama zasada co przy odrzuconej Remizie strażackiej; pierwszeństwo Zawody > Pojazdy"
+    },
+    {
+      "text": "Lotniskowiec",
+      "reason": "v2: nazwa zawiera całe hasło places:Lotnisko (jak odrzucony Kierowca autobusu); poziom 3, łatwo zastąpić"
+    },
+    {
+      "text": "Kareta",
+      "reason": "v2: wspólny rdzeń z Karetką w tej samej kategorii (pozorne zdrobnienie); ikona Pojazdów (koło od wozu) przedstawia koło karety, więc podpowiada hasło"
+    },
+    {
+      "text": "Dźwig",
+      "reason": "v2: w potocznym odbiorze żuraw wieżowy, który nie jest pojazdem (homonim jak Betoniarka)"
+    },
+    {
+      "text": "Holownik",
+      "reason": "v2: homonim (statek lub pomoc drogowa); klaster wodny przekroczyłby 15%"
+    },
+    {
+      "text": "Hydroplan",
+      "reason": "v2: hiponim Samolotu (jak Myśliwiec)"
+    },
+    {
+      "text": "Awionetka",
+      "reason": "v2: hiponim Samolotu (jak Myśliwiec)"
+    },
+    {
+      "text": "Wózek golfowy",
+      "reason": "v2: rdzeń hasła sports:Golf"
+    },
+    {
+      "text": "Paralotnia",
+      "reason": "v2: sprzęt rekreacyjny, nie środek transportu (jak Rolki i Kajak); bliska Szybowcowi i sports:Spadochroniarstwo"
+    },
+    {
+      "text": "Food truck",
+      "reason": "v2: angielska nazwa; granica z gastronomią; test 50-latka na granicy"
+    },
+    {
+      "text": "Wywrotka",
+      "reason": "v2: hiponim Ciężarówki; klaster maszyn budowlanych pełny po Spychaczu"
+    },
+    {
+      "text": "Wózek dziecięcy",
+      "reason": "v2: sporny członek kategorii (czy to pojazd)"
+    },
+    {
+      "text": "Monocykl",
+      "reason": "v2: ikona (koło) przedstawia jego jedyne koło"
+    },
+    {
+      "text": "Hoverboard",
+      "reason": "v2: bliźniak Segwaya (dwa koła, balans, elektryczny)"
+    },
+    {
+      "text": "Amfibia",
+      "reason": "v2: ≥ 3 wspólne z Poduszkowcem (ląd i woda, wojsko); homonim z płazem"
+    },
+    {
+      "text": "Monster truck",
+      "reason": "v2: angielska nazwa; hiponim samochodu terenowego"
+    },
+    {
+      "text": "Przyczepa kempingowa",
+      "reason": "v2: rdzeń places:Kemping; bliźniak Kampera"
+    },
+    {
+      "text": "Bankowóz",
+      "reason": "v2: zawiera hasło places:Bank"
+    },
+    {
+      "text": "Sonda kosmiczna",
+      "reason": "v2: ≥ 3 wspólne z Łazikiem marsjańskim (kosmos, NASA, bezzałogowy)"
     }
   ],
   "crossCategory": [
@@ -388,6 +485,16 @@
       "text": "Riksza",
       "other": "world:Indie, Tajlandia",
       "decision": "zostaje"
+    },
+    {
+      "text": "Pług śnieżny",
+      "other": "vehicles:Skuter śnieżny, Ratrak",
+      "decision": "v2: zostają, wspólne słowo „śnieżny” bez wspólnego hasła; test pary ≤ 2 (śnieg, zima)"
+    },
+    {
+      "text": "Spychacz",
+      "other": "vehicles:Koparka, Walec drogowy",
+      "decision": "v2: klaster maszyn budowlanych = 3 (limit z D1); test pary z Koparką ≤ 2"
     }
   ]
 }

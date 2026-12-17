@@ -1,8 +1,8 @@
 {
   "id": "sports",
   "name": "Sport",
-  "icon": "Piłka",
-  "target": 50,
+  "icon": "Puchar",
+  "target": 52,
   "words": [
     {
       "text": "Piłka nożna",
@@ -60,11 +60,6 @@
       "text": "Skoki narciarskie",
       "level": 1,
       "source": "v1"
-    },
-    {
-      "text": "Narciarstwo",
-      "level": 1,
-      "source": "new"
     },
     {
       "text": "Hokej",
@@ -197,23 +192,12 @@
       "source": "new"
     },
     {
-      "text": "Piłka wodna",
-      "level": 3,
-      "source": "new",
-      "why": "poziom 2→3: mało oglądana, skojarzenia dzielone z Pływaniem"
-    },
-    {
       "text": "Rzut młotem",
       "level": 2,
       "source": "new"
     },
     {
       "text": "Skok o tyczce",
-      "level": 2,
-      "source": "new"
-    },
-    {
-      "text": "Skok w dal",
       "level": 2,
       "source": "new"
     },
@@ -251,11 +235,6 @@
       "source": "new"
     },
     {
-      "text": "Motocross",
-      "level": 3,
-      "source": "new"
-    },
-    {
       "text": "Triathlon",
       "level": 3,
       "source": "new"
@@ -271,6 +250,42 @@
       "level": 2,
       "source": "audit",
       "why": "uzupełnienie do celu 50; ponadpokoleniowe, obrazowe (kijki, park), są zawody; granica z rekreacją jak Bilard"
+    },
+    {
+      "text": "Pchnięcie kulą",
+      "level": 2,
+      "source": "v2",
+      "why": "lekkoatletyka 3/3 (z Rzutem młotem i Skokiem o tyczce); ≤ 2 wspólne z Rzutem młotem (kula, Olimpiada)"
+    },
+    {
+      "text": "Aerobik",
+      "level": 2,
+      "source": "v2",
+      "why": "fitness; pisownia PWN; granica z rekreacją jak Nordic walking, są zawody (aerobik sportowy)"
+    },
+    {
+      "text": "Rodeo",
+      "level": 2,
+      "source": "v2",
+      "why": "konne 2/3; kowboj, byk, lasso, USA, kapelusz; ≤ 1 wspólne z Jeździectwem"
+    },
+    {
+      "text": "Rafting",
+      "level": 3,
+      "source": "v2",
+      "why": "woda 7/52 (13%); ≤ 2 wspólne z Kajakarstwem (rzeka, wiosło) i vehicles:Tratwa"
+    },
+    {
+      "text": "Polo",
+      "level": 3,
+      "source": "v2",
+      "why": "konne 3/3; w Sporcie tylko jedno znaczenie (konie, kije, arystokracja); ≤ 1 wspólne z Jeździectwem"
+    },
+    {
+      "text": "Petanka",
+      "level": 3,
+      "source": "v2",
+      "why": "precyzyjne; kule, Francja, park, emeryci, świnka; ≤ 1 wspólne z Curlingiem; rozpoznawalność na granicy, stąd poziom 3"
     }
   ],
   "rejected": [
@@ -337,6 +352,74 @@
     {
       "text": "Krykiet",
       "reason": "zasad w Polsce nikt nie zna, weto A=2 i C=2; bliski Baseballowi"
+    },
+    {
+      "text": "Piłka wodna",
+      "reason": "v2: bliźniak Pływania (basen, czepek, woda) i Piłki ręcznej (bramka, rzut); mało własnych skojarzeń, weto A=2 i C=2"
+    },
+    {
+      "text": "Narciarstwo",
+      "reason": "v2: bliźniak Snowboardu (stok, wyciąg, gogle, zima) i wspólny rdzeń ze Skokami narciarskimi w tej samej kategorii"
+    },
+    {
+      "text": "Skok w dal",
+      "reason": "v2: bliźniak Skoku o tyczce (lekkoatletyka, rozbieg, skok, wspólny rdzeń); mało własnych skojarzeń (piasek, deska)"
+    },
+    {
+      "text": "Motocross",
+      "reason": "v2: bliźniak Żużla (motocykl, tor, kask) i wspólny rdzeń z vehicles:Motocykl; zostaje polski Żużel"
+    },
+    {
+      "text": "Windsurfing",
+      "reason": "v2: zawiera hasło Surfing (reguła 2.1)"
+    },
+    {
+      "text": "Kitesurfing",
+      "reason": "v2: zawiera hasło Surfing; zakaz raportu"
+    },
+    {
+      "text": "Bungee",
+      "reason": "v2: ≥ 3 wspólne ze Spadochroniarstwem (skok, wysokość, adrenalina); bardziej atrakcja niż dyscyplina"
+    },
+    {
+      "text": "Paralotniarstwo",
+      "reason": "v2: ≥ 3 wspólne ze Spadochroniarstwem (wysokość, czasza, latanie)"
+    },
+    {
+      "text": "Pięciobój nowoczesny",
+      "reason": "v2: klaster wielobojów (Triathlon, Biathlon); skojarzenia to inne hasła kategorii, słaba rozpoznawalność"
+    },
+    {
+      "text": "Sztafeta",
+      "reason": "v2: format wyścigu, nie dyscyplina; bliska Bieganiu; klaster lekkoatletyki pełny"
+    },
+    {
+      "text": "Rzut oszczepem",
+      "reason": "v2: bliźniak Rzutu młotem (wspólny rdzeń w tym samym znaczeniu); klaster lekkoatletyki pełny"
+    },
+    {
+      "text": "Bieg przez płotki",
+      "reason": "v2: hiponim Biegania; klaster lekkoatletyki pełny"
+    },
+    {
+      "text": "Wyścigi konne",
+      "reason": "v2: zakłady (hazard); bliskie Jeździectwu"
+    },
+    {
+      "text": "Pilates",
+      "reason": "v2: bliźniak hobbies:Joga (mata, rozciąganie, oddech)"
+    },
+    {
+      "text": "Crossfit",
+      "reason": "v2: marka; test 50-latka słaby"
+    },
+    {
+      "text": "Przeciąganie liny",
+      "reason": "v2: w potocznym odbiorze zabawa festynowa (granica z Hobby), nie oczywisty członek Sportu"
+    },
+    {
+      "text": "Bieg na orientację",
+      "reason": "v2: ≥ 3 wspólne z hobbies:Podchody (las, mapa, punkty, harcerze)"
     }
   ],
   "crossCategory": [
@@ -414,6 +497,21 @@
       "text": "Bobsleje",
       "other": "vehicles:Sanie",
       "decision": "zostaje, ≤ 2 wspólne skojarzenia"
+    },
+    {
+      "text": "Rafting",
+      "other": "vehicles:Tratwa; sports:Kajakarstwo",
+      "decision": "v2: zostają, ≤ 2 wspólne skojarzenia (rzeka, spływ)"
+    },
+    {
+      "text": "Polo",
+      "other": "sports:Jeździectwo; sports:Rodeo",
+      "decision": "v2: klaster konny = 3 (limit), ≤ 1 wspólne skojarzenie (koń)"
+    },
+    {
+      "text": "Polo",
+      "other": "poland:Disco polo",
+      "decision": "v2: wspólne słowo w innym znaczeniu (pkt 2.1.4 raportu v2), test pary 0 wspólnych skojarzeń; zostają oba"
     }
   ]
 }

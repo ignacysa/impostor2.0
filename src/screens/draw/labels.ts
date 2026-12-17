@@ -9,9 +9,9 @@ import type { CardView } from '../../lib/core/types';
  */
 export function toCardFace(view: CardView, categoryName: string): CardFace {
   if (view.kind === 'impostor') {
-    return { kind: 'impostor', categoryName };
+    return { kind: 'impostor', categoryName, categoryId: view.categoryId };
   }
-  return { kind: view.role === 'jester' ? 'jester' : 'word', word: view.word, categoryName };
+  return { kind: view.role === 'jester' ? 'jester' : 'word', word: view.word, categoryName, categoryId: view.categoryId };
 }
 
 /** "Została 1 karta", "Zostały 3 karty", "Zostało 5 kart" (+ "do odkrycia"). */

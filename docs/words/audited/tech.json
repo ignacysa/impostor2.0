@@ -1,0 +1,506 @@
+{
+  "id": "tech",
+  "name": "Technologia i internet",
+  "icon": "Żarówka",
+  "target": 60,
+  "words": [
+    {
+      "text": "Telefon",
+      "level": 1,
+      "source": "v1",
+      "why": "elektronika; przy dodaniu kategorii Internet i technologia do przeniesienia; v2: przeniesione z home: elektronika osobista i komputerowa należy do nowej kategorii Technologia i internet (granica: AGD i RTV zostają w W domu)"
+    },
+    {
+      "text": "Komputer",
+      "level": 1,
+      "source": "v1",
+      "why": "v2: przeniesione z home: elektronika osobista i komputerowa należy do nowej kategorii Technologia i internet (granica: AGD i RTV zostają w W domu)"
+    },
+    {
+      "text": "Słuchawki",
+      "level": 1,
+      "source": "v1",
+      "why": "v2: przeniesione z home: elektronika osobista i komputerowa należy do nowej kategorii Technologia i internet (granica: AGD i RTV zostają w W domu)"
+    },
+    {
+      "text": "Ładowarka",
+      "level": 2,
+      "source": "v1",
+      "why": "v2: przeniesione z home: elektronika osobista i komputerowa należy do nowej kategorii Technologia i internet (granica: AGD i RTV zostają w W domu)"
+    },
+    {
+      "text": "Tablet",
+      "level": 1,
+      "source": "v2"
+    },
+    {
+      "text": "Smartwatch",
+      "level": 2,
+      "source": "v2",
+      "why": "urządzenia osobiste; nazwa przyjęta w polszczyźnie, zna ją 50-latek; ≤ 2 wspólne z Zegarem (home)"
+    },
+    {
+      "text": "Czytnik e-booków",
+      "level": 3,
+      "source": "v2",
+      "why": "urządzenia osobiste; ≤ 2 wspólne z Audiobookiem (tylko „książka”)"
+    },
+    {
+      "text": "Kserokopiarka",
+      "level": 2,
+      "source": "v2",
+      "why": "urządzenia biurowe; ≤ 2 wspólne z Faksem i Drukarką 3D"
+    },
+    {
+      "text": "Karta pamięci",
+      "level": 2,
+      "source": "v2",
+      "why": "urządzenia i nośniki; ≤ 2 wspólne z Chmurą (zdjęcia, pamięć)"
+    },
+    {
+      "text": "Wi-Fi",
+      "level": 1,
+      "source": "v2"
+    },
+    {
+      "text": "Bluetooth",
+      "level": 1,
+      "source": "v2"
+    },
+    {
+      "text": "GPS",
+      "level": 1,
+      "source": "v2",
+      "why": "zostaje zamiast bliźniaczej Nawigacji"
+    },
+    {
+      "text": "SMS",
+      "level": 1,
+      "source": "v2"
+    },
+    {
+      "text": "E-mail",
+      "level": 1,
+      "source": "v2"
+    },
+    {
+      "text": "Zasięg",
+      "level": 2,
+      "source": "v2",
+      "why": "łączność; kreski, góry, piwnica, wieś; ≤ 1 wspólne z Wi-Fi"
+    },
+    {
+      "text": "Światłowód",
+      "level": 3,
+      "source": "v2"
+    },
+    {
+      "text": "Selfie",
+      "level": 1,
+      "source": "v2"
+    },
+    {
+      "text": "Mem",
+      "level": 1,
+      "source": "v2"
+    },
+    {
+      "text": "Emotikona",
+      "level": 1,
+      "source": "v2",
+      "why": "forma słownikowa PWN (emotikona/emotikon)"
+    },
+    {
+      "text": "Lajk",
+      "level": 1,
+      "source": "v2",
+      "why": "pisownia PWN; ≤ 2 wspólne z Facebookiem"
+    },
+    {
+      "text": "Powiadomienie",
+      "level": 1,
+      "source": "v2"
+    },
+    {
+      "text": "Hasztag",
+      "level": 2,
+      "source": "v2",
+      "why": "pisownia zalecana przez RJP i PWN (hasztag)"
+    },
+    {
+      "text": "Zdjęcie profilowe",
+      "level": 2,
+      "source": "v2",
+      "why": "media społecznościowe; ≤ 2 wspólne z Selfie (zdjęcie, twarz) i Facebookiem"
+    },
+    {
+      "text": "Wiadomość głosowa",
+      "level": 2,
+      "source": "v2",
+      "why": "≤ 2 wspólne z SMS i Dyktafonem"
+    },
+    {
+      "text": "Hejt",
+      "level": 2,
+      "source": "v2",
+      "why": "pisownia PWN; w mowie potocznej od ponad 10 lat"
+    },
+    {
+      "text": "Aplikacja",
+      "level": 1,
+      "source": "v2"
+    },
+    {
+      "text": "Aktualizacja",
+      "level": 1,
+      "source": "v2"
+    },
+    {
+      "text": "Wideorozmowa",
+      "level": 1,
+      "source": "v2",
+      "why": "zostaje zamiast bliźniaczej Kamerki"
+    },
+    {
+      "text": "Przeglądarka",
+      "level": 2,
+      "source": "v2",
+      "why": "≤ 1 wspólne z Google (Chrome)"
+    },
+    {
+      "text": "Streaming",
+      "level": 2,
+      "source": "v2",
+      "why": "≤ 2 wspólne z YouTube (transmisja, subskrypcja)"
+    },
+    {
+      "text": "Podcast",
+      "level": 2,
+      "source": "v2",
+      "why": "≤ 2 wspólne z Audiobookiem (słuchanie)"
+    },
+    {
+      "text": "Kopiuj-wklej",
+      "level": 2,
+      "source": "v2",
+      "why": "zleksykalizowana nazwa metody (rzeczownik nieodmienny)"
+    },
+    {
+      "text": "Audiobook",
+      "level": 2,
+      "source": "v2"
+    },
+    {
+      "text": "Ciasteczka",
+      "level": 3,
+      "source": "v2",
+      "why": "w tej kategorii tylko pliki cookies (okienko zgody); w food nie ma ciastek"
+    },
+    {
+      "text": "Spam",
+      "level": 1,
+      "source": "v2"
+    },
+    {
+      "text": "Wirus",
+      "level": 1,
+      "source": "v2",
+      "why": "nowa nazwa zamiast „Wirus komputerowy”, który zawiera hasło Komputer (reguła 2.1); kategoria rozstrzyga znaczenie"
+    },
+    {
+      "text": "PIN",
+      "level": 2,
+      "source": "v2"
+    },
+    {
+      "text": "Pęknięty ekran",
+      "level": 2,
+      "source": "v2",
+      "why": "kłopoty; pajęczynka, upadek, serwis, szkło; ≤ 1 wspólne z Telefonem"
+    },
+    {
+      "text": "Niebieski ekran",
+      "level": 3,
+      "source": "v2",
+      "why": "awaria Windowsa; ≤ 2 wspólne z Wirusem"
+    },
+    {
+      "text": "Captcha",
+      "level": 3,
+      "source": "v2",
+      "why": "przykład z raportu v2; „nie jestem robotem”, obrazki z sygnalizacją"
+    },
+    {
+      "text": "Kaseta",
+      "level": 1,
+      "source": "v2",
+      "why": "kaseta magnetofonowa lub VHS, oba znaczenia to ten sam nośnik"
+    },
+    {
+      "text": "Płyta CD",
+      "level": 1,
+      "source": "v2"
+    },
+    {
+      "text": "Dyskietka",
+      "level": 2,
+      "source": "v2"
+    },
+    {
+      "text": "Walkman",
+      "level": 2,
+      "source": "v2",
+      "why": "nazwa rodzajowa w PWN; ≤ 2 wspólne z Kasetą"
+    },
+    {
+      "text": "Modem",
+      "level": 2,
+      "source": "v2",
+      "why": "retro: dźwięk łączenia, zajęty telefon"
+    },
+    {
+      "text": "Faks",
+      "level": 3,
+      "source": "v2"
+    },
+    {
+      "text": "Dyktafon",
+      "level": 3,
+      "source": "v2",
+      "why": "≤ 2 wspólne z jobs:Dziennikarz (wywiad)"
+    },
+    {
+      "text": "Robot",
+      "level": 2,
+      "source": "v2",
+      "why": "≤ 2 wspólne ze Sztuczną inteligencją"
+    },
+    {
+      "text": "Dron",
+      "level": 2,
+      "source": "v2",
+      "why": "należy do tech wg raportu v2 (wyjątek od Pojazdów)"
+    },
+    {
+      "text": "Kod QR",
+      "level": 2,
+      "source": "v2",
+      "why": "skanowanie, menu w restauracji, bilet; zostaje zamiast Kodu kreskowego"
+    },
+    {
+      "text": "Chmura",
+      "level": 2,
+      "source": "v2",
+      "why": "w tej kategorii tylko chmura danych; zostaje zamiast Kopii zapasowej"
+    },
+    {
+      "text": "Drukarka 3D",
+      "level": 3,
+      "source": "v2",
+      "why": "przykład z raportu v2; zostaje zamiast zwykłej Drukarki (nie oba, bo jedno zawiera drugie)"
+    },
+    {
+      "text": "Sztuczna inteligencja",
+      "level": 3,
+      "source": "v2",
+      "why": "pojęcie, nie model ani asystent; abstrakcja, stąd poziom 3"
+    },
+    {
+      "text": "Gogle VR",
+      "level": 3,
+      "source": "v2",
+      "why": "≤ 1 wspólne z hobbies:Gry komputerowe"
+    },
+    {
+      "text": "Hologram",
+      "level": 3,
+      "source": "v2"
+    },
+    {
+      "text": "Kryptowaluta",
+      "level": 3,
+      "source": "v2",
+      "why": "pojęcie ogólne zamiast marki Bitcoin"
+    },
+    {
+      "text": "Facebook",
+      "level": 1,
+      "source": "v2",
+      "why": "marka 1/5: nazwa rodzajowa mediów społecznościowych, zna ją 50-latek"
+    },
+    {
+      "text": "YouTube",
+      "level": 1,
+      "source": "v2",
+      "why": "marka 2/5"
+    },
+    {
+      "text": "Google",
+      "level": 1,
+      "source": "v2",
+      "why": "marka 3/5; zostaje zamiast bliźniaczej Wyszukiwarki"
+    },
+    {
+      "text": "Wikipedia",
+      "level": 2,
+      "source": "v2",
+      "why": "marka 4/5"
+    }
+  ],
+  "rejected": [
+    {
+      "text": "Konsola",
+      "reason": "v2: bliźniak hobbies:Gry komputerowe (gry, pad, ekran); pierwszeństwo Hobby przed Technologią"
+    },
+    {
+      "text": "Drukarka",
+      "reason": "v2: jedno z pary Drukarka/Drukarka 3D (jedno zawiera drugie); zostaje Drukarka 3D na poziom 3"
+    },
+    {
+      "text": "Aparat fotograficzny",
+      "reason": "v2: ≥ 3 wspólne z jobs:Fotograf (zdjęcia, obiektyw, flesz); jak Fotografia w hobbies"
+    },
+    {
+      "text": "Router",
+      "reason": "v2: bliźniak Wi-Fi (internet, zasięg, hasło)"
+    },
+    {
+      "text": "Rozładowana bateria",
+      "reason": "v2: ≥ 3 wspólne z Ładowarką (telefon, ładowanie, kabel)"
+    },
+    {
+      "text": "Wirus komputerowy",
+      "reason": "v2: zawiera hasło Komputer (reguła 2.1); wpisany jako Wirus"
+    },
+    {
+      "text": "Wyszukiwarka",
+      "reason": "v2: bliźniak marki Google"
+    },
+    {
+      "text": "Kopia zapasowa",
+      "reason": "v2: bliźniak Chmury (dane, zdjęcia, zapis)"
+    },
+    {
+      "text": "Instagram",
+      "reason": "v2: bliźniak Facebooka (zdjęcia, lajki, Meta); limit marek"
+    },
+    {
+      "text": "Netflix",
+      "reason": "v2: marka; bliźniak Streamingu"
+    },
+    {
+      "text": "WhatsApp",
+      "reason": "v2: marka; bliźniak SMS i Wiadomości głosowej"
+    },
+    {
+      "text": "TikTok",
+      "reason": "v2: test 50-latka słaby; trend młodszego pokolenia"
+    },
+    {
+      "text": "Kamerka internetowa",
+      "reason": "v2: zawiera słowo „internet” (zakaz raportu); bliźniak Wideorozmowy"
+    },
+    {
+      "text": "Tryb samolotowy",
+      "reason": "v2: zawiera rdzeń hasła vehicles:Samolot"
+    },
+    {
+      "text": "Poczta głosowa",
+      "reason": "v2: zawiera hasło places:Poczta"
+    },
+    {
+      "text": "Automatyczna sekretarka",
+      "reason": "v2: 23 znaki (limit 22)"
+    },
+    {
+      "text": "Pager",
+      "reason": "v2: test 17-latka: młodsi gracze nie znają"
+    },
+    {
+      "text": "Odtwarzacz MP3",
+      "reason": "v2: bliźniak Walkmana (muzyka w drodze, słuchawki)"
+    },
+    {
+      "text": "Kod kreskowy",
+      "reason": "v2: bliźniak Kodu QR (skanowanie, kod, kasa)"
+    },
+    {
+      "text": "Bankomat",
+      "reason": "v2: zawiera hasło places:Bank"
+    },
+    {
+      "text": "Pendrive",
+      "reason": "v2: odrzucony w D1 (home), nie ma go na liście do przywrócenia"
+    },
+    {
+      "text": "Mikrofon",
+      "reason": "v2: odrzucony w D1 (home), nie ma go na liście do przywrócenia"
+    },
+    {
+      "text": "Fake news",
+      "reason": "v2: skojarzenia polityczne"
+    },
+    {
+      "text": "Troll",
+      "reason": "v2: homonim z postacią baśniową (characters)"
+    },
+    {
+      "text": "Samochód autonomiczny",
+      "reason": "v2: zawiera hasło vehicles:Samochód"
+    },
+    {
+      "text": "Fotowoltaika",
+      "reason": "v2: prąd i elektryczność są zakazane przez ikonę (żarówka)"
+    },
+    {
+      "text": "Kalkulator",
+      "reason": "v2: granica z home (przybory szkolne i biurowe); ryzyko kolizji z generatorem home"
+    },
+    {
+      "text": "Załącznik",
+      "reason": "v2: bliźniak E-maila (plik, wysyłanie, wiadomość)"
+    },
+    {
+      "text": "Logowanie",
+      "reason": "v2: bliźniak PIN-u (kod, zapomniane hasło, konto)"
+    },
+    {
+      "text": "Tamagotchi",
+      "reason": "v2: zabawka, należy do hobbies"
+    },
+    {
+      "text": "Gadu-Gadu",
+      "reason": "v2: polska usługa, należy do poland"
+    },
+    {
+      "text": "Pęknięta szybka",
+      "reason": "v2: wariant Pękniętego ekranu"
+    },
+    {
+      "text": "Zrzut ekranu",
+      "reason": "v2: trzecie hasło ze słowem „ekran” obok Niebieskiego i Pękniętego ekranu; dla różnorodności zastąpione Zdjęciem profilowym"
+    }
+  ],
+  "crossCategory": [
+    {
+      "text": "Komputer",
+      "other": "jobs:Programista",
+      "decision": "v2: zostają oba: różne rdzenie; generatorzy tech nie dodają „Programowanie”"
+    },
+    {
+      "text": "Wirus",
+      "other": "tech:Wirus komputerowy (odrzucony)",
+      "decision": "v2: nowa nazwa; „Wirus komputerowy” zawiera hasło Komputer"
+    },
+    {
+      "text": "Dyktafon",
+      "other": "jobs:Dziennikarz",
+      "decision": "v2: zostają oba, ≤ 2 wspólne skojarzenia (wywiad)"
+    },
+    {
+      "text": "Gogle VR",
+      "other": "hobbies:Gry komputerowe",
+      "decision": "v2: zostają oba, ≤ 1 wspólne skojarzenie (gry); Konsola odrzucona jako bliźniak"
+    }
+  ]
+}

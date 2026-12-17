@@ -10,7 +10,8 @@
 | 4 | Logika gry (`core/`) z testami ([plan prototypu](04-prototyp.md)) | ✅ gotowe 2026-12-15: T01–T48, 134 testy |
 | 5 | Ekrany i UI ([plan prototypu](04-prototyp.md)) | ✅ prototyp grywalny 2026-12-15 (przejście w Playwright 360×800); czeka na test właściciela na telefonie |
 | 6 | Android: APK, podpisywanie, release w GitHub Actions ([plan](06-android.md)) | 🔄 build APK w CI działa (2026-12-15); czeka na klucz podpisu i sekrety właściciela, potem tag `v0.1.0-rc.1` |
-| 7 | Audyt, testy na telefonie, wydanie v2.0.0 ([plan](07-audyt.md)) | 🔄 audyty B1–B3 i poprawki B6 gotowe (2026-12-15); czeka na test na telefonie (B7) i `v2.0.0`. Ikony, numer rundy i D2 odłożone |
+| 8 | Poprawki po teście: punkty, topka, ikony kategorii, kolory ról, baza ~1000 haseł ([plan](08-poprawki.md)) | ✅ gotowe 2026-12-17: 14 kategorii, 993 hasła, 14 ikon |
+| 7 | Audyt, testy na telefonie, wydanie v2.0.0 ([plan](07-audyt.md)) | 🔄 audyty B1–B3 i poprawki B6 gotowe (2026-12-15); czeka na test na telefonie (B7) i `v2.0.0`. Ikony zrobione w etapie 8; numer rundy i D2 odłożone |
 
 ## Gdzie skończyliśmy (2026-12-15, wieczór)
 

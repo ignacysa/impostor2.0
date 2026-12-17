@@ -1,6 +1,7 @@
 <script lang="ts">
-  import type { Snippet } from 'svelte';
+  import CategoryIcon from './CategoryIcon.svelte';
   import Medallion from './Medallion.svelte';
+  import { CATEGORY_ICONS } from './category-icons';
   import { plural } from './plural';
 
   interface Props {
@@ -9,15 +10,19 @@
     /** Number of words in the category. */
     wordCount?: number;
     onclick?: () => void;
-    /** Final icon; until then the medallion shows the initial. */
-    icon?: Snippet;
+    /** Category id: picks the drawn icon; without one the medallion shows the initial. */
+    categoryId?: string;
   }
 
-  let { name, selected, wordCount, onclick, icon }: Props = $props();
+  let { name, selected, wordCount, onclick, categoryId }: Props = $props();
+
+  const hasIcon = $derived(categoryId !== undefined && categoryId in CATEGORY_ICONS);
 </script>
 
+{#snippet glyph()}<CategoryIcon id={categoryId ?? ''} size={22} />{/snippet}
+
 <button type="button" class={['tile', { selected }]} aria-pressed={selected} onclick={() => onclick?.()}>
-  <Medallion {name} size={36} tone={selected ? 'forest' : 'off'} children={icon} />
+  <Medallion {name} size={36} tone={selected ? 'forest' : 'off'} children={hasIcon ? glyph : undefined} />
   <span class="text">
     <span class="name">{name}</span>
     <span class="meta">

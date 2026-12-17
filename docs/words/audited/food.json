@@ -1,8 +1,8 @@
 {
   "id": "food",
   "name": "Jedzenie i picie",
-  "icon": "Bochenek chleba",
-  "target": 60,
+  "icon": "Skrzyżowane widelec i łyżka",
+  "target": 95,
   "words": [
     {
       "text": "Pizza",
@@ -265,8 +265,9 @@
     },
     {
       "text": "Dynia",
-      "level": 3,
-      "source": "new"
+      "level": 2,
+      "source": "new",
+      "why": "v2: poziom 3→2: rubryka A0+B0+C0/1 (Halloween, zupa, pestki, Kopciuszek); trudne to przesada"
     },
     {
       "text": "Czekolada",
@@ -323,6 +324,170 @@
       "level": 1,
       "source": "new",
       "why": "przywrócone decyzją właściciela 2026-12-15; ikona kategorii do zmiany"
+    },
+    {
+      "text": "Tort",
+      "level": 1,
+      "source": "v2",
+      "why": "przywrócony: ikona Okazji to już nie tort; klaster ciast Tort, Sernik, Szarlotka = 3"
+    },
+    {
+      "text": "Gruszka",
+      "level": 1,
+      "source": "v2"
+    },
+    {
+      "text": "Ryż",
+      "level": 1,
+      "source": "v2"
+    },
+    {
+      "text": "Jogurt",
+      "level": 1,
+      "source": "v2"
+    },
+    {
+      "text": "Szynka",
+      "level": 1,
+      "source": "v2"
+    },
+    {
+      "text": "Karp",
+      "level": 1,
+      "source": "v2"
+    },
+    {
+      "text": "Guma do żucia",
+      "level": 1,
+      "source": "v2"
+    },
+    {
+      "text": "Woda mineralna",
+      "level": 1,
+      "source": "v2"
+    },
+    {
+      "text": "Szpinak",
+      "level": 1,
+      "source": "v2"
+    },
+    {
+      "text": "Kapusta",
+      "level": 1,
+      "source": "v2"
+    },
+    {
+      "text": "Pieczarki",
+      "level": 1,
+      "source": "v2"
+    },
+    {
+      "text": "Barszcz czerwony",
+      "level": 2,
+      "source": "v2",
+      "why": "czwarta zupa (limit zup 4)"
+    },
+    {
+      "text": "Mandarynka",
+      "level": 2,
+      "source": "v2",
+      "why": "drugi cytrus (limit 2)"
+    },
+    {
+      "text": "Kiwi",
+      "level": 2,
+      "source": "v2"
+    },
+    {
+      "text": "Musztarda",
+      "level": 2,
+      "source": "v2"
+    },
+    {
+      "text": "Śledź",
+      "level": 2,
+      "source": "v2"
+    },
+    {
+      "text": "Krewetki",
+      "level": 2,
+      "source": "v2"
+    },
+    {
+      "text": "Sajgonki",
+      "level": 2,
+      "source": "v2"
+    },
+    {
+      "text": "Bagietka",
+      "level": 2,
+      "source": "v2"
+    },
+    {
+      "text": "Twaróg",
+      "level": 2,
+      "source": "v2"
+    },
+    {
+      "text": "Owsianka",
+      "level": 2,
+      "source": "v2"
+    },
+    {
+      "text": "Groszek",
+      "level": 2,
+      "source": "v2"
+    },
+    {
+      "text": "Pasztet",
+      "level": 3,
+      "source": "v2"
+    },
+    {
+      "text": "Galareta",
+      "level": 3,
+      "source": "v2"
+    },
+    {
+      "text": "Chrzan",
+      "level": 3,
+      "source": "v2"
+    },
+    {
+      "text": "Langosz",
+      "level": 3,
+      "source": "v2"
+    },
+    {
+      "text": "Curry",
+      "level": 3,
+      "source": "v2"
+    },
+    {
+      "text": "Pistacje",
+      "level": 3,
+      "source": "v2"
+    },
+    {
+      "text": "Oliwki",
+      "level": 3,
+      "source": "v2"
+    },
+    {
+      "text": "Paella",
+      "level": 3,
+      "source": "v2"
+    },
+    {
+      "text": "Żurawina",
+      "level": 3,
+      "source": "v2"
+    },
+    {
+      "text": "Seler",
+      "level": 3,
+      "source": "v2",
+      "why": "mało własnych skojarzeń, część dzielona z Marchewką (włoszczyzna, rosół)"
     }
   ],
   "rejected": [
@@ -395,8 +560,108 @@
       "reason": "nadmiar słodyczy; słabe skojarzenia (kisiel, proszek)"
     },
     {
-      "text": "Tort",
-      "reason": "nadmiar słodyczy (4. ciasto); skojarzenia to urodziny i ikona Okazji (tort ze świeczkami)"
+      "text": "Kanapka",
+      "reason": "v2: rdzeń z home:Kanapa; lepiej uniknąć niż bronić testem pary"
+    },
+    {
+      "text": "Tost",
+      "reason": "v2: rdzeń z Tosterem (do przywrócenia w home)"
+    },
+    {
+      "text": "Tortilla",
+      "reason": "v2: zawiera w pisowni hasło Tort; bliska Kebabowi (w tortilli)"
+    },
+    {
+      "text": "Parówki",
+      "reason": "v2: klaster wędlin pełny (Szynka, Kaszanka, Pasztet); bliska odrzuconym Kiełbasie i Hot dogowi"
+    },
+    {
+      "text": "Lizak",
+      "reason": "v2: bliska para z Watą cukrową (patyk, cukier, dzieci)"
+    },
+    {
+      "text": "Czernina",
+      "reason": "v2: limit zup 4 (jest Barszcz czerwony); słabo znana 16-latkom"
+    },
+    {
+      "text": "Majonez",
+      "reason": "v2: klaster sosów pełny (Ketchup, Musztarda, Chrzan); pierwsze skojarzenie to Sałatka jarzynowa"
+    },
+    {
+      "text": "Wanilia",
+      "reason": "v2: bliska para z Cynamonem (laski, zapach, wypieki)"
+    },
+    {
+      "text": "Orzeszki ziemne",
+      "reason": "v2: bliska para z Pistacjami (łupinki, solone, przekąska); skojarzenie z piwem"
+    },
+    {
+      "text": "Śmietana",
+      "reason": "v2: klaster nabiału pełny (Mleko, Jogurt, Twaróg)"
+    },
+    {
+      "text": "Kasza gryczana",
+      "reason": "v2: rdzeń z Kaszanką"
+    },
+    {
+      "text": "Łosoś",
+      "reason": "v2: limit ryb i owoców morza (Karp, Śledź, Krewetki); skojarzenie z Sushi"
+    },
+    {
+      "text": "Pomarańcza",
+      "reason": "v2: limit cytrusów 2 (Cytryna, Mandarynka); bliźniak Mandarynki"
+    },
+    {
+      "text": "Śliwka",
+      "reason": "v2: owoce przy limicie 15% kategorii"
+    },
+    {
+      "text": "Burak",
+      "reason": "v2: bliska para z Barszczem czerwonym; obraźliwe znaczenie potoczne"
+    },
+    {
+      "text": "Hummus",
+      "reason": "v2: test 50-latka: część starszych graczy nie zna"
+    },
+    {
+      "text": "Krówka",
+      "reason": "v2: zdrobnienie hasła animals:Krowa"
+    },
+    {
+      "text": "Gyros",
+      "reason": "v2: bliska para z Kebabem (mięso z rożna, pita, sos)"
+    },
+    {
+      "text": "Kopytka",
+      "reason": "v2: limit ziemniaka (nic więcej z ziemniaka)"
+    },
+    {
+      "text": "Rurki z kremem",
+      "reason": "v2: bliska para z Watą cukrową i odrzuconymi Goframi (nad morzem, deptak, słodkie)"
+    },
+    {
+      "text": "Paluszki",
+      "reason": "v2: bliska para z Chipsami (słone, impreza, przekąska); homonim"
+    },
+    {
+      "text": "Kurczak",
+      "reason": "v2: rdzeń z animals:Kura"
+    },
+    {
+      "text": "Pomidor",
+      "reason": "v2: rdzeń z Pomidorową"
+    },
+    {
+      "text": "Energetyk",
+      "reason": "v2: test 50-latka niepewny, kojarzy się z trendem młodzieżowym"
+    },
+    {
+      "text": "Kisiel",
+      "reason": "v2: nadmiar słodyczy; słabe skojarzenia, bliski odrzuconemu Budyniowi"
+    },
+    {
+      "text": "Rzodkiewka",
+      "reason": "v2: poza liczbą 32; mniej skojarzeń niż wybrane warzywa"
     }
   ],
   "crossCategory": [
@@ -454,6 +719,31 @@
       "text": "Popcorn",
       "other": "places:Kino",
       "decision": "zostaje: różne rzeczy"
+    },
+    {
+      "text": "Placki ziemniaczane",
+      "other": "food:Ziemniak",
+      "decision": "v2: zostają oba: rdzeń tylko w przymiotniku, test pary 1 (ziemniaki)"
+    },
+    {
+      "text": "Karp",
+      "other": "occasions:Wigilia",
+      "decision": "v2: zostaje: ryba jadalna należy do food (pkt 3.4); różne rzeczy"
+    },
+    {
+      "text": "Tort",
+      "other": "occasions:Osiemnastka",
+      "decision": "v2: zostaje: tort to jedzenie, okazja to wydarzenie; ikona Okazji to już prezent"
+    },
+    {
+      "text": "Barszcz czerwony",
+      "other": "occasions:Wigilia",
+      "decision": "v2: zostaje: różne rzeczy"
+    },
+    {
+      "text": "Twaróg",
+      "other": "food:Sernik",
+      "decision": "v2: zostają oba: test pary 1 (twaróg jako składnik)"
     }
   ]
 }

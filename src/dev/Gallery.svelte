@@ -21,10 +21,10 @@
   const ICONS: IconName[] = ['back', 'check', 'close', 'crown', 'minus', 'plus'];
   const ROLES: RoleName[] = ['player', 'impostor', 'jester', 'chaos'];
 
-  const word: CardFace = { kind: 'word', word: 'Wielbłąd', categoryName: 'Zwierzęta' };
-  const jester: CardFace = { kind: 'jester', word: 'Wielbłąd', categoryName: 'Zwierzęta' };
-  const impostor: CardFace = { kind: 'impostor', categoryName: 'Zwierzęta' };
-  const chaos: CardFace = { kind: 'chaos', categoryName: 'Zwierzęta' };
+  const word: CardFace = { kind: 'word', word: 'Wielbłąd', categoryName: 'Zwierzęta', categoryId: 'animals' };
+  const jester: CardFace = { kind: 'jester', word: 'Wielbłąd', categoryName: 'Zwierzęta', categoryId: 'animals' };
+  const impostor: CardFace = { kind: 'impostor', categoryName: 'Zwierzęta', categoryId: 'animals' };
+  const chaos: CardFace = { kind: 'chaos', categoryName: 'Zwierzęta', categoryId: 'animals' };
   const faces: { label: string; face: CardFace }[] = [
     { label: 'Gracz', face: word },
     { label: 'Jester', face: jester },
@@ -123,12 +123,13 @@
       {#snippet action()}<Button variant="text">Żadna</Button>{/snippet}
       <div class="tiles">
         <CategoryTile
+          categoryId="animals"
           name="Zwierzęta"
           wordCount={58}
           selected={selectedCategory}
           onclick={() => (selectedCategory = !selectedCategory)}
         />
-        <CategoryTile name="Jedzenie" wordCount={62} selected={false} />
+        <CategoryTile categoryId="food" name="Jedzenie" wordCount={62} selected={false} />
         <CategoryTile name="Postacie i legendy" wordCount={54} selected />
         <CategoryTile name="Sport" wordCount={1} selected />
       </div>

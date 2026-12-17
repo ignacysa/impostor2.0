@@ -5,6 +5,7 @@
   /** What the face shows once the role is folded in. Chaos is already mapped to impostor here. */
   interface ShownFace {
     readonly category: string;
+    readonly categoryId: string;
     readonly text: string;
     readonly size: SecretSize;
     readonly role: Exclude<RoleName, 'chaos'>;
@@ -19,6 +20,7 @@
    */
   function showFace(face: CardFace): ShownFace {
     const category = face.categoryName;
+    const categoryId = face.categoryId ?? '';
     switch (face.kind) {
       case 'word':
       case 'jester': {
@@ -26,6 +28,7 @@
         const jester = face.kind === 'jester';
         return {
           category,
+          categoryId,
           text,
           size: secretSize(text),
           role: jester ? 'jester' : 'player',
@@ -36,6 +39,7 @@
       case 'chaos':
         return {
           category,
+          categoryId,
           text: IMPOSTOR_TEXT,
           size: secretSize(IMPOSTOR_TEXT),
           role: 'impostor',
@@ -47,6 +51,7 @@
 
 <script lang="ts">
   import emblemUrl from '../assets/emblem.svg?no-inline';
+  import CategoryIcon from './CategoryIcon.svelte';
   import Icon from './Icon.svelte';
   import Ornament from './Ornament.svelte';
   import RoleStamp from './RoleStamp.svelte';
@@ -128,12 +133,15 @@
         {#if size === 'large'}<img class="corner" src={emblemUrl} alt="" />{/if}
         <span class="head">
           {#if size === 'large'}<span class="label">Kategoria</span>{/if}
-          <span class="category">{shown.category}</span>
+          <span class="category">
+            <CategoryIcon id={shown.categoryId} size={size === 'large' ? 26 : 16} />
+            <span>{shown.category}</span>
+          </span>
         </span>
         <Ornament />
         <span class="middle">
           {#if size === 'large'}<span class="label">Twoje hasło</span>{/if}
-          <span class={['secret', shown.size]}>{shown.text}</span>
+          <span class={['secret', shown.size, shown.role]}>{shown.text}</span>
         </span>
         <span class="foot">
           <RoleStamp role={shown.role} size={size === 'large' ? 'md' : 'sm'} />
@@ -477,10 +485,17 @@
   }
 
   .category {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3em;
     font-size: var(--fs-label);
     font-weight: var(--fw-bold);
     line-height: var(--lh-ui);
     overflow-wrap: break-word;
+  }
+
+  .category :global(.category-icon) {
+    color: var(--c-gold-dark);
   }
 
   .large .category {
@@ -522,6 +537,15 @@
   }
 
   /* Grid tile: Texturina never below 18px (STYLE.md 3). */
+  /* The secret takes the colour of the role: Impostor (and Chaos, mapped to it) and Jester stand out. */
+  .secret.impostor {
+    color: var(--role-impostor);
+  }
+
+  .secret.jester {
+    color: var(--role-jester);
+  }
+
   .grid .secret.l {
     font-size: 1.625rem;
   }

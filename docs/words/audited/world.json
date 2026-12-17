@@ -2,7 +2,7 @@
   "id": "world",
   "name": "Dookoła świata",
   "icon": "Globus",
-  "target": 50,
+  "target": 80,
   "words": [
     {
       "text": "Niemcy",
@@ -211,9 +211,11 @@
       "why": "„Chiński” w nazwie podpowiada sąsiednie hasło Chiny; w tej kategorii „Wielki Mur” jest jednoznaczny"
     },
     {
-      "text": "Tadź Mahal",
+      "text": "Tadż Mahal",
       "level": 3,
-      "source": "new"
+      "source": "new",
+      "was": "Tadź Mahal",
+      "why": "v2: poprawna pisownia polska (PWN: Tadż Mahal, przez ż)"
     },
     {
       "text": "Machu Picchu",
@@ -277,6 +279,161 @@
       "level": 2,
       "source": "new",
       "why": "wybrana zamiast Bieguna Północnego (bliska para: lód, zimno, polarnicy)"
+    },
+    {
+      "text": "Norwegia",
+      "level": 1,
+      "source": "v2"
+    },
+    {
+      "text": "Portugalia",
+      "level": 1,
+      "source": "v2"
+    },
+    {
+      "text": "Madagaskar",
+      "level": 1,
+      "source": "v2"
+    },
+    {
+      "text": "Pekin",
+      "level": 1,
+      "source": "v2",
+      "why": "trzecie hasło Chin (Chiny, Wielki Mur, Pekin) – klaster pełny"
+    },
+    {
+      "text": "Madryt",
+      "level": 1,
+      "source": "v2",
+      "why": "trzecie hasło Hiszpanii (Hiszpania, Barcelona, Madryt) – klaster pełny"
+    },
+    {
+      "text": "Luwr",
+      "level": 1,
+      "source": "v2",
+      "why": "trzecie hasło Francji (Francja, Wieża Eiffla, Luwr) – klaster pełny; z places:Muzeum ≤ 2 wspólne"
+    },
+    {
+      "text": "Pacyfik",
+      "level": 1,
+      "source": "v2"
+    },
+    {
+      "text": "Atlantyk",
+      "level": 1,
+      "source": "v2"
+    },
+    {
+      "text": "Wielka Rafa Koralowa",
+      "level": 1,
+      "source": "v2",
+      "why": "trzecie hasło Australii – klaster pełny"
+    },
+    {
+      "text": "Laponia",
+      "level": 1,
+      "source": "v2"
+    },
+    {
+      "text": "Malediwy",
+      "level": 1,
+      "source": "v2"
+    },
+    {
+      "text": "Morze Śródziemne",
+      "level": 1,
+      "source": "v2",
+      "why": "z Bałtykiem (poland) ≤ 2 wspólne; klaster mórz i oceanów = 3"
+    },
+    {
+      "text": "Korea Południowa",
+      "level": 2,
+      "source": "v2"
+    },
+    {
+      "text": "Nowa Zelandia",
+      "level": 2,
+      "source": "v2"
+    },
+    {
+      "text": "Kenia",
+      "level": 2,
+      "source": "v2"
+    },
+    {
+      "text": "Budapeszt",
+      "level": 2,
+      "source": "v2"
+    },
+    {
+      "text": "Hawana",
+      "level": 2,
+      "source": "v2"
+    },
+    {
+      "text": "Fudżi",
+      "level": 2,
+      "source": "v2",
+      "why": "trzecie hasło Japonii – klaster pełny"
+    },
+    {
+      "text": "Trójkąt Bermudzki",
+      "level": 2,
+      "source": "v2",
+      "why": "obszar oceanu; skojarzenia (zaginięcia, tajemnica) nie dotyczą krajów z pełnym klastrem"
+    },
+    {
+      "text": "Kreta",
+      "level": 2,
+      "source": "v2",
+      "why": "trzecie hasło Grecji – klaster pełny"
+    },
+    {
+      "text": "Mongolia",
+      "level": 2,
+      "source": "v2"
+    },
+    {
+      "text": "Singapur",
+      "level": 2,
+      "source": "v2"
+    },
+    {
+      "text": "Karaiby",
+      "level": 2,
+      "source": "v2",
+      "why": "klaster rajskich wysp = 3 (Hawaje, Malediwy, Karaiby)"
+    },
+    {
+      "text": "Belgia",
+      "level": 2,
+      "source": "v2"
+    },
+    {
+      "text": "Kanał Panamski",
+      "level": 3,
+      "source": "v2"
+    },
+    {
+      "text": "Petra",
+      "level": 3,
+      "source": "v2"
+    },
+    {
+      "text": "Galapagos",
+      "level": 3,
+      "source": "v2"
+    },
+    {
+      "text": "Kapadocja",
+      "level": 3,
+      "source": "v2",
+      "why": "trzecie hasło Turcji – klaster pełny"
+    },
+    {
+      "text": "Rów Mariański",
+      "level": 3,
+      "source": "v2"
     }
   ],
   "rejected": [
@@ -335,6 +492,158 @@
     {
       "text": "Wyspa Wielkanocna",
       "reason": "test 17/50: jedno skojarzenie (posągi), nazwa myli z Wielkanocą (weto A=2, C=2)"
+    },
+    {
+      "text": "Dania",
+      "reason": "v2: klaster skandynawski (Szwecja, Norwegia, Laponia); Europa blisko limitu 40%"
+    },
+    {
+      "text": "Kopenhaga",
+      "reason": "v2: Europa blisko limitu 40%; Mała Syrenka bliska characters:Syrena"
+    },
+    {
+      "text": "Zanzibar",
+      "reason": "v2: klaster rajskich wysp pełny (Hawaje, Malediwy, Karaiby)"
+    },
+    {
+      "text": "Bali",
+      "reason": "v2: klaster rajskich wysp pełny; ≥ 3 wspólne z Hawajami (surfing, plaża, wyspa)"
+    },
+    {
+      "text": "Dominikana",
+      "reason": "v2: klaster rajskich wysp pełny (plaża, palmy, all inclusive)"
+    },
+    {
+      "text": "Jamajka",
+      "reason": "v2: skojarzenie z marihuaną (jak characters:Bob Marley odrzucony w D1)"
+    },
+    {
+      "text": "Kuba",
+      "reason": "v2: bliźniak Hawany (cygara, salsa, stare auta); Fidel Castro (polityka)"
+    },
+    {
+      "text": "Kolumbia",
+      "reason": "v2: dominujące skojarzenia z narkotykami (jak Amsterdam)"
+    },
+    {
+      "text": "Wietnam",
+      "reason": "v2: silne skojarzenie z wojną (zasada jak Rosja)"
+    },
+    {
+      "text": "Peru",
+      "reason": "v2: bliźniak Machu Picchu (Inkowie, lamy, Andy)"
+    },
+    {
+      "text": "Andy",
+      "reason": "v2: bliźniak Machu Picchu (Inkowie, lamy, góry)"
+    },
+    {
+      "text": "Tunezja",
+      "reason": "v2: bliźniak Egiptu i Maroka (wakacje, wielbłądy, pustynia)"
+    },
+    {
+      "text": "Austria",
+      "reason": "v2: ≥ 3 wspólne ze Szwajcarią (Alpy, narty, góry); bliska Wiedniowi"
+    },
+    {
+      "text": "Węgry",
+      "reason": "v2: bliźniak Budapesztu"
+    },
+    {
+      "text": "Mont Blanc",
+      "reason": "v2: leży na granicy Francji i Włoch, oba klastry pełne"
+    },
+    {
+      "text": "Loch Ness",
+      "reason": "v2: klaster brytyjski pełny"
+    },
+    {
+      "text": "Szkocja",
+      "reason": "v2: klaster brytyjski pełny (część Wielkiej Brytanii)"
+    },
+    {
+      "text": "Alaska",
+      "reason": "v2: klaster amerykański pełny"
+    },
+    {
+      "text": "Hongkong",
+      "reason": "v2: klaster chiński pełny (Chiny, Wielki Mur, Pekin)"
+    },
+    {
+      "text": "Zakazane Miasto",
+      "reason": "v2: klaster chiński pełny; bliźniak Pekinu"
+    },
+    {
+      "text": "Majorka",
+      "reason": "v2: klaster hiszpański pełny (Hiszpania, Barcelona, Madryt)"
+    },
+    {
+      "text": "Wersal",
+      "reason": "v2: klaster francuski pełny (Francja, Wieża Eiffla, Luwr)"
+    },
+    {
+      "text": "Grenlandia",
+      "reason": "v2: ≥ 3 wspólne z Antarktydą (lód, mróz, zimno); świeże spory polityczne"
+    },
+    {
+      "text": "Arktyka",
+      "reason": "v2: bliźniak Antarktydy (jak odrzucony w D1 Biegun Północny)"
+    },
+    {
+      "text": "Morze Czerwone",
+      "reason": "v2: ≥ 3 wspólne z Wielką Rafą Koralową (rafa, nurkowanie, rybki); klaster mórz pełny"
+    },
+    {
+      "text": "Morze Martwe",
+      "reason": "v2: kojarzone z Izraelem (zasada krajów kojarzonych z wojną)"
+    },
+    {
+      "text": "Transylwania",
+      "reason": "v2: ≥ 3 wspólne z characters:Wampir (Drakula, wampiry, zamek)"
+    },
+    {
+      "text": "Fidżi",
+      "reason": "v2: myli się z hasłem Fudżi"
+    },
+    {
+      "text": "Katar",
+      "reason": "v2: homonim (katar jako choroba)"
+    },
+    {
+      "text": "Ziemia Ognista",
+      "reason": "v2: zawiera słowo zakazane przez ikonę (Ziemia)"
+    },
+    {
+      "text": "Titicaca",
+      "reason": "v2: test 17/50: weto A=2, C=2"
+    },
+    {
+      "text": "Atomium",
+      "reason": "v2: test 17/50: mało kto poda 3 skojarzenia"
+    },
+    {
+      "text": "Zamek Neuschwanstein",
+      "reason": "v2: zawiera hasło places:Zamek; trudna nazwa"
+    },
+    {
+      "text": "Kanał Sueski",
+      "reason": "v2: bliźniak Kanału Panamskiego (statki, skrót, śluzy)"
+    },
+    {
+      "text": "Serengeti",
+      "reason": "v2: ≥ 3 wspólne z Kenią (safari, sawanna, lwy)"
+    },
+    {
+      "text": "Gobi",
+      "reason": "v2: weto A=2, C=2; bliska Saharze"
+    },
+    {
+      "text": "RPA",
+      "reason": "v2: skrótowiec; skojarzenia polityczne (apartheid)"
+    },
+    {
+      "text": "Bruksela",
+      "reason": "v2: polityka (Unia Europejska); bliźniak Belgii"
     }
   ],
   "crossCategory": [
@@ -412,6 +721,41 @@
       "text": "Nowy Jork",
       "other": "places:Drapacz chmur (odrzucony)",
       "decision": "zostaje"
+    },
+    {
+      "text": "Karaiby",
+      "other": "movies:Piraci z Karaibów",
+      "decision": "v2: zostaje: tytuł zawiera nazwę regionu, test pary ≤ 2 (pkt 2.1.3)"
+    },
+    {
+      "text": "Kapadocja",
+      "other": "vehicles:Balon",
+      "decision": "v2: zostaje: miejsce vs pojazd, wspólne balony i lot (≤ 2)"
+    },
+    {
+      "text": "Laponia",
+      "other": "vehicles:Sanie; occasions:Mikołajki",
+      "decision": "v2: zostaje: wspólne Mikołaj i śnieg (≤ 2)"
+    },
+    {
+      "text": "Luwr",
+      "other": "places:Muzeum",
+      "decision": "v2: zostaje: nazwa własna, ≤ 2 wspólne (zwiedzanie, obrazy)"
+    },
+    {
+      "text": "Fudżi",
+      "other": "places:Wulkan",
+      "decision": "v2: zostaje: nazwa własna jak Kilimandżaro/Góry"
+    },
+    {
+      "text": "Galapagos",
+      "other": "animals:Żółw",
+      "decision": "v2: zostaje: wspólne tylko żółwie"
+    },
+    {
+      "text": "Wielka Rafa Koralowa",
+      "other": "sports:Nurkowanie",
+      "decision": "v2: zostaje: ≤ 2 wspólne"
     }
   ]
 }
