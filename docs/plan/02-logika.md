@@ -212,7 +212,7 @@ export function computeTopka(tally: Readonly<Record<PlayerId, number>>, order: r
 export function rankPlayers(result: RoundResult, order: readonly PlayerId[]): readonly PlayerId[]; // do tabeli wyników
 
 // scoring.ts
-export const POINTS = { playersWin: 2, impostorWin: 3, jesterWin: 3 } as const;
+export const POINTS = { playersWin: 1, impostorWin: 1, jesterWin: 1 } as const;
 export const CHAOS_CHANCE = { num: 1, den: 5 } as const;
 export function resolveOutcome(round: VotingRound, topka: readonly PlayerId[], totalVotes: number): Outcome;
 export function scoreDeltas(round: RoundBase, outcome: Outcome): Readonly<Record<PlayerId, number>>;
@@ -350,11 +350,13 @@ Pusta lista `[]` oznacza „Pomiń” i jest poprawnym głosem. Cele zapisujemy 
 tally[id] = 0 dla każdego id z order;  za każdy cel każdego głosu: tally[cel] += 1
 totalVotes = Σ tally
 ranked = order posortowane: tally malejąco, przy remisie pozycja w order (sort stabilny)
-if totalVotes = 0: topka = []
-else: threshold = tally[ranked[k−1]];  topka = ranked.filter(id ⇒ tally[id] ≥ threshold ∧ tally[id] > 0)
+firstLeftOut = tally[ranked[k]]      // pierwszy gracz poza k miejscami
+topka = ranked.filter(id ⇒ tally[id] > firstLeftOut ∧ tally[id] > 0)
 ```
-- Remis na granicy wciąga wszystkich remisujących, więc topka może mieć więcej niż `k` osób, nawet wszystkich graczy.
-- Gdy mniej niż `k` graczy ma > 0 głosów, `threshold = 0` i topka to wszyscy z > 0 głosów, czyli mniej niż `k`.
+> **Zmiana 2026-12-17 (decyzja właściciela):** topka ma zawsze `k` miejsc, czyli tyle, ilu jest Impostorów, i nigdy więcej niż `k` osób.
+- Remis na granicy (gracz na miejscu `k` ma tyle głosów co gracz na miejscu `k+1`) wyklucza **całą remisującą grupę**: nikt z niej nie wchodzi, a te miejsca zostają puste. Remis sprzyja więc Impostorom. `tiedAtBoundary` zwraca tę grupę, żeby ekran wyników mógł to wyjaśnić.
+- Remis wewnątrz topki (obaj mieszczą się w `k` miejscach) nie przeszkadza: obaj wchodzą.
+- Gdy mniej niż `k` graczy ma > 0 głosów, wolne miejsca zostają puste (nie dopełniamy graczami bez głosów).
 - Gracz z 0 głosów nigdy nie jest w topce.
 - `rankPlayers` używa tego samego porządku dla tabeli wyników.
 
@@ -374,10 +376,11 @@ jesterWins = istnieje jester ∧ jester ∈ topka
 |---|---|---|---|---|
 | `chaos` | — | — | — | 0 |
 | `noVotes` | 0 | 0 | 0 | — |
-| `decided`, `winner = players` | **+2** | 0 | +3 jeśli `jesterWins`, inaczej 0 | — |
-| `decided`, `winner = impostors` | 0 | **+3 każdy** (także złapany) | +3 jeśli `jesterWins`, inaczej 0 | — |
+| `decided`, `winner = players` | **+1** | 0 | +1 jeśli `jesterWins`, inaczej 0 | — |
+| `decided`, `winner = impostors` | 0 | **+1 każdy** (także złapany) | +1 jeśli `jesterWins`, inaczej 0 | — |
 
-- Jester nie dostaje +2 za wygraną Graczy, bo nie jest rolą `player`. Może wygrać razem z Graczami albo razem z Impostorami.
+> **Zmiana 2026-12-17 (decyzja właściciela):** 1 punkt za każdą wygraną, dla każdej roli (wcześniej Gracze +2, Impostorzy i Jester +3).
+- Jester nie dostaje punktu za wygraną Graczy, bo nie jest rolą `player`. Ponieważ topka ma najwyżej `k` miejsc, Jester w topce zawsze wypycha z niej któregoś Impostora, więc Jester wygrywa tylko razem z Impostorami.
 - W Chaosie `tally` i `topka` są liczone normalnie (do pokazania w tabeli), ale nikt nie wygrywa i wszystkie delty są równe 0.
 - `deltas` zawiera wpis dla każdego gracza (także 0). `applyDeltas` dodaje je do `scores`.
 
@@ -412,11 +415,11 @@ Uruchamiana po odczycie ze storage i migracji wersji. Nie kasuje graczy po cichu
 | E16 | Hasło usunięte lub przemianowane w banku | Nieaktualne wpisy `usedWords` są pomijane i wycinane | T32 |
 | E17 | „Żadna” kategoria | Blokada `noCategories`, GRAJ nieaktywny | T17 |
 | E18 | Impostor lub Jester głosuje, także na innego Impostora | Głos liczy się normalnie | T35 |
-| E19 | Wszyscy głosują na Jestera | Jester +3, Impostorzy uciekli: każdy +3. Gracze 0 | T38 |
-| E20 | Remis rozszerza topkę ponad `k`, łącznie z „każdy ma 1 głos” | Wszyscy remisujący w topce. Remis sprzyja złapaniu Impostora (zasada v1, świadomie zachowana) | T33 |
+| E19 | Wszyscy głosują na Jestera | Jester +1, Impostorzy uciekli: każdy +1. Gracze 0 | T38 |
+| E20 | Remis na granicy topki, łącznie z „każdy ma 1 głos” | Nikt z remisujących nie wchodzi, miejsca zostają puste. Remis sprzyja Impostorom (zmiana 2026-12-17, wcześniej remis wciągał wszystkich) | T33 |
 | E21 | Mniej niż `k` graczy z głosami | Topka mniejsza niż `k`, nieobjęci Impostorzy uciekają | T34 |
-| E22 | `k = 2`, złapany jeden Impostor | Wygrywają Impostorzy, **obaj** +3 (wygrana drużynowa), `escapedImpostors` = ten drugi | T37 |
-| E23 | Pełne głosowanie, wszyscy „Pomiń” | `totalVotes = 0`, topka pusta → wygrywają Impostorzy (+3), jak v1. Patrz Q1 | T42 |
+| E22 | `k = 2`, złapany jeden Impostor | Wygrywają Impostorzy, **obaj** +1 (wygrana drużynowa), `escapedImpostors` = ten drugi | T37 |
+| E23 | Pełne głosowanie, wszyscy „Pomiń” | `totalVotes = 0`, topka pusta → wygrywają Impostorzy (+1), jak v1. Patrz Q1 | T42 |
 | E24 | „Wyniki głosowania” przed pierwszym głosem albo po samych „Pomiń” | `noVotes`: tylko ujawnienie, 0 pkt. Patrz Q1 | T40 |
 | E25 | „Wyniki głosowania” po ≥ 1 wskazaniu | Normalne rozstrzygnięcie z oddanych głosów (nawet 1 głos decyduje) | T41 |
 | E26 | „Koniec gry” w losowaniu lub wstecz w głosowaniu | `round = null`, 0 pkt, hasło zostaje zużyte | T45 |
@@ -477,10 +480,11 @@ Fixtury: gracze `a, b, c, …` (id = mała litera, imię = wielka). Bank `BANK`:
 **Głosowanie i topka**
 - **T33** `computeTopka` z kolejnością `[a,b,c,d]`:
   - `k=1`, `{a:3,b:2}` → `[a]`
-  - `k=1`, `{a:2,b:2,c:1}` → `[a,b]`
-  - `k=2`, `{a:3,b:1,c:1,d:1}` → `[a,b,c,d]`
-  - `k=1`, każdy po 1 → `[a,b,c,d]`
-  - `{d:2,a:2}` → `[a,d]` (remis rozstrzyga kolejność)
+  - `k=1`, `{a:2,b:2,c:1}` → `[]` (remis na granicy)
+  - `k=2`, `{a:3,b:1,c:1,d:1}` → `[a]`
+  - `k=1`, każdy po 1 → `[]`
+  - `k=2`, `{d:2,a:2}` → `[a,d]` (remis wewnątrz topki, kolejność z `order`)
+  - `tiedAtBoundary`: `k=1`, `{a:2,b:2,c:1}` → `[a,b]`; bez remisu na granicy → `[]`
 - **T34** `k=2`, `{a:2}`, reszta 0 → `[a]`. Wszyscy 0 → `[]`.
 - **T35** Given głosuje a (`k = 1`), then:
   - `castVote(b, [c])` → `notCurrentVoter`
@@ -494,12 +498,12 @@ Fixtury: gracze `a, b, c, …` (id = mała litera, imię = wielka). Bank `BANK`:
 - **T36** Given a = impostor, when a, b, c głosują kolejno `[b]`, `[]`, `[a]`, then `ballots` mają 3 wpisy, pusty głos przesuwa kolejkę, `tally = {a:1, b:1, c:0}`, `totalVotes = 2`.
 
 **Rozstrzygnięcie i punkty**
-- **T37** Given 6 graczy, `k = 2`, a i b = impostor, when topka = `[a, c]`, then `decided`, `winner = 'impostors'`, `escapedImpostors = [b]`, delty a = +3, b = +3, reszta 0. When topka = `[a, b, c]` (remis), then `winner = 'players'` i każdy `player` +2.
-- **T38** Given 4 graczy, a = impostor, b = jester, when wszyscy głosują na b (b na c), then `jesterWins = true`, `winner = 'impostors'`, a = +3, b = +3, c i d = 0. Wariant z topką `[a, b]`: `winner = 'players'`, b = +3, c = +2, d = +2, a = 0.
+- **T37** Given 6 graczy, `k = 2`, a i b = impostor, when topka = `[a, c]`, then `decided`, `winner = 'impostors'`, `escapedImpostors = [b]`, delty a = +1, b = +1, reszta 0. When topka = `[a, b]`, then `winner = 'players'` i każdy `player` +1. When a, b i c mają po 2 głosy (remis na granicy), then topka = `[]` i wygrywają Impostorzy.
+- **T38** Given 4 graczy, a = impostor, b = jester, when wszyscy głosują na b (b na c), then `jesterWins = true`, `winner = 'impostors'`, a = +1, b = +1, c i d = 0. Wariant z remisem a i b po 2 głosy: topka = `[]`, `jesterWins = false`, a = +1. Jester poza topką nie dostaje nic, także przy wygranej Graczy.
 - **T39** Given runda Chaosu, when pełne głosowanie z wskazaniami, then `outcome = {kind:'chaos'}`, `tally` i `topka` policzone, wszystkie delty 0, `scores` bez zmian. Koniec przed czasem z 0 głosów też daje `chaos`.
 - **T40** Given `voting` bez głosów, when `finishVotingEarly`, then `noVotes` i delty 0. To samo po 2 pustych głosach.
-- **T41** Given a = impostor i 1 głos `b → [a]`, when `finishVotingEarly`, then `decided`, `winner = 'players'`, Gracze +2.
-- **T42** Given pełne głosowanie, wszyscy „Pomiń”, then `topka = []`, `winner = 'impostors'`, każdy Impostor +3.
+- **T41** Given a = impostor i 1 głos `b → [a]`, when `finishVotingEarly`, then `decided`, `winner = 'players'`, Gracze +1.
+- **T42** Given pełne głosowanie, wszyscy „Pomiń”, then `topka = []`, `winner = 'impostors'`, każdy Impostor +1.
 - **T43** Given ostatni głos oddany przez `session.vote`, then faza `results` i punkty zastosowane raz. Kolejny `vote` lub `finishVotingEarly` rzuca `wrongPhase`, a punkty się nie zmieniają.
 
 **Przepływ sesji**

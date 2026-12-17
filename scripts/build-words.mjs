@@ -4,7 +4,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 
 // Category order = display order in the app (docs/words/research/02-kategorie.md, 2.1).
-const ORDER = ['food', 'animals', 'places', 'home', 'jobs', 'sports', 'vehicles', 'world', 'poland', 'movies', 'characters', 'occasions'];
+const ORDER = ['food', 'animals', 'places', 'home', 'jobs', 'sports', 'vehicles', 'world', 'poland', 'movies', 'characters', 'occasions', 'tech', 'hobbies'];
 
 const categories = ORDER.map((id) => {
   const d = JSON.parse(readFileSync(new URL(`../docs/words/audited/${id}.json`, import.meta.url), 'utf8'));
@@ -39,7 +39,7 @@ export interface Word {
 export interface Category {
   readonly id: CategoryId;
   readonly name: string;
-  /** Icon description (woodcut motif); the drawn icon comes in the UI stage. */
+  /** Icon motif (woodcut silhouette); the drawing is in components/category-icons.ts. */
   readonly icon: string;
   readonly words: readonly Word[];
 }

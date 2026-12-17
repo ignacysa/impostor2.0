@@ -1,8 +1,8 @@
 {
   "id": "jobs",
   "name": "Zawody",
-  "icon": "Młotek",
-  "target": 50,
+  "icon": "Teczka",
+  "target": 80,
   "words": [
     {
       "text": "Lekarz",
@@ -131,9 +131,9 @@
     },
     {
       "text": "Prawnik",
-      "level": 3,
+      "level": 2,
       "source": "v1",
-      "why": "poziom 2→3: praca abstrakcyjna (paragrafy, umowy), skojarzenia dzielone z innymi „biurowymi”"
+      "why": "poziom 2→3: praca abstrakcyjna (paragrafy, umowy), skojarzenia dzielone z innymi „biurowymi”; v2: poziom 3→2: zawód znany każdemu, ≥ 5 skojarzeń (sąd, kodeks, toga, garnitur, paragraf)"
     },
     {
       "text": "Architekt",
@@ -251,12 +251,6 @@
       "source": "new"
     },
     {
-      "text": "Leśniczy",
-      "level": 2,
-      "source": "new",
-      "why": "poziom 3→2: zna każdy, wyraźne skojarzenia (leśniczówka, paśnik, zielony mundur)"
-    },
-    {
       "text": "Drwal",
       "level": 2,
       "source": "new",
@@ -288,6 +282,146 @@
       "level": 3,
       "source": "new",
       "why": "jedyny „kierowca” w kategorii po odrzuceniu Kierowcy autobusu"
+    },
+    {
+      "text": "Kasjer",
+      "level": 1,
+      "source": "v2"
+    },
+    {
+      "text": "Trener",
+      "level": 1,
+      "source": "v2"
+    },
+    {
+      "text": "Klaun",
+      "level": 1,
+      "source": "v2"
+    },
+    {
+      "text": "Konduktor",
+      "level": 1,
+      "source": "v2",
+      "why": "z Maszynistą i Motorniczym klaster szynowy = 3; z Maszynistą wspólny tylko pociąg"
+    },
+    {
+      "text": "Niania",
+      "level": 1,
+      "source": "v2"
+    },
+    {
+      "text": "Tłumacz",
+      "level": 1,
+      "source": "v2"
+    },
+    {
+      "text": "Pasterz",
+      "level": 1,
+      "source": "v2",
+      "why": "owce, hala, pies, stado, fujarka; wątek szopki możliwy, ale poboczny"
+    },
+    {
+      "text": "Rzeźbiarz",
+      "level": 1,
+      "source": "v2"
+    },
+    {
+      "text": "Jubiler",
+      "level": 1,
+      "source": "v2"
+    },
+    {
+      "text": "Recepcjonistka",
+      "level": 1,
+      "source": "v2"
+    },
+    {
+      "text": "Fizjoterapeuta",
+      "level": 2,
+      "source": "v2"
+    },
+    {
+      "text": "Dietetyk",
+      "level": 2,
+      "source": "v2"
+    },
+    {
+      "text": "Dekarz",
+      "level": 2,
+      "source": "v2",
+      "why": "z Kominiarzem wspólne tylko dach i wysokość (≤ 2)"
+    },
+    {
+      "text": "Żongler",
+      "level": 2,
+      "source": "v2"
+    },
+    {
+      "text": "Szklarz",
+      "level": 2,
+      "source": "v2"
+    },
+    {
+      "text": "Ilustrator",
+      "level": 2,
+      "source": "v2"
+    },
+    {
+      "text": "Agent nieruchomości",
+      "level": 2,
+      "source": "v2"
+    },
+    {
+      "text": "Logopeda",
+      "level": 2,
+      "source": "v2"
+    },
+    {
+      "text": "Geolog",
+      "level": 2,
+      "source": "v2",
+      "why": "z Archeologiem wspólne tylko kopanie i ziemia (≤ 2)"
+    },
+    {
+      "text": "Notariusz",
+      "level": 3,
+      "source": "v2"
+    },
+    {
+      "text": "Dyrygent",
+      "level": 3,
+      "source": "v2"
+    },
+    {
+      "text": "Spawacz",
+      "level": 3,
+      "source": "v2"
+    },
+    {
+      "text": "Treser",
+      "level": 3,
+      "source": "v2"
+    },
+    {
+      "text": "Motorniczy",
+      "level": 3,
+      "source": "v2"
+    },
+    {
+      "text": "Celnik",
+      "level": 3,
+      "source": "v2"
+    },
+    {
+      "text": "Sołtys",
+      "level": 3,
+      "source": "v2",
+      "why": "samorząd wiejski, nie polityka partyjna; propozycja z raportu v2 pkt 5.2"
+    },
+    {
+      "text": "Komornik",
+      "level": 3,
+      "source": "v2"
     }
   ],
   "rejected": [
@@ -346,6 +480,134 @@
     {
       "text": "Ochroniarz",
       "reason": "bliski Policjantowi (pilnowanie, mundur, pałka); mało wyrazistych skojarzeń"
+    },
+    {
+      "text": "Leśniczy",
+      "reason": "v2: wspólny rdzeń (las/leś) i ≥ 3 wspólne skojarzenia z places:Las (las, drzewa, zwierzęta); do tego bliski Drwalowi; zostaje uniwersalny Las"
+    },
+    {
+      "text": "Instruktor jazdy",
+      "reason": "v2: ≥ 3 wspólne z planowanym occasions:Egzamin na prawo jazdy (elka, egzamin, stres) i wspólne słowo „jazdy”; pierwszeństwo Okazji"
+    },
+    {
+      "text": "Optyk",
+      "reason": "v2: ≥ 3 wspólne z home:Okulary (wzrok, oprawki, szkła)"
+    },
+    {
+      "text": "Okulista",
+      "reason": "v2: hiponim Lekarza (jak Chirurg); bliski home:Okulary"
+    },
+    {
+      "text": "Cukiernik",
+      "reason": "v2: klaster gastronomiczny > 3 (Kucharz, Kelner, Piekarz); bliski Piekarzowi (wypieki, mąka)"
+    },
+    {
+      "text": "Barista",
+      "reason": "v2: ≥ 3 wspólne z places:Kawiarnia (kawa, ekspres, mleko); klaster gastronomiczny"
+    },
+    {
+      "text": "Florystka",
+      "reason": "v2: ≥ 3 wspólne z planowaną places:Kwiaciarnia (kwiaty, bukiet, wiązanka)"
+    },
+    {
+      "text": "Youtuber",
+      "reason": "v2: rdzeń z możliwą marką tech:YouTube; zjawisko bliższe kategorii tech"
+    },
+    {
+      "text": "Chemik",
+      "reason": "v2: ≥ 3 wspólne z places:Laboratorium (probówki, fartuch, eksperyment)"
+    },
+    {
+      "text": "Astronom",
+      "reason": "v2: ≥ 3 wspólne z places:Planetarium (gwiazdy, planety, niebo); bliski Astronaucie"
+    },
+    {
+      "text": "Masażysta",
+      "reason": "v2: bliźniak Fizjoterapeuty (masaż, plecy, rehabilitacja)"
+    },
+    {
+      "text": "Pianista",
+      "reason": "v2: ≥ 3 wspólne z Dyrygentem (koncert, frak, filharmonia); muzyka w rezerwie"
+    },
+    {
+      "text": "Kontroler biletów",
+      "reason": "v2: bliźniak Konduktora (bilet, mandat, kasownik)"
+    },
+    {
+      "text": "Polarnik",
+      "reason": "v2: ≥ 3 wspólne z world:Antarktyda (lód, mróz, stacja badawcza)"
+    },
+    {
+      "text": "Garncarz",
+      "reason": "v2: limit rzemiosła (15%); glina wspólna z Rzeźbiarzem"
+    },
+    {
+      "text": "Ślusarz",
+      "reason": "v2: limit rzemiosła (15%); bliski home:Klucze (zamek, drzwi)"
+    },
+    {
+      "text": "Pokojówka",
+      "reason": "v2: bliska Sprzątaczce (sprzątanie) i Recepcjonistce (hotel)"
+    },
+    {
+      "text": "Przedszkolanka",
+      "reason": "v2: zawiera planowane places:Przedszkole"
+    },
+    {
+      "text": "Profesor",
+      "reason": "v2: ≥ 3 wspólne z places:Uniwersytet (wykład, studenci, uczelnia); bliski Nauczycielowi"
+    },
+    {
+      "text": "Kamerzysta",
+      "reason": "v2: bliźniak Fotografa (wesele, sesja, statyw)"
+    },
+    {
+      "text": "Akrobata",
+      "reason": "v2: klaster cyrkowy pełny (Klaun, Żongler, Treser); bliski sports:Gimnastyka"
+    },
+    {
+      "text": "Mim",
+      "reason": "v2: klaster artystów cyrkowych i ulicznych pełny (Klaun, Żongler, Treser)"
+    },
+    {
+      "text": "Projektant mody",
+      "reason": "v2: ≥ 3 wspólne z Modelką (wybieg, pokaz, kolekcja)"
+    },
+    {
+      "text": "Piłkarz",
+      "reason": "v2: wspólny rdzeń z sports:Piłka nożna (wzór z A1 §4)"
+    },
+    {
+      "text": "Kolarz",
+      "reason": "v2: wspólny rdzeń z sports:Kolarstwo"
+    },
+    {
+      "text": "Lodziarz",
+      "reason": "v2: wspólny rdzeń z food:Lody"
+    },
+    {
+      "text": "Bankier",
+      "reason": "v2: zawiera hasło places:Bank"
+    },
+    {
+      "text": "Szpieg",
+      "reason": "v2: archetyp bliższy Postaciom (James Bond); bliski Detektywowi"
+    },
+    {
+      "text": "Kowboj",
+      "reason": "v2: archetyp, pasuje bardziej do characters"
+    },
+    {
+      "text": "Poeta",
+      "reason": "v2: bliźniak Pisarza (pióro, książki, natchnienie)"
+    },
+    {
+      "text": "Kierowca",
+      "reason": "v2: ogólnik (kierowca czego?), jak Sprzedawca"
+    },
+    {
+      "text": "Wulkanizator",
+      "reason": "v2: zawiera hasło places:Wulkan (pkt 2.1.2), choć to fałszywy rdzeń"
     }
   ],
   "crossCategory": [
@@ -458,6 +720,41 @@
       "text": "Tancerz",
       "other": "sports:Taniec towarzyski",
       "decision": "Tancerz zostaje; Taniec towarzyski odrzucony w Sporcie (nie dyscyplina w potocznym odbiorze)"
+    },
+    {
+      "text": "Bibliotekarz",
+      "other": "places:Biblioteka",
+      "decision": "v2: Biblioteka odrzucona (wspólny rdzeń), Bibliotekarz zostaje"
+    },
+    {
+      "text": "Strażak",
+      "other": "vehicles:Wóz strażacki",
+      "decision": "v2: Wóz strażacki odrzucony (wspólny rdzeń, ≥ 3 wspólne)"
+    },
+    {
+      "text": "Motorniczy",
+      "other": "vehicles:Tramwaj",
+      "decision": "v2: zostaje: osoba vs pojazd bez wspólnego rdzenia (jak Maszynista/Pociąg)"
+    },
+    {
+      "text": "Konduktor",
+      "other": "vehicles:Pociąg; jobs:Maszynista",
+      "decision": "v2: zostaje: wspólny tylko pociąg (≤ 2)"
+    },
+    {
+      "text": "Klaun",
+      "other": "places:Cyrk",
+      "decision": "v2: zostaje: osoba vs miejsce, ≤ 2 wspólne"
+    },
+    {
+      "text": "Pasterz",
+      "other": "animals:Owca",
+      "decision": "v2: zostaje: osoba vs zwierzę, ≤ 2 wspólne (stado, łąka)"
+    },
+    {
+      "text": "Jubiler",
+      "other": "occasions:Zaręczyny",
+      "decision": "v2: zostaje: wspólny tylko pierścionek"
     }
   ]
 }

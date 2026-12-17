@@ -7,6 +7,8 @@ export interface CardFace {
   /** Required for 'word' and 'jester', ignored for 'impostor' and 'chaos'. */
   readonly word?: string;
   readonly categoryName: string;
+  /** Picks the category icon shown next to the name (no icon without it). */
+  readonly categoryId?: string;
 }
 
 /** hidden: back up, can be revealed; revealed: face up; locked: already seen. */

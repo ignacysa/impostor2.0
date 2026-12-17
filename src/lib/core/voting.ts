@@ -62,14 +62,29 @@ function rankByVotes(tally: Tally, order: readonly PlayerId[]): readonly PlayerI
 }
 
 /**
- * The k players with the most votes. A tie at the boundary pulls in everyone tied, so the result may be
- * longer than k; players with 0 votes never get in, so it may also be shorter (or empty).
+ * The topka has exactly k places, one per Impostor. A player gets a place only with more votes than the
+ * first player left out (the (k+1)-th), so a tie at the boundary leaves the whole tied group out and its
+ * places empty. Players with 0 votes never get in. The result therefore has at most k players.
  */
 export function computeTopka(tally: Tally, order: readonly PlayerId[], k: number): readonly PlayerId[] {
   const ranked = rankByVotes(tally, order);
   const votesOf = (id: PlayerId | undefined): number => (id === undefined ? 0 : (tally[id] ?? 0));
-  const threshold = votesOf(ranked[k - 1]);
-  return ranked.filter((id) => votesOf(id) > 0 && votesOf(id) >= threshold);
+  const firstLeftOut = votesOf(ranked[k]);
+  return ranked.filter((id) => votesOf(id) > 0 && votesOf(id) > firstLeftOut);
+}
+
+/**
+ * Players tied at the topka boundary and therefore left out of it (with > 0 votes). Empty when there
+ * was no tie at the boundary. The results screen uses it to explain the empty places.
+ */
+export function tiedAtBoundary(tally: Tally, order: readonly PlayerId[], k: number): readonly PlayerId[] {
+  const ranked = rankByVotes(tally, order);
+  const votesOf = (id: PlayerId | undefined): number => (id === undefined ? 0 : (tally[id] ?? 0));
+  const firstLeftOut = votesOf(ranked[k]);
+  if (firstLeftOut === 0 || votesOf(ranked[k - 1]) !== firstLeftOut) {
+    return [];
+  }
+  return ranked.filter((id) => votesOf(id) === firstLeftOut);
 }
 
 /** Row order of the results table: the same ranking as the topka, but with every player. */

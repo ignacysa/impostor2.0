@@ -2,7 +2,7 @@
   "id": "places",
   "name": "Miejsca",
   "icon": "Drogowskaz",
-  "target": 55,
+  "target": 90,
   "words": [
     {
       "text": "Szkoła",
@@ -31,12 +31,6 @@
     },
     {
       "text": "Muzeum",
-      "level": 2,
-      "source": "v1",
-      "why": "poziom 1→2"
-    },
-    {
-      "text": "Biblioteka",
       "level": 2,
       "source": "v1",
       "why": "poziom 1→2"
@@ -220,9 +214,11 @@
       "source": "new"
     },
     {
-      "text": "Myjnia samochodowa",
+      "text": "Myjnia",
       "level": 2,
-      "source": "new"
+      "source": "new",
+      "was": "Myjnia samochodowa",
+      "why": "v2: usuwa rdzeń hasła vehicles:Samochód; w Miejscach „Myjnia” jest jednoznaczna i krótsza"
     },
     {
       "text": "Sauna",
@@ -280,14 +276,11 @@
       "source": "new"
     },
     {
-      "text": "Wysypisko śmieci",
+      "text": "Wysypisko",
       "level": 3,
-      "source": "new"
-    },
-    {
-      "text": "Schronisko dla psów",
-      "level": 3,
-      "source": "new"
+      "source": "new",
+      "was": "Wysypisko śmieci",
+      "why": "v2: usuwa rdzeń hasła jobs:Śmieciarz (rodzina śmieci: osoba–miejsce); w Miejscach „Wysypisko” jest jednoznaczne"
     },
     {
       "text": "Strych",
@@ -304,6 +297,205 @@
       "text": "Laboratorium",
       "level": 3,
       "source": "new"
+    },
+    {
+      "text": "Jezioro",
+      "level": 1,
+      "source": "v2",
+      "why": "luka: przyroda wodna; test pary z poland:Mazury 2 wspólne (łódka, wakacje)"
+    },
+    {
+      "text": "Rzeka",
+      "level": 1,
+      "source": "v2"
+    },
+    {
+      "text": "Łąka",
+      "level": 1,
+      "source": "v2"
+    },
+    {
+      "text": "Kwiaciarnia",
+      "level": 1,
+      "source": "v2",
+      "why": "luka: sklepy i usługi"
+    },
+    {
+      "text": "Księgarnia",
+      "level": 1,
+      "source": "v2",
+      "why": "test pary z poland:Empik 2 wspólne (książki, nowości)"
+    },
+    {
+      "text": "Bazar",
+      "level": 1,
+      "source": "v2",
+      "why": "zamiast Targu, żeby nie kolidował z planowanym occasions:Targi"
+    },
+    {
+      "text": "Drogeria",
+      "level": 1,
+      "source": "v2",
+      "why": "test pary z Supermarketem 2 wspólne (półki, promocje)"
+    },
+    {
+      "text": "Przedszkole",
+      "level": 1,
+      "source": "v2",
+      "why": "luka: placówki dla dzieci"
+    },
+    {
+      "text": "Garaż",
+      "level": 1,
+      "source": "v2",
+      "why": "klaster samochodowy: Stacja benzynowa, Myjnia, Garaż (3)"
+    },
+    {
+      "text": "Balkon",
+      "level": 1,
+      "source": "v2",
+      "why": "część budynku jak Strych; w W domu części budynku są poza bazą"
+    },
+    {
+      "text": "Przystanek",
+      "level": 1,
+      "source": "v2",
+      "why": "test pary z Dworcem kolejowym 2 wspólne (rozkład jazdy, czekanie), z vehicles:Autobus ≤ 2; nie zawiera hasła"
+    },
+    {
+      "text": "Szatnia",
+      "level": 1,
+      "source": "v2",
+      "why": "test pary z Przymierzalnią 2 wspólne (przebieranie, ubrania)"
+    },
+    {
+      "text": "Stodoła",
+      "level": 1,
+      "source": "v2",
+      "why": "luka: wieś; test pary z Farmą 2 wspólne (wieś, siano)"
+    },
+    {
+      "text": "Klatka schodowa",
+      "level": 1,
+      "source": "v2"
+    },
+    {
+      "text": "Bagno",
+      "level": 2,
+      "source": "v2"
+    },
+    {
+      "text": "Lodowiec",
+      "level": 2,
+      "source": "v2",
+      "why": "test pary z world:Antarktyda 2 wspólne (lód, zimno)"
+    },
+    {
+      "text": "Sawanna",
+      "level": 2,
+      "source": "v2",
+      "why": "ciąg „wanna” w nazwie jest przypadkowy (nie zawiera hasła home:Wanna jako słowa); test pary z Dżunglą ≤ 2"
+    },
+    {
+      "text": "Akademik",
+      "level": 2,
+      "source": "v2",
+      "why": "test pary z Uniwersytetem ≤ 2 (studenci)"
+    },
+    {
+      "text": "Świetlica",
+      "level": 2,
+      "source": "v2",
+      "why": "szkolna i wiejska, zna ją 50+; test pary z Przedszkolem 2 (dzieci, pani)"
+    },
+    {
+      "text": "Młyn",
+      "level": 2,
+      "source": "v2"
+    },
+    {
+      "text": "Szklarnia",
+      "level": 2,
+      "source": "v2",
+      "why": "test pary z jobs:Ogrodnik ≤ 2 (rośliny)"
+    },
+    {
+      "text": "Elektrownia",
+      "level": 2,
+      "source": "v2",
+      "why": "rdzeń z jobs:Elektryk, ale test pary 1 wspólne (prąd); nie zawiera hasła"
+    },
+    {
+      "text": "Oceanarium",
+      "level": 2,
+      "source": "v2",
+      "why": "test pary z Zoo 2 wspólne (zwierzęta, wycieczka)"
+    },
+    {
+      "text": "Labirynt",
+      "level": 2,
+      "source": "v2"
+    },
+    {
+      "text": "Biuro podróży",
+      "level": 2,
+      "source": "v2"
+    },
+    {
+      "text": "Kamieniołom",
+      "level": 2,
+      "source": "v2"
+    },
+    {
+      "text": "Tartak",
+      "level": 2,
+      "source": "v2",
+      "why": "test pary z jobs:Drwal 2 wspólne (drewno, piła)"
+    },
+    {
+      "text": "Kantor",
+      "level": 3,
+      "source": "v2",
+      "why": "test pary z Bankiem 2 (pieniądze, kurs); klaster: Bank, Kantor, Lombard (3)"
+    },
+    {
+      "text": "Lombard",
+      "level": 3,
+      "source": "v2"
+    },
+    {
+      "text": "Ambasada",
+      "level": 3,
+      "source": "v2"
+    },
+    {
+      "text": "Oczyszczalnia ścieków",
+      "level": 3,
+      "source": "v2"
+    },
+    {
+      "text": "Skansen",
+      "level": 3,
+      "source": "v2",
+      "why": "test pary z Muzeum i poland:Biskupin ≤ 2"
+    },
+    {
+      "text": "Solarium",
+      "level": 3,
+      "source": "v2",
+      "why": "test pary z Sauną 1 (gorąco)"
+    },
+    {
+      "text": "Filharmonia",
+      "level": 3,
+      "source": "v2",
+      "why": "test pary z Teatrem ≤ 2 (bilety, oklaski)"
+    },
+    {
+      "text": "Deptak",
+      "level": 3,
+      "source": "v2",
+      "why": "test pary z poland:Sopot ≤ 2"
     }
   ],
   "rejected": [
@@ -374,6 +566,142 @@
     {
       "text": "Molo",
       "reason": "bliska para z Sopot (Polskie klimaty): molo jest pierwszym skojarzeniem Sopotu; pierwszeństwo ma Polskie klimaty"
+    },
+    {
+      "text": "Schronisko dla psów",
+      "reason": "v2: nazwa zawiera hasło animals:Pies (jak Remiza strażacka/Strażak); a samo „Schronisko” to homonim w Miejscach (górskie i dla zwierząt)"
+    },
+    {
+      "text": "Biblioteka",
+      "reason": "v2: wspólny rdzeń i ≥ 3 wspólne skojarzenia z jobs:Bibliotekarz (książki, cisza, wypożyczanie); pierwszeństwo Zawody > Miejsca, jak przy Piekarni, Salonie fryzjerskim i Gabinecie dentystycznym"
+    },
+    {
+      "text": "Wydma",
+      "reason": "v2: przyroda doszłaby do > 15% kategorii; klaster wybrzeża (Plaża, Latarnia morska)"
+    },
+    {
+      "text": "Klif",
+      "reason": "v2: klaster wybrzeża (Plaża, Latarnia morska, Port); przyroda ≤ 15%"
+    },
+    {
+      "text": "Staw",
+      "reason": "v2: bliźniak Jeziora (woda, ryby, kaczki); klaster wodny ≤ 3"
+    },
+    {
+      "text": "Tama",
+      "reason": "v2: pierwsze skojarzenie animals:Bóbr; klaster wodny (Jezioro, Rzeka, Bagno) pełny"
+    },
+    {
+      "text": "Stołówka",
+      "reason": "v2: ≥ 3 wspólne z poland:Bar mleczny (obiad, taca, kompot)"
+    },
+    {
+      "text": "Piwnica",
+      "reason": "v2: test pary ze Strychem 3 wspólne (pająki, stare rzeczy, ciemno)"
+    },
+    {
+      "text": "Boisko",
+      "reason": "v2: ≥ 3 wspólne ze Stadionem i sports:Piłka nożna (piłka, bramki, mecz); poland:Orlik zakazany"
+    },
+    {
+      "text": "Podwórko",
+      "reason": "v2: ≥ 3 wspólne z poland:Trzepak i Placem zabaw (dzieci, zabawy, piaskownica)"
+    },
+    {
+      "text": "Biuro",
+      "reason": "v2: wspólny rdzeń i ≥ 3 wspólne z home:Biurko (komputer, praca, krzesło)"
+    },
+    {
+      "text": "Galeria sztuki",
+      "reason": "v2: bliźniak Muzeum (obrazy, wystawa, cisza)"
+    },
+    {
+      "text": "Ogród botaniczny",
+      "reason": "v2: rdzeń z jobs:Ogrodnik (jak Ogrodnictwo w hobbies)"
+    },
+    {
+      "text": "Park linowy",
+      "reason": "v2: zawiera hasło Park"
+    },
+    {
+      "text": "Studio telewizyjne",
+      "reason": "v2: rdzeń home:Telewizor; słabszy od innych kandydatów na poziom 3"
+    },
+    {
+      "text": "Spiżarnia",
+      "reason": "v2: ≥ 3 wspólne z home:Słoik (słoiki, przetwory, babcia)"
+    },
+    {
+      "text": "Złomowisko",
+      "reason": "v2: bliźniak Wysypiska (sterty, odpady, buldożer)"
+    },
+    {
+      "text": "Huta",
+      "reason": "v2: hiponim Fabryki; bliska jobs:Kowal"
+    },
+    {
+      "text": "Obserwatorium",
+      "reason": "v2: bliźniak Planetarium (gwiazdy, teleskop, kopuła)"
+    },
+    {
+      "text": "Przystań",
+      "reason": "v2: hiponim Portu"
+    },
+    {
+      "text": "Wiatrak",
+      "reason": "v2: bliźniak Młyna"
+    },
+    {
+      "text": "Sad",
+      "reason": "v2: klaster wsi (Farma, Stodoła, Młyn, Szklarnia) pełny"
+    },
+    {
+      "text": "Wulkanizacja",
+      "reason": "v2: zawiera ciąg hasła Wulkan; bliska jobs:Mechanik"
+    },
+    {
+      "text": "Rondo",
+      "reason": "v2: ikona: drogowskaz wskazuje skrzyżowanie"
+    },
+    {
+      "text": "Autostrada",
+      "reason": "v2: ikona drogowskazu podpowiada drogę; słabe członkostwo w Miejscach"
+    },
+    {
+      "text": "Przejście graniczne",
+      "reason": "v2: bliska para z Lotniskiem i planowanym jobs:Celnik (paszport, kontrola, kolejka)"
+    },
+    {
+      "text": "Igloo",
+      "reason": "v2: ≥ 3 wspólne z world:Antarktyda (lód, śnieg, zimno)"
+    },
+    {
+      "text": "Targ",
+      "reason": "v2: rdzeń z planowanym occasions:Targi; wybrany Bazar"
+    },
+    {
+      "text": "Sala gimnastyczna",
+      "reason": "v2: rdzeń sports:Gimnastyka (materace, kozioł)"
+    },
+    {
+      "text": "Pokój nauczycielski",
+      "reason": "v2: zawiera hasło jobs:Nauczyciel"
+    },
+    {
+      "text": "Hangar",
+      "reason": "v2: mniej skojarzeń; nadmiar poziomu 3"
+    },
+    {
+      "text": "Wąwóz",
+      "reason": "v2: przyroda doszłaby do > 15% kategorii"
+    },
+    {
+      "text": "Winda",
+      "reason": "v2: urządzenie, a nie miejsce; bliska Klatce schodowej (blok, piętra, sąsiedzi)"
+    },
+    {
+      "text": "Agroturystyka",
+      "reason": "v2: ≥ 3 wspólne z Farmą (wieś, zwierzęta, gospodarstwo)"
     }
   ],
   "crossCategory": [
@@ -556,6 +884,26 @@
       "text": "Schronisko dla psów",
       "other": "animals:Pies",
       "decision": "zostaje; wspólne ≤ 2"
+    },
+    {
+      "text": "Las",
+      "other": "jobs:Leśniczy",
+      "decision": "v2: Leśniczy odrzucony (wspólny rdzeń), Las zostaje"
+    },
+    {
+      "text": "Szkoła",
+      "other": "occasions:Pierwszy dzień szkoły",
+      "decision": "v2: Pierwszy dzień szkoły odrzucony"
+    },
+    {
+      "text": "Muzeum",
+      "other": "occasions:Noc Muzeów",
+      "decision": "v2: Noc Muzeów odrzucona"
+    },
+    {
+      "text": "Lotnisko",
+      "other": "vehicles:Lotniskowiec",
+      "decision": "v2: Lotniskowiec odrzucony (zawiera całe hasło)"
     }
   ]
 }

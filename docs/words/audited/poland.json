@@ -2,7 +2,7 @@
   "id": "poland",
   "name": "Polskie klimaty",
   "icon": "Kogut z wycinanki łowickiej",
-  "target": 50,
+  "target": 62,
   "words": [
     {
       "text": "Zakopane",
@@ -113,12 +113,6 @@
       "source": "new"
     },
     {
-      "text": "Grzybobranie",
-      "level": 1,
-      "source": "new",
-      "why": "czynność bez daty, więc nie Okazje; typowo polska"
-    },
-    {
       "text": "Trzepak",
       "level": 2,
       "source": "new",
@@ -145,12 +139,6 @@
       "text": "Blokowisko",
       "level": 2,
       "source": "new"
-    },
-    {
-      "text": "Dywan na ścianie",
-      "level": 3,
-      "source": "new",
-      "why": "PRL znany młodym z domów dziadków i memów; klaster wnętrz PRL = 3 (Meblościanka, Dywan na ścianie, Cerata)"
     },
     {
       "text": "Maluch",
@@ -213,17 +201,6 @@
       "why": "symbol narodowy, nie polityka; to utwór, stąd poziom 2; poziom 1→2"
     },
     {
-      "text": "Skakanie w gumę",
-      "level": 3,
-      "source": "new",
-      "why": "zabawa podwórkowa, dziś rzadsza; poziom 3; poziom 2→3"
-    },
-    {
-      "text": "Podchody",
-      "level": 2,
-      "source": "new"
-    },
-    {
       "text": "Sanatorium",
       "level": 3,
       "source": "new",
@@ -281,6 +258,102 @@
       "level": 3,
       "source": "audit",
       "why": "miasteczko artystów nad Wisłą (rynek, kogut z ciasta, malarze); uzupełnia klaster zabytków poza Krakowem i Warszawą"
+    },
+    {
+      "text": "Milionerzy",
+      "level": 1,
+      "source": "v2",
+      "why": "teleturniej znany obu pokoleniom (Urbański, koła ratunkowe, telefon do przyjaciela); klaster teleturniejów = 3 z Familiadą i Jaka to melodia?"
+    },
+    {
+      "text": "Jaka to melodia?",
+      "level": 1,
+      "source": "v2",
+      "why": "teleturniej muzyczny od 1997 (Janowski, orkiestra na żywo, zgadywanie po nutach); to nie film ani serial, jak Familiada"
+    },
+    {
+      "text": "Smażalnia ryb",
+      "level": 1,
+      "source": "v2",
+      "why": "polskie wakacje nad morzem (dorsz, frytki, kolejka, deptak); para z Bałtyk, Parawan i jobs:Rybak: wspólne ≤ 2"
+    },
+    {
+      "text": "Husaria",
+      "level": 1,
+      "source": "v2",
+      "why": "historia bez polityki, przykład z raportu v2 (skrzydła, zbroja, konie, kopie)"
+    },
+    {
+      "text": "Lumpeks",
+      "level": 1,
+      "source": "v2",
+      "why": "sklep, nie ubranie (na wagę, używane, okazje, dostawa w poniedziałek); znany 17- i 50-latkom"
+    },
+    {
+      "text": "Krakowiak",
+      "level": 2,
+      "source": "v2",
+      "why": "taniec narodowy (strój krakowski, czapka z piórem, korale, wianek); nazwa własna, para z Kraków ≤ 2 wspólne (pkt 2.1.3)"
+    },
+    {
+      "text": "Dworek",
+      "level": 2,
+      "source": "v2",
+      "why": "szlachecki dom z gankiem i kolumnami (Soplicowo, Żelazowa Wola, modrzew)"
+    },
+    {
+      "text": "Kaszuby",
+      "level": 2,
+      "source": "v2",
+      "why": "region (jeziora, język kaszubski, hafty, Kartuzy); para z Hel i Bałtyk ≤ 2 wspólne"
+    },
+    {
+      "text": "Karkonosze",
+      "level": 2,
+      "source": "v2",
+      "why": "region górski poza klastrem Tatr (Karpacz, Szklarska Poręba, Śnieżka, Czechy)"
+    },
+    {
+      "text": "Koło gospodyń",
+      "level": 2,
+      "source": "v2",
+      "why": "tradycja wsi bez daty (panie, pierogi, stroje ludowe, festyn, przyśpiewki); para z occasions:Dożynki ≤ 2 wspólne"
+    },
+    {
+      "text": "Pieniny",
+      "level": 2,
+      "source": "v2",
+      "why": "region (Dunajec, flisacy, spływ tratwą, Trzy Korony, Szczawnica); klaster pasm poza Tatrami = 3 z Bieszczadami i Karkonoszami"
+    },
+    {
+      "text": "Odra",
+      "level": 2,
+      "source": "v2",
+      "why": "rzeka jednoznaczna (Wrocław, Szczecin, granica z Niemcami, powódź 1997); limit geografii v2 = 4 (Kaszuby, Karkonosze, Pieniny, Odra), bez nowych miast"
+    },
+    {
+      "text": "PESEL",
+      "level": 3,
+      "source": "v2",
+      "why": "codzienność urzędowa (11 cyfr, data urodzenia, dowód, formularz); abstrakcyjny numer, stąd poziom 3"
+    },
+    {
+      "text": "Babie lato",
+      "level": 3,
+      "source": "v2",
+      "why": "polskie zjawisko i zwrot (wrzesień, pajęczyny, ciepła jesień, słońce); mniej konkretne, stąd poziom 3"
+    },
+    {
+      "text": "Ceramika bolesławiecka",
+      "level": 3,
+      "source": "v2",
+      "why": "sztuka ludowa bez ikony (niebieskie kropki, pawie oczko, kubki, Bolesławiec); dokładnie 22 znaki"
+    },
+    {
+      "text": "Teleranek",
+      "level": 3,
+      "source": "v2",
+      "why": "program TV dla dzieci od 1975, wznowiony w 2016 (niedziela rano, majsterkowanie); 17-latek zna słabiej, stąd poziom 3; para z Dobranocka ≤ 2 wspólne"
     }
   ],
   "rejected": [
@@ -363,6 +436,62 @@
     {
       "text": "Szklanka w koszyczku",
       "reason": "test 17-latka i mało skojarzeń (herbata, PRL, pociąg); weto A=2, C=2"
+    },
+    {
+      "text": "Dywan na ścianie",
+      "reason": "v2: bliźniak Meblościanki (PRL, mieszkanie babci, kicz); klaster wnętrz PRL zostaje przy Meblościance i Ceracie; zwalnia „Dywan” dla W domu"
+    },
+    {
+      "text": "Koło Fortuny",
+      "reason": "v2: 4. teleturniej w klastrze (Familiada, Milionerzy, Jaka to melodia?), limit ≤ 3"
+    },
+    {
+      "text": "Sukiennice",
+      "reason": "v2: klaster krakowski (Kraków, Krakowiak); Sukiennice to jedno ze skojarzeń hasła Kraków"
+    },
+    {
+      "text": "Kolumna Zygmunta",
+      "reason": "v2: klaster warszawski pełny (Warszawa, Pałac Kultury, Łazienki Królewskie)"
+    },
+    {
+      "text": "Krasnale wrocławskie",
+      "reason": "v2: rdzeń i bliźniak characters:Krasnoludek; klaster Wrocławia"
+    },
+    {
+      "text": "Tężnie",
+      "reason": "v2: ≥ 3 wspólne z Sanatorium (Ciechocinek, kuracjusze, zdrowie)"
+    },
+    {
+      "text": "Sto lat",
+      "reason": "v2: ≥ 3 wspólne z occasions:Imieniny i Osiemnastka (życzenia, tort, solenizant)"
+    },
+    {
+      "text": "Oczepiny",
+      "reason": "v2: bliźniak occasions:Wesele (panna młoda, welon, zabawy weselne)"
+    },
+    {
+      "text": "Kryształy",
+      "reason": "v2: bliźniak Meblościanki (PRL, babcia, segment); klaster wnętrz PRL zamknięty"
+    },
+    {
+      "text": "Boazeria",
+      "reason": "v2: klaster wnętrz PRL zamknięty (Meblościanka, Cerata), jak Dywan na ścianie"
+    },
+    {
+      "text": "Wedel",
+      "reason": "v2: marka; ≥ 3 wspólne z food:Ptasie mleczko (czekolada, pianka, Wedel)"
+    },
+    {
+      "text": "Ursus",
+      "reason": "v2: marka; ≥ 3 wspólne z vehicles:Traktor (rolnik, wieś, pole); 17-latek słabo zna"
+    },
+    {
+      "text": "Dama z gronostajem",
+      "reason": "v2: włoski obraz (Leonardo), nie jest oczywistym członkiem Polskich klimatów; klaster krakowski"
+    },
+    {
+      "text": "Kartki na mięso",
+      "reason": "v2: test 17-latka (A=2) i skojarzenia polityczne (stan wojenny, kolejki)"
     }
   ],
   "crossCategory": [
@@ -470,6 +599,16 @@
       "text": "Pustynia Błędowska",
       "other": "world:Sahara",
       "decision": "zostaje; wspólne ≤ 2"
+    },
+    {
+      "text": "PESEL",
+      "other": "tech:PIN",
+      "decision": "zostają oba (v2); numer urzędowy vs kod do karty, wspólne ≤ 2 (cyfry)"
+    },
+    {
+      "text": "Smażalnia ryb",
+      "other": "jobs:Rybak, places:Deptak",
+      "decision": "zostają (v2); wspólne ≤ 2 (morze, ryba / nadmorski spacer)"
     }
   ]
 }

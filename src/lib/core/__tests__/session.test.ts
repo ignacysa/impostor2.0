@@ -221,14 +221,14 @@ describe('session.ts: flow', () => {
     const done = deepFreeze(vote(almost, pid('d'), ids('a')));
     expect(phaseOf(done)).toBe('results');
     expect(roundOf(done)).toMatchObject({
-      result: { topka: ['a'], outcome: { kind: 'decided', winner: 'players' }, deltas: { a: 0, b: 2, c: 2, d: 2 } },
+      result: { topka: ['a'], outcome: { kind: 'decided', winner: 'players' }, deltas: { a: 0, b: 1, c: 1, d: 1 } },
     });
-    expect(done.scores).toStrictEqual({ a: 1, b: 3, c: 3, d: 3 });
+    expect(done.scores).toStrictEqual({ a: 1, b: 2, c: 2, d: 2 });
 
     expect(codeOf(() => vote(done, pid('a'), []))).toBe('wrongPhase');
     expect(codeOf(() => vote(done, pid('d'), ids('a')))).toBe('wrongPhase');
     expect(codeOf(() => finishVotingEarly(done))).toBe('wrongPhase');
-    expect(done.scores).toStrictEqual({ a: 1, b: 3, c: 3, d: 3 });
+    expect(done.scores).toStrictEqual({ a: 1, b: 2, c: 2, d: 2 });
   });
 
   it('T43 (extra): an invalid vote throws the castVote code and leaves the session unchanged', () => {
@@ -248,9 +248,9 @@ describe('session.ts: flow', () => {
       word: 'Kot',
       roles: { a: 'player', b: 'impostor', c: 'jester', d: 'player' },
     });
-    // Caught: a and d (Players) +2, the Jester outside the topka gets nothing.
+    // Caught: a and d (Players) +1, the Jester outside the topka gets nothing.
     const firstDone = castAll(toVoting(first), ['b', 'a', 'b', 'b']);
-    expect(firstDone.scores).toStrictEqual({ a: 2, b: 0, c: 0, d: 2 });
+    expect(firstDone.scores).toStrictEqual({ a: 1, b: 0, c: 0, d: 1 });
 
     const secondRng = seq(0, 0, 1, 1, 1);
     const second = deepFreeze(nextRound(firstDone, BANK, secondRng));
@@ -266,12 +266,12 @@ describe('session.ts: flow', () => {
 
     // Everyone votes for the Jester: the Jester wins, the Impostor escapes.
     const secondDone = castAll(toVoting(second), ['c', 'c', 'a', 'c']);
-    expect(roundOf(secondDone)).toMatchObject({ phase: 'results', result: { deltas: { a: 3, b: 0, c: 3, d: 0 } } });
-    expect(secondDone.scores).toStrictEqual({ a: 5, b: 0, c: 3, d: 2 });
+    expect(roundOf(secondDone)).toMatchObject({ phase: 'results', result: { deltas: { a: 1, b: 0, c: 1, d: 0 } } });
+    expect(secondDone.scores).toStrictEqual({ a: 2, b: 0, c: 1, d: 1 });
 
     const menu = deepFreeze(backToMenu(secondDone));
     expect(phaseOf(menu)).toBe('setup');
-    expect(menu.scores).toStrictEqual({ a: 5, b: 0, c: 3, d: 2 });
+    expect(menu.scores).toStrictEqual({ a: 2, b: 0, c: 1, d: 1 });
     expect(menu.players).toStrictEqual(start.players);
     expect(menu.usedWords).toStrictEqual(second.usedWords);
 

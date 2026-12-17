@@ -2,7 +2,16 @@
 import { describe, expect, it } from 'vitest';
 import { resolveRound } from '../scoring';
 import type { VotingRound } from '../types';
-import { candidatesFor, castVote, computeTopka, currentVoter, isVotingComplete, rankPlayers, tallyVotes } from '../voting';
+import {
+  candidatesFor,
+  castVote,
+  computeTopka,
+  currentVoter,
+  isVotingComplete,
+  rankPlayers,
+  tallyVotes,
+  tiedAtBoundary,
+} from '../voting';
 import { pid } from './fixtures';
 import { deepFreeze } from './helpers';
 import { byPlayer, codeOf, drawRound, ids, votingRound } from './scenarios';
@@ -10,17 +19,33 @@ import { byPlayer, codeOf, drawRound, ids, votingRound } from './scenarios';
 const order = deepFreeze(ids('abcd'));
 const topka = (votes: Record<string, number>, k: number) =>
   computeTopka(deepFreeze(byPlayer({ a: 0, b: 0, c: 0, d: 0, ...votes })), order, k);
+const tied = (votes: Record<string, number>, k: number) =>
+  tiedAtBoundary(deepFreeze(byPlayer({ a: 0, b: 0, c: 0, d: 0, ...votes })), order, k);
 
 describe('voting.ts', () => {
-  it('T33: computeTopka includes everyone tied at the boundary, ties in round order', () => {
+  it('T33: the topka has at most k places; a tie at the boundary leaves the whole tied group out', () => {
     expect(topka({ a: 3, b: 2 }, 1)).toEqual(['a']);
-    expect(topka({ a: 2, b: 2, c: 1 }, 1)).toEqual(['a', 'b']);
-    expect(topka({ a: 3, b: 1, c: 1, d: 1 }, 2)).toEqual(['a', 'b', 'c', 'd']);
-    expect(topka({ a: 1, b: 1, c: 1, d: 1 }, 1)).toEqual(['a', 'b', 'c', 'd']);
-    expect(topka({ d: 2, a: 2 }, 1)).toEqual(['a', 'd']);
+    expect(topka({ a: 2, b: 2, c: 1 }, 1)).toEqual([]);
+    expect(topka({ a: 3, b: 1, c: 1, d: 1 }, 2)).toEqual(['a']);
+    expect(topka({ a: 1, b: 1, c: 1, d: 1 }, 1)).toEqual([]);
+    expect(topka({ d: 2, a: 2 }, 1)).toEqual([]);
+    expect(topka({ a: 3, b: 2, c: 2 }, 2)).toEqual(['a']);
+    expect(topka({ a: 2, b: 2, c: 2 }, 2)).toEqual([]);
+    // A tie inside the topka is no tie at the boundary: both fit, listed in round order.
     expect(topka({ d: 2, a: 2 }, 2)).toEqual(['a', 'd']);
+    expect(topka({ a: 3, b: 3, c: 1 }, 2)).toEqual(['a', 'b']);
     // Votes come before round order.
     expect(topka({ a: 1, d: 3 }, 2)).toEqual(['d', 'a']);
+  });
+
+  it('T33 (boundary): tiedAtBoundary lists the tied group left out of the topka', () => {
+    expect(tied({ a: 2, b: 2, c: 1 }, 1)).toEqual(['a', 'b']);
+    expect(tied({ a: 3, b: 1, c: 1, d: 1 }, 2)).toEqual(['b', 'c', 'd']);
+    expect(tied({ a: 1, b: 1, c: 1, d: 1 }, 1)).toEqual(['a', 'b', 'c', 'd']);
+    expect(tied({ a: 3, b: 2 }, 1)).toEqual([]);
+    expect(tied({ d: 2, a: 2 }, 2)).toEqual([]);
+    expect(tied({ a: 2 }, 2)).toEqual([]);
+    expect(tied({}, 1)).toEqual([]);
   });
 
   it('T34: players without votes are never in the topka', () => {

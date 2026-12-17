@@ -2,18 +2,20 @@
   // Results screen: the word and category revealed, the outcome banner, the ranked table (votes, role,
   // topka, points) and the way on: next round or menu. Rules: docs/plan/02-logika.md 3.9–3.10.
   import Button from '../components/Button.svelte';
+  import CategoryIcon from '../components/CategoryIcon.svelte';
   import Icon from '../components/Icon.svelte';
   import Panel from '../components/Panel.svelte';
   import RoleStamp from '../components/RoleStamp.svelte';
   import { focusOnMount } from '../components/focus';
   import { plural } from '../components/plural';
   import type { Outcome, PlayerId, ResultsRound, StartBlocker } from '../lib/core/types';
+  import { tiedAtBoundary } from '../lib/core/voting';
   import { game } from '../lib/state/game.svelte';
 
   /** Rows after this index enter together, so a big group does not wait for its stagger. */
   const MAX_STAGGER = 8;
 
-  const JESTER_LINE = 'Jester też wygrywa! +3 pkt.';
+  const JESTER_LINE = 'Jester też wygrywa! +1 pkt.';
 
   /**
    * The outcome goes into an empty live region shortly after the screen mounts: a region inserted
@@ -31,6 +33,12 @@
 
   function names(ids: readonly PlayerId[]): string {
     return ids.map((id) => game.playerName(id)).join(', ');
+  }
+
+  /** Explains empty topka places after a tie at the boundary (the whole tied group stays out). */
+  function tieLines(round: ResultsRound): string[] {
+    const tied = tiedAtBoundary(round.result.tally, round.order, round.impostorCount);
+    return tied.length > 0 ? [`Remis na granicy topki: ${names(tied)}. Nikt z nich nie wchodzi do topki.`] : [];
   }
 
   function bannerFor(round: ResultsRound, outcome: Outcome): Banner {
@@ -58,7 +66,7 @@
             tone: 'players',
             title: 'Gracze wygrywają!',
             lines: [
-              impostors === 1 ? 'Impostor złapany w topce. Gracze +2 pkt.' : 'Wszyscy Impostorzy w topce. Gracze +2 pkt.',
+              impostors === 1 ? 'Impostor złapany w topce. Gracze +1 pkt.' : 'Wszyscy Impostorzy w topce. Gracze +1 pkt.',
             ],
             jester: outcome.jesterWins,
             crown: true,
@@ -69,8 +77,9 @@
           tone: 'impostors',
           title: impostors === 1 ? 'Impostor wygrywa!' : 'Impostorzy wygrywają!',
           lines: [
+            ...tieLines(round),
             `${escaped.length === 1 ? 'Uciekł z topki' : 'Uciekli z topki'}: ${names(escaped)}.`,
-            impostors === 1 ? 'Impostor +3 pkt.' : 'Każdy Impostor +3 pkt.',
+            impostors === 1 ? 'Impostor +1 pkt.' : 'Każdy Impostor +1 pkt.',
           ],
           jester: outcome.jesterWins,
           crown: true,
@@ -123,7 +132,7 @@
         <div class="secret-body">
           <p class="secret-label">Hasło</p>
           <p class="word" style:--word-length={wordLength}>{round.word}</p>
-          <p class="category">Kategoria: {game.categoryName(round.categoryId)}</p>
+          <p class="category"><CategoryIcon id={round.categoryId} size={20} /><span>Kategoria: {game.categoryName(round.categoryId)}</span></p>
         </div>
       </Panel>
     </div>
@@ -184,7 +193,8 @@
         {/each}
       </section>
       <p class="legend">
-        {#if !noVotes}<Icon name="crown" size={18} /> topka: najwięcej głosów ·{/if} Pkt: suma w sesji
+        {#if !noVotes && round}<Icon name="crown" size={18} /> topka: {round.impostorCount}
+          {plural(round.impostorCount, 'miejsce', 'miejsca', 'miejsc')}, remis na granicy odpada ·{/if} Pkt: suma w sesji
       </p>
     </div>
   {/if}
@@ -262,11 +272,19 @@
   }
 
   .category {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35em;
     margin-top: var(--sp-1);
     font-family: var(--font-display);
     font-size: var(--fs-body-lg);
     font-weight: var(--fw-display);
     color: var(--c-ink-soft);
+  }
+
+  .category :global(.category-icon) {
+    color: var(--c-gold-dark);
   }
 
   /* Ribbon with notched ends, coloured by the outcome (always with a text title). */

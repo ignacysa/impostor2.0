@@ -4,7 +4,8 @@ import { GameError } from './errors';
 import type { Outcome, PlayerId, ResultsRound, Role, RoundBase, RoundResult, Session, VotingRound } from './types';
 import { computeTopka, isVotingComplete, tallyVotes } from './voting';
 
-export const POINTS = { playersWin: 2, impostorWin: 3, jesterWin: 3 } as const;
+/** One point for every win, whichever side wins it (owner's decision, 2026-12-17). */
+export const POINTS = { playersWin: 1, impostorWin: 1, jesterWin: 1 } as const;
 export const CHAOS_CHANCE = { num: 1, den: 5 } as const;
 
 /**

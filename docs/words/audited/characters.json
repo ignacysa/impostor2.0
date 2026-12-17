@@ -1,8 +1,8 @@
 {
   "id": "characters",
   "name": "Postacie",
-  "icon": "Korona",
-  "target": 60,
+  "icon": "Maska teatralna",
+  "target": 80,
   "words": [
     {
       "text": "Reksio",
@@ -242,12 +242,6 @@
       "kind": "archetype"
     },
     {
-      "text": "Wilkołak",
-      "level": 2,
-      "source": "new",
-      "kind": "archetype"
-    },
-    {
       "text": "Kosmita",
       "level": 1,
       "source": "new",
@@ -411,6 +405,118 @@
       "source": "new",
       "kind": "real",
       "why": "17-latek zna słabiej, stąd poziom 3"
+    },
+    {
+      "text": "Scooby-Doo",
+      "level": 1,
+      "source": "v2",
+      "kind": "fictional",
+      "why": "przywrócone (raport v2); kreskówki zagraniczne 8 z 80 (≤ 15%)"
+    },
+    {
+      "text": "Piotruś Pan",
+      "level": 1,
+      "source": "v2",
+      "kind": "fictional",
+      "why": "baśń i literatura (Nibylandia, Dzwoneczek, Kapitan Hak, nie dorasta); „Pan” w innym znaczeniu niż Pan Kleks"
+    },
+    {
+      "text": "Robin Hood",
+      "level": 1,
+      "source": "v2",
+      "kind": "fictional",
+      "why": "legenda (łuk, las Sherwood, szeryf z Nottingham); para z Janosik: wspólne 2 (zbójnik, bogatym zabierał)"
+    },
+    {
+      "text": "Kaczor Donald",
+      "level": 1,
+      "source": "v2",
+      "kind": "fictional",
+      "why": "przykład z raportu v2; animals celowo bez Kaczki i Kaczora; para z Myszka Miki ≤ 2 (Disney)"
+    },
+    {
+      "text": "Minionki",
+      "level": 1,
+      "source": "v2",
+      "kind": "fictional",
+      "why": "postacie znane ≥ 10 lat (2010), tytuł równy nazwie postaci należy do Postaci; para ze Smerfy ≤ 2 wspólne"
+    },
+    {
+      "text": "Rycerz",
+      "level": 1,
+      "source": "v2",
+      "kind": "archetype",
+      "why": "archetyp z raportu v2 (zbroja, miecz, koń, turniej); para z places:Zamek ≤ 2"
+    },
+    {
+      "text": "Kazimierz Wielki",
+      "level": 2,
+      "source": "v2",
+      "kind": "real",
+      "why": "władca sprzed 1989 (zastał Polskę drewnianą, Akademia Krakowska); para z movies:Korona królów ≤ 2 wspólne"
+    },
+    {
+      "text": "Isaac Newton",
+      "level": 2,
+      "source": "v2",
+      "kind": "real",
+      "why": "naukowiec świata (jabłko, grawitacja, prawa ruchu); fizycy = 3 z Einsteinem i Skłodowską"
+    },
+    {
+      "text": "Vincent van Gogh",
+      "level": 2,
+      "source": "v2",
+      "kind": "real",
+      "why": "artysta świata (ucho, słoneczniki, Gwiaździsta noc); malarze = 2 z Leonardem"
+    },
+    {
+      "text": "Michael Jordan",
+      "level": 2,
+      "source": "v2",
+      "kind": "real",
+      "why": "sportowiec spoza skoków i piłki nożnej (Chicago Bulls, 23, Air Jordan); znany obu pokoleniom"
+    },
+    {
+      "text": "Terminator",
+      "level": 2,
+      "source": "v2",
+      "kind": "fictional",
+      "why": "przywrócone (raport v2); odpadł z Filmów jako tytuł równy postaci"
+    },
+    {
+      "text": "Ninja",
+      "level": 2,
+      "source": "v2",
+      "kind": "archetype",
+      "why": "archetyp z raportu v2 (Japonia, czarny strój, shuriken, skradanie się); twarz pod chustą, nie maska teatralna z ikony; para z sports:Karate ≤ 2"
+    },
+    {
+      "text": "Bolesław Chrobry",
+      "level": 3,
+      "source": "v2",
+      "kind": "real",
+      "why": "władca sprzed 1989 (pierwszy król, Gniezno, Szczerbiec); mniej skojarzeń, stąd poziom 3"
+    },
+    {
+      "text": "Królowa Bona",
+      "level": 3,
+      "source": "v2",
+      "kind": "real",
+      "why": "władczyni sprzed 1989 (włoszczyzna, Włoszka, Zygmunt Stary, Wawel); poziom 3"
+    },
+    {
+      "text": "Mały Książę",
+      "level": 3,
+      "source": "v2",
+      "kind": "fictional",
+      "why": "przywrócone (raport v2); skojarzenia częściowo abstrakcyjne (róża, lis, planeta, baobaby), stąd poziom 3"
+    },
+    {
+      "text": "Robert Kubica",
+      "level": 3,
+      "source": "v2",
+      "kind": "real",
+      "why": "sportowiec (Formuła 1, wypadek rajdowy, Williams); osoba vs sports:Formuła 1, różne typy; 17-latek zna słabiej, stąd poziom 3"
     }
   ],
   "rejected": [
@@ -481,6 +587,50 @@
     {
       "text": "Magda Gessler",
       "reason": "program typu reality (Kuchenne rewolucje), skojarzenia z kłótniami; limit prawdziwych osób"
+    },
+    {
+      "text": "Wilkołak",
+      "reason": "v2: nazwa zawiera całe hasło animals:Wilk (wycie, kły, las); klaster potworów zostaje przy Wampirze i Zombie"
+    },
+    {
+      "text": "Jan III Sobieski",
+      "reason": "v2: para z poland:Husaria (Wiedeń, husaria); główne skojarzenie to bitwa (wojna jako temat)"
+    },
+    {
+      "text": "Yoda",
+      "reason": "v2: ≥ 3 wspólne z movies:Gwiezdne wojny (Moc, Jedi, miecz świetlny), jak Darth Vader"
+    },
+    {
+      "text": "Tarzan",
+      "reason": "v2: ≥ 3 wspólne z places:Dżungla (liany, małpy, krzyk Tarzana)"
+    },
+    {
+      "text": "Robinson Crusoe",
+      "reason": "v2: ≥ 3 wspólne z places:Bezludna wyspa (wyspa, rozbitek, palma)"
+    },
+    {
+      "text": "Królowa Śniegu",
+      "reason": "v2: ≥ 3 wspólne z movies:Kraina lodu (lód, zima, królowa)"
+    },
+    {
+      "text": "Teletubisie",
+      "reason": "v2: skojarzenia ze sporem obyczajowo-politycznym z 2007 r."
+    },
+    {
+      "text": "Świnka Peppa",
+      "reason": "v2: nazwa zawiera zdrobnienie hasła animals:Świnia; wspólne skojarzenia (różowa, błoto)"
+    },
+    {
+      "text": "Alicja",
+      "reason": "v2: samo imię niejednoznaczne, a pełne „Alicja w Krainie Czarów” ma 23 znaki"
+    },
+    {
+      "text": "Kajko i Kokosz",
+      "reason": "v2: bliźniak Asterixa (gród, komiks, siłacz); 17-latek zna słabiej"
+    },
+    {
+      "text": "Mumia",
+      "reason": "v2: klaster potworów (Wampir, Zombie) i para z Kleopatra (Egipt, piramidy); tytuł zakazany w Filmach"
     }
   ],
   "crossCategory": [
@@ -538,6 +688,16 @@
       "text": "Wampir",
       "other": "occasions:Halloween",
       "decision": "zostają, różne typy (też Wilkołak, Zombie)"
+    },
+    {
+      "text": "Robin Hood",
+      "other": "characters:Janosik",
+      "decision": "zostają oba (v2); wspólne 2 (zbójnik, zabierał bogatym), reszta różna (łuk, Sherwood vs Tatry, ciupaga)"
+    },
+    {
+      "text": "Terminator",
+      "other": "tech:Robot",
+      "decision": "zostają oba (v2); postać filmowa vs urządzenie, wspólne ≤ 2"
     }
   ]
 }

@@ -2,7 +2,7 @@
   "id": "movies",
   "name": "Filmy i seriale",
   "icon": "Klaps filmowy",
-  "target": 50,
+  "target": 65,
   "words": [
     {
       "text": "Miś",
@@ -281,6 +281,96 @@
       "level": 2,
       "source": "audit",
       "why": "dodane, by utrzymać 50 haseł; świąteczny klasyk TV znany 17- i 50-latkom"
+    },
+    {
+      "text": "Pan Tadeusz",
+      "level": 1,
+      "source": "v2",
+      "why": "film Wajdy (1999) i lektura, ponadpokoleniowy; tytuł nie jest imieniem postaci z Postaci; para z characters:Adam Mickiewicz ≤ 2 wspólne"
+    },
+    {
+      "text": "Ukryta prawda",
+      "level": 2,
+      "source": "v2",
+      "why": "polski serial paradokumentalny od 2012 (TVN, amatorscy aktorzy, memy); zna 17- i 50-latek; jedyny paradokument w bazie"
+    },
+    {
+      "text": "Nigdy w życiu!",
+      "level": 3,
+      "source": "v2",
+      "why": "polska komedia (2004, Stenka, rozwód, budowa domu, Grochola); 17-latek zna słabiej, stąd poziom 3"
+    },
+    {
+      "text": "Korona królów",
+      "level": 3,
+      "source": "v2",
+      "why": "polski serial historyczny TVP od 2018 (Piastowie, średniowiecze, memy); para z characters:Kazimierz Wielki ≤ 2 wspólne"
+    },
+    {
+      "text": "13 posterunek",
+      "level": 3,
+      "source": "v2",
+      "why": "polski sitcom (Pazura, komisariat, absurd); 17-latek zna słabiej, stąd poziom 3"
+    },
+    {
+      "text": "Jak wytresować smoka",
+      "level": 1,
+      "source": "v2",
+      "why": "przywrócone (raport v2): animacje łącznie 6 (Król Lew, Kraina lodu, Toy Story, Piękna i Bestia, Jak wytresować smoka, Epoka lodowcowa); DreamWorks"
+    },
+    {
+      "text": "Piękna i Bestia",
+      "level": 1,
+      "source": "v2",
+      "why": "przywrócone (raport v2); Disney = 3 (Król Lew, Kraina lodu, Piękna i Bestia)"
+    },
+    {
+      "text": "Faceci w czerni",
+      "level": 1,
+      "source": "v2",
+      "why": "jeden wpis na serię; para z characters:Kosmita ≤ 2 wspólne (kosmici vs zielony ludzik, UFO)"
+    },
+    {
+      "text": "Epoka lodowcowa",
+      "level": 1,
+      "source": "v2",
+      "why": "6. animacja (limit ≤ 6), studio Blue Sky; tytuł, para z animals:Leniwiec ≤ 2 wspólne"
+    },
+    {
+      "text": "Jumanji",
+      "level": 2,
+      "source": "v2",
+      "why": "film 1995 i kontynuacje 2017–2019, zna 17- i 50-latek (gra planszowa, dżungla, bębny); para z places:Dżungla ≤ 2"
+    },
+    {
+      "text": "Opowieści z Narnii",
+      "level": 2,
+      "source": "v2",
+      "why": "jeden wpis na serię (szafa, lew Aslan, Biała Czarownica, zima); para z Władca Pierścieni ≤ 2 wspólne"
+    },
+    {
+      "text": "Mamma Mia!",
+      "level": 2,
+      "source": "v2",
+      "why": "musical (ABBA, Grecja, wesele, trzech ojców); para z world:Grecja i occasions:Wesele ≤ 2"
+    },
+    {
+      "text": "Top Gun",
+      "level": 2,
+      "source": "v2",
+      "why": "film 1986 i kontynuacja 2022 (Tom Cruise, myśliwce, okulary, Maverick); para z jobs:Pilot ≤ 2 wspólne"
+    },
+    {
+      "text": "Komisarz Rex",
+      "level": 2,
+      "source": "v2",
+      "why": "serial zagraniczny z powtórkami w polskiej TV (owczarek, Wiedeń, bułka z kiełbasą); para z jobs:Policjant ≤ 2"
+    },
+    {
+      "text": "Rodzina Addamsów",
+      "level": 2,
+      "source": "v2",
+      "why": "serial 1964 i filmy 1991–1993, odświeżone Wednesday (Rączka, Morticia, Gomez); para z Rodzinka.pl 0 wspólnych (pkt 2.1.4)"
     }
   ],
   "rejected": [
@@ -367,6 +457,58 @@
     {
       "text": "Z archiwum X",
       "reason": "luka pokoleniowa: 17-latek nie zna"
+    },
+    {
+      "text": "Rodzina zastępcza",
+      "reason": "v2: bliźniak Rodzinka.pl (rodzina, dzieci, sitcom) i wspólny rdzeń; 17-latek słabo zna"
+    },
+    {
+      "text": "The Crown",
+      "reason": "v2: za bliska para z Korona królów (korona, królowa, dwór); zostaje polski tytuł dla udziału ~40%"
+    },
+    {
+      "text": "Komisarz Alex",
+      "reason": "v2: bliźniak Komisarza Rexa (pies policyjny, komisarz)"
+    },
+    {
+      "text": "Pamiętniki z wakacji",
+      "reason": "v2: bliźniak Ukrytej prawdy (paradokument, amatorzy, memy)"
+    },
+    {
+      "text": "Star Trek",
+      "reason": "v2: ≥ 3 wspólne z Gwiezdne wojny (kosmos, statek, obcy); 17-latek słabo zna"
+    },
+    {
+      "text": "Skazani na Shawshank",
+      "reason": "v2: bliźniak Skazany na śmierć (więzienie, ucieczka) i wspólny rdzeń „skaza-”"
+    },
+    {
+      "text": "Słoneczny patrol",
+      "reason": "v2: ≥ 3 wspólne z jobs:Ratownik wodny (plaża, czerwony strój, ratowanie)"
+    },
+    {
+      "text": "Zmierzch",
+      "reason": "v2: tytuł to zwykłe słowo; ≥ 3 wspólne z characters:Wampir"
+    },
+    {
+      "text": "Teoria wielkiego podrywu",
+      "reason": "v2: polski tytuł dystrybucji ma 24 znaki (limit 22)"
+    },
+    {
+      "text": "Quo vadis",
+      "reason": "v2: religia jako temat (prześladowania chrześcijan, św. Piotr)"
+    },
+    {
+      "text": "Pan Wołodyjowski",
+      "reason": "v2: jeden wpis na serię: Trylogię reprezentuje Ogniem i mieczem"
+    },
+    {
+      "text": "Niania",
+      "reason": "v2: tytuł to zwykłe słowo i nazwa zajęcia (kolizja z Zawodami)"
+    },
+    {
+      "text": "Wikingowie",
+      "reason": "v2: tytuł to zwykłe słowo (jak Krzyżacy)"
     }
   ],
   "crossCategory": [
@@ -429,6 +571,21 @@
       "text": "W pustyni i w puszczy",
       "other": "places:Pustynia, places:Dżungla",
       "decision": "zostają, różne typy; słowo „pustyni” w tytule nie zdradza kategorii Miejsca"
+    },
+    {
+      "text": "Epoka lodowcowa",
+      "other": "animals:Mamut, places:Lodowiec",
+      "decision": "zostają (v2); tytuł vs zwierzę i miejsce, jak Król Lew/Lew; „lodowcowa” w tytule to wyjątek 2.1.3, test pary ≤ 2 wspólne"
+    },
+    {
+      "text": "Korona królów",
+      "other": "characters:Kazimierz Wielki",
+      "decision": "zostają oba (v2); serial vs osoba, wspólne ≤ 2 (Piastowie, Kazimierz)"
+    },
+    {
+      "text": "Jumanji",
+      "other": "places:Dżungla",
+      "decision": "zostają oba (v2); wspólna tylko dżungla"
     }
   ]
 }

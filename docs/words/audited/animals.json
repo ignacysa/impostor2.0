@@ -1,8 +1,8 @@
 {
   "id": "animals",
   "name": "Zwierzęta",
-  "icon": "Głowa lisa",
-  "target": 55,
+  "icon": "Odcisk łapy",
+  "target": 85,
   "words": [
     {
       "text": "Papuga",
@@ -203,9 +203,9 @@
     },
     {
       "text": "Struś",
-      "level": 3,
+      "level": 2,
       "source": "new",
-      "why": "poziom 2→3: dominuje jedno zdradzające skojarzenie (głowa w piasek)"
+      "why": "poziom 2→3: dominuje jedno zdradzające skojarzenie (głowa w piasek); v2: poziom 3→2: rubryka A0+B0+C1 (nie lata, chowa głowę w piasek, jaja, szybki)"
     },
     {
       "text": "Paw",
@@ -306,16 +306,148 @@
       "level": 1,
       "source": "v1",
       "why": "przywrócone decyzją właściciela 2026-12-15; ikona kategorii do zmiany"
+    },
+    {
+      "text": "Mucha",
+      "level": 1,
+      "source": "v2"
+    },
+    {
+      "text": "Chomik",
+      "level": 1,
+      "source": "v2",
+      "why": "przywrócony: odpadł w D1 tylko z limitu"
+    },
+    {
+      "text": "Łabędź",
+      "level": 1,
+      "source": "v2"
+    },
+    {
+      "text": "Koza",
+      "level": 1,
+      "source": "v2"
+    },
+    {
+      "text": "Szczur",
+      "level": 1,
+      "source": "v2",
+      "why": "z pary Mysz/Szczur wybrany Szczur (Mysz koliduje z Myszką Miki)"
+    },
+    {
+      "text": "Jaszczurka",
+      "level": 1,
+      "source": "v2",
+      "why": "potocznie jaszczurka zwinka; test pary z Kameleonem 2 (gad, zielony)"
+    },
+    {
+      "text": "Flaming",
+      "level": 1,
+      "source": "v2"
+    },
+    {
+      "text": "Krab",
+      "level": 2,
+      "source": "v2",
+      "why": "przywrócony: odpadł w D1 tylko z limitu"
+    },
+    {
+      "text": "Rozgwiazda",
+      "level": 2,
+      "source": "v2"
+    },
+    {
+      "text": "Dzięcioł",
+      "level": 2,
+      "source": "v2"
+    },
+    {
+      "text": "Lama",
+      "level": 2,
+      "source": "v2"
+    },
+    {
+      "text": "Szop pracz",
+      "level": 2,
+      "source": "v2"
+    },
+    {
+      "text": "Mamut",
+      "level": 2,
+      "source": "v2",
+      "why": "zwierzę wymarłe (1 z 2)"
+    },
+    {
+      "text": "Ważka",
+      "level": 2,
+      "source": "v2"
+    },
+    {
+      "text": "Karaluch",
+      "level": 2,
+      "source": "v2"
+    },
+    {
+      "text": "Skunks",
+      "level": 2,
+      "source": "v2"
+    },
+    {
+      "text": "Kukułka",
+      "level": 2,
+      "source": "v2"
+    },
+    {
+      "text": "Koliber",
+      "level": 3,
+      "source": "v2"
+    },
+    {
+      "text": "Świetlik",
+      "level": 3,
+      "source": "v2"
+    },
+    {
+      "text": "Dziobak",
+      "level": 3,
+      "source": "v2"
+    },
+    {
+      "text": "Salamandra",
+      "level": 3,
+      "source": "v2"
+    },
+    {
+      "text": "Mrówkojad",
+      "level": 3,
+      "source": "v2"
+    },
+    {
+      "text": "Tyranozaur",
+      "level": 3,
+      "source": "v2",
+      "why": "zwierzę wymarłe (2 z 2)"
+    },
+    {
+      "text": "Modliszka",
+      "level": 3,
+      "source": "v2"
+    },
+    {
+      "text": "Płaszczka",
+      "level": 3,
+      "source": "v2"
+    },
+    {
+      "text": "Fretka",
+      "level": 3,
+      "source": "v2"
     }
   ],
   "rejected": [
     {
       "text": "Nosorożec",
       "reason": "bliska para z Hipopotamem (Afryka, szary, ciężki, gruba skóra)"
-    },
-    {
-      "text": "Chomik",
-      "reason": "nadmiar małych zwierząt domowych (Królik, Papuga); mniej skojarzeń"
     },
     {
       "text": "Indyk",
@@ -350,10 +482,6 @@
       "reason": "bliska para ze Ślimakiem (deszcz, ogród, oślizgły)"
     },
     {
-      "text": "Krab",
-      "reason": "nadmiar zwierząt morskich"
-    },
-    {
       "text": "Mors",
       "reason": "bliska para z Foką (płetwonogi, wąsy, zimne morze); do tego homonim (mors = osoba morsująca)"
     },
@@ -364,6 +492,90 @@
     {
       "text": "Renifer",
       "reason": "skojarzenia prawie wyłącznie świąteczne (Mikołaj, sanie, Rudolf); para z Jeleniem (rogi)"
+    },
+    {
+      "text": "Gołąb",
+      "reason": "v2: zawiera się w pisowni hasła food:Gołąbki"
+    },
+    {
+      "text": "Hiena",
+      "reason": "v2: bliska para z Gepardem (cętki, Afryka, sawanna)"
+    },
+    {
+      "text": "Kanarek",
+      "reason": "v2: limit ptaków 15%; para z Papugą (klatka, ptak domowy)"
+    },
+    {
+      "text": "Jaskółka",
+      "reason": "v2: bliska para z Bocianem (wiosna, gniazdo, przylot)"
+    },
+    {
+      "text": "Czapla",
+      "reason": "v2: bliska para z Bocianem (długie nogi, woda, żaby)"
+    },
+    {
+      "text": "Pelikan",
+      "reason": "v2: limit ptaków 15%"
+    },
+    {
+      "text": "Tukan",
+      "reason": "v2: limit ptaków 15%; test 50-latka niepewny"
+    },
+    {
+      "text": "Gąsienica",
+      "reason": "v2: bliska para z Motylem"
+    },
+    {
+      "text": "Ćma",
+      "reason": "v2: bliska para z Motylem (potocznie nocny motyl)"
+    },
+    {
+      "text": "Chrząszcz",
+      "reason": "v2: hiperonim Biedronki"
+    },
+    {
+      "text": "Pchła",
+      "reason": "v2: bliska para z Kleszczem (pasożyt, pies, krew)"
+    },
+    {
+      "text": "Pijawka",
+      "reason": "v2: bliska para z Kleszczem (krew, przysysa się)"
+    },
+    {
+      "text": "Rak",
+      "reason": "v2: bliska para z Krabem (szczypce, pancerz, czerwony); homonim choroby"
+    },
+    {
+      "text": "Wydra",
+      "reason": "v2: bliska para z Bobrem (rzeka, futro, pływa); leśnych i rzecznych PL nie dokładamy"
+    },
+    {
+      "text": "Kojot",
+      "reason": "v2: bliska para z Wilkiem (wycie, księżyc, psowate)"
+    },
+    {
+      "text": "Jeżozwierz",
+      "reason": "v2: zawiera hasło Jeż"
+    },
+    {
+      "text": "Orka",
+      "reason": "v2: bliska para z Wielorybem („wieloryb zabójca”)"
+    },
+    {
+      "text": "Pirania",
+      "reason": "v2: bliska para z Rekinem (zęby, krew, groźna ryba)"
+    },
+    {
+      "text": "Lemur",
+      "reason": "v2: potocznie „małpka”, hiponim hasła Małpa"
+    },
+    {
+      "text": "Gęś",
+      "reason": "v2: bliska para z Kurą (drób, ferma, wieś), jak odrzucony Indyk"
+    },
+    {
+      "text": "Dinozaur",
+      "reason": "v2: hiperonim; wybrany Tyranozaur"
     }
   ],
   "crossCategory": [
@@ -426,6 +638,36 @@
       "text": "Koń",
       "other": "sports:Jeździectwo",
       "decision": "zostaje: różne rzeczy"
+    },
+    {
+      "text": "Wilk",
+      "other": "characters:Wilkołak",
+      "decision": "v2: Wilkołak odrzucony (zawiera całe hasło)"
+    },
+    {
+      "text": "Konik polny",
+      "other": "animals:Koń",
+      "decision": "v2: zostają oba: inny gatunek, test pary 0; nie dodawać innych „konik …” (Konik morski)"
+    },
+    {
+      "text": "Krab",
+      "other": "food:Krewetki",
+      "decision": "v2: zostają oba: test pary 2 (morze, owoce morza)"
+    },
+    {
+      "text": "Rozgwiazda",
+      "other": "characters:SpongeBob",
+      "decision": "v2: zostaje: Patryk to jedno skojarzenie"
+    },
+    {
+      "text": "Mamut",
+      "other": "animals:Słoń",
+      "decision": "v2: zostają oba: test pary 1–2 (kły, trąba)"
+    },
+    {
+      "text": "Tyranozaur",
+      "other": "movies:Park Jurajski",
+      "decision": "v2: zostaje: tytuł, test pary ≤ 2"
     }
   ]
 }

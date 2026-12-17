@@ -1,8 +1,8 @@
 {
   "id": "home",
   "name": "W domu",
-  "icon": "Stary klucz",
-  "target": 50,
+  "icon": "Domek z kominem",
+  "target": 80,
   "words": [
     {
       "text": "Krzesło",
@@ -20,17 +20,6 @@
       "level": 2,
       "source": "v1",
       "why": "poziom 1→2: skojarzenia dzielone z Latarką i Świeczką (światło)"
-    },
-    {
-      "text": "Telefon",
-      "level": 1,
-      "source": "v1",
-      "why": "elektronika; przy dodaniu kategorii Internet i technologia do przeniesienia"
-    },
-    {
-      "text": "Komputer",
-      "level": 1,
-      "source": "v1"
     },
     {
       "text": "Zeszyt",
@@ -82,16 +71,6 @@
     {
       "text": "Telewizor",
       "level": 1,
-      "source": "v1"
-    },
-    {
-      "text": "Słuchawki",
-      "level": 1,
-      "source": "v1"
-    },
-    {
-      "text": "Ładowarka",
-      "level": 2,
       "source": "v1"
     },
     {
@@ -284,6 +263,179 @@
       "level": 1,
       "source": "v1",
       "why": "przywrócone decyzją właściciela 2026-12-15; ikona kategorii do zmiany"
+    },
+    {
+      "text": "Dywan",
+      "level": 1,
+      "source": "v2",
+      "why": "do przywrócenia (raport v2): poland:Dywan na ścianie odrzucony; test pary z Odkurzaczem 2 (odkurzanie, kurz)"
+    },
+    {
+      "text": "Młotek",
+      "level": 1,
+      "source": "v2",
+      "why": "wolny po zmianie ikony Zawodów; test pary z Wiertarką 2 (remont, majsterkowanie)"
+    },
+    {
+      "text": "Garnek",
+      "level": 1,
+      "source": "v2",
+      "why": "luka: kuchnia; test pary z Patelnią ≤ 2 (kuchenka)"
+    },
+    {
+      "text": "Talerz",
+      "level": 1,
+      "source": "v2",
+      "why": "test pary z Kubkiem 2 (zmywanie, porcelana)"
+    },
+    {
+      "text": "Miska",
+      "level": 1,
+      "source": "v2",
+      "why": "test pary z Talerzem ≤ 2 (naczynie); klaster naczyń: Kubek, Talerz, Miska (3)"
+    },
+    {
+      "text": "Obraz",
+      "level": 1,
+      "source": "v2",
+      "why": "luka: dekoracje; test pary z Lustrem 2 (rama, ściana)"
+    },
+    {
+      "text": "Ołówek",
+      "level": 1,
+      "source": "v2",
+      "why": "luka: przybory; test pary z Długopisem 2 (pisanie, szkoła)"
+    },
+    {
+      "text": "Linijka",
+      "level": 1,
+      "source": "v2"
+    },
+    {
+      "text": "Kalendarz",
+      "level": 1,
+      "source": "v2",
+      "why": "kalendarz ścienny; luka: dekoracje i ściany"
+    },
+    {
+      "text": "Termometr",
+      "level": 1,
+      "source": "v2",
+      "why": "luka: zdrowie"
+    },
+    {
+      "text": "Plecak",
+      "level": 1,
+      "source": "v2",
+      "why": "luka: rzeczy osobiste; test pary z Walizką 2 (podróż, bagaż)"
+    },
+    {
+      "text": "Skarbonka",
+      "level": 1,
+      "source": "v2",
+      "why": "test pary z places:Bank 2 (pieniądze, oszczędzanie)"
+    },
+    {
+      "text": "Wiadro",
+      "level": 1,
+      "source": "v2",
+      "why": "luka: sprzątanie; test pary z Miotłą ≤ 2"
+    },
+    {
+      "text": "Zapałka",
+      "level": 1,
+      "source": "v2",
+      "why": "test pary ze Świeczką 2 (ogień, zapalanie)"
+    },
+    {
+      "text": "Toster",
+      "level": 2,
+      "source": "v2",
+      "why": "do przywrócenia (raport v2); test pary z Czajnikiem 2 (kuchnia, śniadanie)"
+    },
+    {
+      "text": "Mikser",
+      "level": 2,
+      "source": "v2"
+    },
+    {
+      "text": "Deska do krojenia",
+      "level": 2,
+      "source": "v2"
+    },
+    {
+      "text": "Słoik",
+      "level": 2,
+      "source": "v2",
+      "why": "test pary z food:Ogórek kiszony ≤ 2"
+    },
+    {
+      "text": "Termos",
+      "level": 2,
+      "source": "v2",
+      "why": "test pary z Kubkiem 2 (herbata, ciepło)"
+    },
+    {
+      "text": "Waga",
+      "level": 2,
+      "source": "v2",
+      "why": "waga łazienkowa lub kuchenna; w W domu jedno znaczenie"
+    },
+    {
+      "text": "Materac",
+      "level": 2,
+      "source": "v2",
+      "why": "luka: sypialnia; test pary z Łóżkiem ≤ 2"
+    },
+    {
+      "text": "Zszywacz",
+      "level": 2,
+      "source": "v2"
+    },
+    {
+      "text": "Klamerka do prania",
+      "level": 2,
+      "source": "v2",
+      "why": "luka: pranie; test pary z Pralką 1"
+    },
+    {
+      "text": "Poziomica",
+      "level": 3,
+      "source": "v2",
+      "why": "klaster narzędzi: Wiertarka, Młotek, Poziomica (3)"
+    },
+    {
+      "text": "Pęseta",
+      "level": 3,
+      "source": "v2",
+      "why": "test pary z animals:Kleszcz 1"
+    },
+    {
+      "text": "Naparstek",
+      "level": 3,
+      "source": "v2"
+    },
+    {
+      "text": "Wykałaczka",
+      "level": 3,
+      "source": "v2"
+    },
+    {
+      "text": "Sejf",
+      "level": 3,
+      "source": "v2",
+      "why": "klaster pieniędzy: Portfel, Skarbonka, Sejf (3); test pary z places:Bank 2"
+    },
+    {
+      "text": "Odświeżacz powietrza",
+      "level": 3,
+      "source": "v2"
+    },
+    {
+      "text": "Moździerz",
+      "level": 3,
+      "source": "v2",
+      "why": "w W domu tylko kuchenny; test pary z Tarką 2"
     }
   ],
   "rejected": [
@@ -346,6 +498,122 @@
     {
       "text": "Żarówka",
       "reason": "bliska para z Lampą (światło, prąd, włącznik); to też ikona rezerwowej kategorii Internet i technologia"
+    },
+    {
+      "text": "Radio",
+      "reason": "v2: zawiera się w vehicles:Radiowóz (reguła 2.1); do decyzji orchestratora, bo raport przypisuje Radio do home"
+    },
+    {
+      "text": "Wałek do ciasta",
+      "reason": "v2: limit podgrupy kuchnia; „Wałek” to homonim"
+    },
+    {
+      "text": "Chochla",
+      "reason": "v2: ≥ 3 wspólne z Garnkiem (zupa, rosół, kuchnia)"
+    },
+    {
+      "text": "Mop",
+      "reason": "v2: ≥ 3 wspólne z Miotłą (sprzątanie, podłoga, kij)"
+    },
+    {
+      "text": "Szampon",
+      "reason": "v2: ≥ 3 wspólne z Mydłem (piana, mycie, łazienka)"
+    },
+    {
+      "text": "Ekspres do kawy",
+      "reason": "v2: zawiera hasło food:Kawa"
+    },
+    {
+      "text": "Klej",
+      "reason": "v2: rdzeń Taśmy klejącej"
+    },
+    {
+      "text": "Kalkulator",
+      "reason": "v2: elektronika; ryzyko kolizji z tech"
+    },
+    {
+      "text": "Plaster",
+      "reason": "v2: homonim (plaster miodu, szynki); bliski Apteczce"
+    },
+    {
+      "text": "Pasta do zębów",
+      "reason": "v2: ≥ 3 wspólne ze Szczoteczką do zębów i ten sam rdzeń"
+    },
+    {
+      "text": "Kołdra",
+      "reason": "v2: bliźniak Koca"
+    },
+    {
+      "text": "Komoda",
+      "reason": "v2: bliźniak Szafy"
+    },
+    {
+      "text": "Taboret",
+      "reason": "v2: bliźniak Krzesła"
+    },
+    {
+      "text": "Żyrandol",
+      "reason": "v2: hiponim Lampy"
+    },
+    {
+      "text": "Zegarek",
+      "reason": "v2: zdrobnienie i rdzeń Zegara"
+    },
+    {
+      "text": "Lampka nocna",
+      "reason": "v2: zdrobnienie Lampy"
+    },
+    {
+      "text": "Paszport",
+      "reason": "v2: ≥ 3 wspólne z places:Ambasada i Lotniskiem (wiza, granica, kontrola)"
+    },
+    {
+      "text": "Akwarium",
+      "reason": "v2: bliska para z places:Oceanarium (ryby, szkło, woda)"
+    },
+    {
+      "text": "Kłódka",
+      "reason": "v2: bliska Kluczom; klaster zabezpieczeń pełny (Klucze, Sejf)"
+    },
+    {
+      "text": "Konewka",
+      "reason": "v2: rośliny poza kategorią; bliska Wazonowi i jobs:Ogrodnik"
+    },
+    {
+      "text": "Choinka",
+      "reason": "v2: ≥ 3 wspólne z occasions:Wigilia (prezenty, święta, bombki)"
+    },
+    {
+      "text": "Gąbka",
+      "reason": "v2: bliska characters:SpongeBob (gąbka, żółta)"
+    },
+    {
+      "text": "Pierścionek",
+      "reason": "v2: pierwsze skojarzenie occasions:Zaręczyny"
+    },
+    {
+      "text": "Ścierka",
+      "reason": "v2: bliska Ręcznikowi (wycieranie); nadmiar poziomu 2"
+    },
+    {
+      "text": "Okap",
+      "reason": "v2: AGD doszłoby do > 15% kategorii"
+    },
+    {
+      "text": "Kołyska",
+      "reason": "v2: nadmiar poziomu 2; rzadko w domu"
+    },
+    {
+      "text": "Piła",
+      "reason": "v2: bliska jobs:Drwal i places:Tartak"
+    },
+    {
+      "text": "Patyczki do uszu",
+      "reason": "v2: nadmiar poziomu 2 w podgrupie zdrowie"
+    },
+    {
+      "text": "Maszyna do szycia",
+      "reason": "v2: bliska jobs:Krawiec (igła, nici)"
     }
   ],
   "crossCategory": [
@@ -383,6 +651,16 @@
       "text": "Telewizor",
       "other": "poland:Dobranocka",
       "decision": "zostaje: różne rzeczy"
+    },
+    {
+      "text": "Kosz na śmieci",
+      "other": "jobs:Śmieciarz",
+      "decision": "v2: zostaje: test pary 2 wspólne (śmieci, kubeł), brak dobrej nazwy zastępczej; generatorzy nie dodają innych haseł z rdzeniem śmieci"
+    },
+    {
+      "text": "Piekarnik",
+      "other": "jobs:Piekarz",
+      "decision": "v2: zostaje: wspólny rdzeń, ale różne rzeczy i test pary 2 (pieczenie, ciasto)"
     }
   ]
 }
