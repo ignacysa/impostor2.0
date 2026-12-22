@@ -104,51 +104,11 @@ Wtyczki z marketplace [wshobson/agents](https://github.com/wshobson/agents) (`cl
 
 Celowo pominięte: wtyczki chmurowe, backendowe i k8s (np. `cicd-automation`, który zawiera głównie agentów Terraform i Kubernetes). Workflow release APK piszemy ręcznie.
 
-## Zasada orchestratora
+## Etapy i plany
 
-W tym projekcie **główna sesja Claude Code działa jako orchestrator**. Planuje etapy, deleguje pracę do wyspecjalizowanych agentów, łączy wyniki i weryfikuje je. Właściciel projektu z góry zgodził się, żeby w trakcie realizacji orchestrator uruchamiał agentów, także kilku naraz. Nie pyta o to przy każdym zadaniu.
-
-### Cykl pracy nad etapem
-
-1. **Plan:** orchestrator rozpisuje etap w `docs/plan/` na zadania. Każde zadanie ma zakres plików, zależności, kryteria akceptacji i przypisanego agenta. Plan zatwierdza właściciel, zanim ruszy realizacja.
-2. **Realizacja:** orchestrator uruchamia agentów według planu. Zadania niezależne idą równolegle, zależne po kolei.
-3. **Weryfikacja:** po kodowaniu wchodzą agenci audytu i testów. Orchestrator sam uruchamia `npm test` i `npm run check` i czyta diff. Nie przyjmuje raportu agenta na słowo.
-4. **Domknięcie:** orchestrator aktualizuje status w `docs/plan/ROADMAP.md` i raportuje właścicielowi, co zrobiono, co sprawdzono, a co zostało otwarte. Commit i push robi po akceptacji.
-
-### Dobór agentów
-
-Orchestrator sam dobiera agenta do zadania. Agenci z wtyczek mają `subagent_type` w formacie `wtyczka:agent`.
-
-| Rodzaj zadania | Agent |
-|---|---|
-| Rozpoznanie kodu, szukanie w repo | `Explore` |
-| Projekt techniczny etapu, podział na zadania | `Plan` |
-| Logika gry i typy w `core/` | `javascript-typescript:typescript-pro` |
-| Ekrany i komponenty Svelte | `frontend-mobile-development:frontend-developer` |
-| Capacitor, Android, APK | `frontend-mobile-development:mobile-developer` |
-| Testy Vitest | `unit-testing:test-automator` |
-| Diagnoza błędu | `unit-testing:debugger` |
-| Wygląd, tokeny, animacje | `ui-design:ui-designer`, `ui-design:design-system-architect` |
-| Dostępność | `ui-design:accessibility-expert` |
-| Audyt kodu po etapie | skill `/code-review` lub `/simplify`; `security-review` przed release |
-| Podgląd UI w widoku mobilnym | Playwright (zrzuty 360×800) |
-| Zadanie spoza tabeli | `general-purpose` |
-
-### Zasady delegowania
-
-- **Pełny brief:** agent startuje bez kontekstu rozmowy. Brief zawiera cel, pliki, które wolno zmieniać, kryteria akceptacji, format raportu i przypomnienie: *Svelte 5 z runes, TypeScript strict, nie React*. Agent ma też przestrzegać zasad z tego pliku.
-- **Równoległość bez konfliktów:** agenci pracujący jednocześnie mają **rozłączne zbiory plików**. Jeśli dwa zadania muszą zmienić te same pliki, idą po kolei albo w osobnych worktree (`isolation: "worktree"`), a orchestrator scala wyniki.
-- **Limit:** najwyżej **6 agentów naraz**. Agenci myślą w chmurze, lokalnie obciążają komputer (6 rdzeni, 8 GB RAM) głównie poleceniami w terminalu. Dlatego naraz najwyżej **2 agentów z ciężkimi poleceniami** (`npm install`/`ci`, `build`, Playwright). Pozostali to zadania „lekkie” (pisanie plików, research, audyt).
-- **Kolejność typowa:** najpierw `core` i jego testy, potem UI, które z nich korzysta, na końcu audyt.
-- **Większe etapy:** gdy etap wymaga wielu agentów w kilku fazach (np. kodowanie, potem weryfikacja każdego wyniku), orchestrator może użyć narzędzia Workflow. Zapowiada to w jednym zdaniu przed startem.
-- **Drobne poprawki** (literówka, jedna linia) orchestrator robi sam, bez delegowania.
-- **Gdy agentów z wtyczek nie ma w sesji** (np. Claude Code uruchomiono poza folderem projektu, a wtyczki są w zakresie projektu), orchestrator uruchamia `general-purpose` i każe mu najpierw wczytać plik agenta z `~/.claude/plugins/cache/claude-code-workflows/<wtyczka>/<wersja>/agents/<agent>.md` oraz potrzebne `skills/*/SKILL.md`. Najlepiej jednak uruchamiać Claude Code w folderze projektu.
-
-### Dobór wtyczek i narzędzi
-
-- Gdy do zadania brakuje specjalisty, orchestrator szuka go w marketplace `claude-code-workflows` (wshobson/agents) albo wśród innych zainstalowanych narzędzi.
-- **Przed instalacją nowej wtyczki** orchestrator sprawdza jej zawartość. Wtyczki z hookami lub serwerami MCP wymagają wyraźnej zgody właściciela, bo obciążają komputer. Instaluje tylko w zakresie projektu (`--scope project`) i dopisuje wpis do „Dziennika decyzji”.
-- Zbędne wtyczki wyłączamy, zamiast trzymać je „na zapas”.
+- Każdy etap ma plan w `docs/plan/`. Plan zatwierdza właściciel, zanim ruszy realizacja.
+- Kolejność: najpierw `core` i jego testy, potem UI, które z nich korzysta, na końcu audyt. Przed release także `security-review`.
+- Po etapie aktualizujemy status w `docs/plan/ROADMAP.md`. Commit i push po akceptacji właściciela.
 
 ## Definicja „gotowe” dla zmiany
 
@@ -178,3 +138,4 @@ Orchestrator sam dobiera agenta do zadania. Agenci z wtyczek mają `subagent_typ
 - **2026-12-17:** Etap 8 (`docs/plan/08-poprawki.md`): 1 punkt za każdą wygraną (Gracze, Impostorzy, Jester). Topka ma zawsze tyle miejsc, ilu jest Impostorów; remis na granicy wyklucza całą remisującą grupę, gracze bez głosów nie wchodzą. Skutek: Jester wygrywa już tylko razem z Impostorami.
 - **2026-12-17:** Baza haseł po audycie v2 (`docs/words/research/03-audyt-v2.md`): 14 kategorii (nowe: Technologia i internet, Hobby i zabawy), 993 hasła. Hasło nie może zawierać innego hasła z bazy (poza tytułami i nazwami własnymi). Bez krajów kojarzonych z trwającą wojną lub polityką (jak Rosja). Nowe motywy ikon kategorii (sztućce, łapa, domek, teczka, puchar, maska, prezent, żarówka, kości); ikony rysowane w `src/components/category-icons.ts`.
 - **2026-12-22:** Test właściciela na telefonie (`v0.1.0-rc.2`) bez zgłoszonych błędów. `v2.0.0` wychodzi z tym samym kodem gry. Nowe funkcje dopiero po wydaniu, jako osobny etap z planem.
+- **2026-12-22:** „Zasada orchestratora” usunięta z repo. Dobór trybu pracy, delegowanie i limity agentów są teraz w uniwersalnej wtyczce `orkiestrator` na koncie właściciela, wspólnej dla wszystkich projektów. Tu zostają tylko zasady tego projektu. Wzmianki o orchestratorze w starszych planach i wpisach to historia.
