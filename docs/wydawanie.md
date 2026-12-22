@@ -61,7 +61,19 @@ base64 -i impostor-release.jks | pbcopy
 
 **Nie dodawaj tych sekretów w „Secrets and variables → Actions” (sekrety repozytorium).** Stamtąd dostałby je każdy build na każdej gałęzi.
 
+Wpisując wartość, **nie naciskaj Enter na końcu**: pole sekretu dopisze wtedy znak nowej linii, który staje się częścią hasła (tak dwa razy padł podpis `v0.1.0-rc.1`). Od następnego wydania workflow sam obcina wszystko od pierwszego znaku nowej linii, ale lepiej go nie wpisywać.
+
 Po wpisaniu sekretów wyczyść schowek (skopiuj cokolwiek innego).
+
+### Odcisk certyfikatu
+
+Każde APK Impostora jest podpisane certyfikatem `CN=Impostor` o odcisku SHA-256:
+
+```
+e63ab0d6ae6f7628b37f55b30e0ae9ea80e640db3264c5f6b11285085024b314
+```
+
+Odcisk nie jest tajny: to „odcisk palca” klucza, po którym poznasz, że APK pochodzi od Ciebie. Workflow porównuje z nim każdy podpis i przerywa wydanie, jeśli w środowisku `release` jest inny keystore. Takiego APK telefon i tak nie zainstalowałby na starą wersję.
 
 ## 2. Wydanie nowej wersji
 
@@ -89,3 +101,17 @@ Workflow buduje APK (ok. 10 minut). Potem krok **sign** czeka na Ciebie: w zakł
 3. Zainstaluj. Gra działa bez internetu.
 
 Nowszą wersję instalujesz tak samo, na starą. Gracze, ustawienia i punkty zostają.
+
+## 4. Test na telefonie (lista kontrolna)
+
+Po każdym wydaniu testowym `rc` przejdź tę listę. Błędy zgłoś Claude'owi z numerem punktu.
+
+1. **Instalacja:** APK z Releases instaluje się i uruchamia. Ikona i nazwa „Impostor”, ekran startowy w kolorach stołu, bez białego błysku.
+2. **Pełna runda:** dodaj 3–5 graczy, wybierz kategorie i graj. Każdy odkrywa kartę raz, potem jest dyskusja, głosowanie i wyniki. Punkty się zgadzają.
+3. **Prywatność karty:** po zakryciu karty nic nie zdradza poprzedniej. Otwórz listę ostatnich aplikacji z odkrytą kartą: miniatura nie może pokazać hasła.
+4. **Przycisk wstecz** w każdej fazie: zamyka okienka i kartę, w rundzie pyta, zanim ją przerwie. Nigdy nie wychodzi z gry przypadkiem.
+5. **Restart w trakcie rundy:** zamknij aplikację (usuń z ostatnich) w losowaniu i w głosowaniu. Po ponownym uruchomieniu runda wraca, a odkryte karty są zablokowane.
+6. **Duża czcionka:** Ustawienia → Wyświetlacz → rozmiar czcionki na maksimum. Tekst się nie ucina i nie łamie w połowie słów, przyciski da się nacisnąć.
+7. **TalkBack:** włącz go i przejdź jedną rundę. Czytnik ogłasza tytuł każdego ekranu, przyciski mają zrozumiałe nazwy.
+8. **Bez internetu:** włącz tryb samolotowy i zagraj rundę.
+9. **Aktualizacja** (przy następnym `rc`): zainstaluj nowszą wersję na starą. Gracze, ustawienia i punkty zostają.
