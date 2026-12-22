@@ -12,9 +12,18 @@ Gra działa offline jako aplikacja na Androida. Nie jest hostowana w sieci.
 2. Zezwól przeglądarce na instalację aplikacji z nieznanych źródeł
 3. Zainstaluj i graj, internet nie jest potrzebny
 
-## Status
+Wymagany jest Android 8.0 lub nowszy. Nowszą wersję instalujesz na starą: gracze i punkty zostają.
 
-🚧 W budowie. Pierwszy release pojawi się po zbudowaniu podstawowej wersji gry.
+## Jak grać
+
+1. Dodajcie co najmniej 3 graczy, wybierzcie kategorie i liczbę Impostorów.
+2. Podawajcie sobie telefon. Każdy raz odkrywa swoją kartę: Gracze widzą hasło, a Impostor tylko kategorię.
+3. Po kolei mówcie skojarzenia z hasłem i dyskutujcie, kto udaje.
+4. Zagłosujcie. Gracze wygrywają, gdy wytypują wszystkich Impostorów. W przeciwnym razie wygrywają Impostorzy.
+
+Dla urozmaicenia można włączyć **Jestera**, który chce zostać wytypowany, i **Tryb Chaosu**, w którym czasem wszyscy są Impostorami.
+
+Zmiany w kolejnych wersjach opisuje [CHANGELOG.md](CHANGELOG.md).
 
 ## Stos
 
