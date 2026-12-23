@@ -1,4 +1,4 @@
-// Shared fixtures from docs/plan/02-logika.md, section 5: players a, b, c, … (id = lowercase letter,
+// Shared fixtures from docs/logika.md, section 5: players a, b, c, … (id = lowercase letter,
 // name = uppercase), the BANK word bank and S(n, opts) = a session in setup with n players.
 // Everything here is deep-frozen.
 import type { CategoryId, Player, PlayerId, Session, Settings, WordBank, WordBankCategory } from '../types';

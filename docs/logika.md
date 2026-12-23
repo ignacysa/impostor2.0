@@ -1,7 +1,7 @@
-# Etap 2.2: specyfikacja logiki gry (`src/lib/core`)
+# Logika gry (`src/lib/core`)
 
-Status: ✅ zaakceptowany 2026-12-15 (pytania Q1–Q3 rozstrzygnięte zgodnie z rekomendacjami, patrz sekcja 6). Podstawa: [02-projekt-gry.md](02-projekt-gry.md) (z „Decyzjami właściciela”), zasady v1, [02a-hasla.md](02a-hasla.md) (format bazy haseł).
-Ten dokument jest kontraktem dla etapu 4: implementacja `core/` i testy Vitest mają się z nim zgadzać 1:1. Zmiana zasad oznacza zmianę tego pliku.
+Opis zasad i kodu wersji 2.0.0. Powiązane: [ekrany.md](ekrany.md) (zachowanie ekranów), [words/README.md](words/README.md) (baza haseł).
+Implementacja `core/` i testy Vitest (T01–T48) zgadzają się z tym plikiem 1:1. Zmiana zasad oznacza zmianę tego pliku. Decyzje właściciela są w sekcji 6.
 
 ## 0. Konwencje
 
@@ -11,7 +11,7 @@ Ten dokument jest kontraktem dla etapu 4: implementacja `core/` i testy Vitest m
 - **Błędy:** dwa rodzaje.
   - Błędne dane od użytkownika (imię) → `Result<T, E>` (UI pokazuje komunikat).
   - Naruszenie reguły, którą UI powinno było zablokować (zła faza, głos na siebie, ponowne odkrycie karty) → `throw new GameError(code)`. Stan wejściowy zostaje nietknięty.
-- **tsconfig (etap 3):** `strict`, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`.
+- **tsconfig:** `strict`, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`.
 
 ## 1. Model domeny
 
@@ -21,7 +21,7 @@ Ten dokument jest kontraktem dla etapu 4: implementacja `core/` i testy Vitest m
 declare const brand: unique symbol;
 type Brand<T, B extends string> = T & { readonly [brand]: B };
 
-export type PlayerId = Brand<string, 'PlayerId'>;     // nadaje warstwa state (crypto.randomUUID)
+export type PlayerId = Brand<string, 'PlayerId'>;     // nadaje warstwa state (128 bitów z crypto.getRandomValues)
 export type CategoryId = Brand<string, 'CategoryId'>; // = Category.id z data/words.ts
 
 export type Role = 'player' | 'impostor' | 'jester' | 'chaos';
@@ -134,7 +134,7 @@ Decyzje w modelu:
 - **`ballots` jako tablica**, nie `Record`: głosowanie jest sekwencyjne, więc bieżący głosujący to `order[ballots.length]`. Koniec przed czasem wynika z `ballots.length < order.length`, nie trzeba flagi `skippedToResults`.
 - **`disabledCategoryIds` zamiast listy włączonych:** kategoria dodana w aktualizacji aplikacji jest od razu włączona, a usunięta znika sama. Ustawienie domyślne to `[]`, czyli wszystkie włączone.
 - **`seen` ustawiane przy odkryciu, nie przy zakryciu:** gdy aplikacja zginie z odkrytą kartą, karta i tak jest zablokowana. Stan „karta właśnie otwarta” należy do UI.
-- **Impostor widzi kategorię** (wymóg z 02a: „Impostor z samą kategorią musi mieć szansę blefować”). Jester widzi hasło i swoją rolę.
+- **Impostor widzi kategorię** (musi mieć szansę blefować). Jester widzi hasło i swoją rolę.
 
 ### 1.2 Maszyna stanów
 
@@ -190,6 +190,7 @@ export function drawWord(rng: Rng, category: WordBankCategory, used: readonly st
 export function pruneUsedWords(used: UsedWords, bank: WordBank): UsedWords;
 
 // round.ts
+export const MIN_PLAYERS = 3;
 export interface StartRoundInput {
   readonly players: readonly Player[]; readonly settings: Settings;
   readonly bank: WordBank; readonly usedWords: UsedWords;
@@ -209,6 +210,7 @@ export function castVote(round: VotingRound, voter: PlayerId, targets: readonly 
 export function isVotingComplete(round: VotingRound): boolean;
 export function tallyVotes(order: readonly PlayerId[], ballots: readonly Ballot[]): Readonly<Record<PlayerId, number>>;
 export function computeTopka(tally: Readonly<Record<PlayerId, number>>, order: readonly PlayerId[], k: number): readonly PlayerId[];
+export function tiedAtBoundary(tally: Readonly<Record<PlayerId, number>>, order: readonly PlayerId[], k: number): readonly PlayerId[]; // remisujący na granicy topki, patrz 3.9
 export function rankPlayers(result: RoundResult, order: readonly PlayerId[]): readonly PlayerId[]; // do tabeli wyników
 
 // scoring.ts
@@ -270,7 +272,7 @@ Pomocnik testowy (poza `core/`, np. `src/lib/core/__tests__/helpers.ts`): `seque
 
 - `maxImpostors(n) = max(1, ⌊(n − 1) / 2⌋)`. Dla n = 0…9 daje: 1, 1, 1, 1, 1, 2, 2, 3, 3, 4.
 - `clampImpostorCount(k, n) = min(max(1, ⌊k⌋), maxImpostors(n))`, a gdy `k` nie jest liczbą skończoną, wynik to 1.
-- Clamp jest **trwały**: `removePlayer` zapisuje obniżoną wartość, a ponowne dodanie graczy jej nie przywraca. Suwak zawsze pokazuje to, co zapisane. `setImpostorCount` też robi clamp, a `startRound` liczy clamp ponownie (obrona przed uszkodzonym storage).
+- Clamp jest **trwały**: `removePlayer` zapisuje obniżoną wartość, a ponowne dodanie graczy jej nie przywraca. Licznik na ekranie zawsze pokazuje to, co zapisane. `setImpostorCount` też robi clamp, a `startRound` liczy clamp ponownie (obrona przed uszkodzonym storage).
 - Z `k ≤ (n−1)/2` wynika `n − k ≥ k + 1 ≥ 2`. Jester (gdy włączony) **zawsze** się mieści i zostaje ≥ 1 zwykły Gracz. Warunek z v1 `n > k` zostaje w kodzie jako straż.
 
 ### 3.4 Start rundy (`startRound`): kolejność zużycia RNG
@@ -297,7 +299,7 @@ Hasło jest losowane i oznaczane jako użyte **także w Chaosie** (ekran wynikó
 - **Kategoria: jednostajnie spośród dostępnych** (`availableCategories`: włączone, obecne w banku, z ≥ 1 hasłem, w kolejności banku, niezależnie od kolejności przełączania).
   Dlaczego nie ważona liczbą pozostałych haseł:
   1. Kategoria to jednostka widoczna dla graczy („temat rundy”). Włączenie kategorii ma dawać jej równy udział.
-  2. Kategorie mają podobne rozmiary (40–55 haseł, 02a), więc różnica względem losowania „po hasłach” jest mała.
+  2. Kategorie mają różne rozmiary (48–95 haseł). Losowanie „po hasłach” dawałoby największej dwa razy więcej rund niż najmniejszej.
   3. Ważenie pozostałymi hasłami zmienia prawdopodobieństwa z rundy na rundę. Tuż po resecie puli kategoria nagle dominuje, a mała kategoria jest stale karana.
   4. Prosty i stabilny rozkład 1/m łatwo przetestować.
 - **Hasło (`drawWord`)**:
@@ -313,7 +315,7 @@ Hasło jest losowane i oznaczane jako użyte **także w Chaosie** (ekran wynikó
   return { word, used: [...used', word] }
   ```
   Pusta kategoria nie trafia do `availableCategories`. Gdy mimo to trafi do `drawWord`, funkcja rzuca `GameError('noCategories')`.
-- Pule są niezależne per kategoria. To samo hasło w dwóch kategoriach (02a tego zabrania) liczy się osobno. `usedWords` wyłączonej kategorii zostaje, więc po ponownym włączeniu cykl jest kontynuowany.
+- Pule są niezależne per kategoria. To samo hasło w dwóch kategoriach (pilnuje tego test bazy) liczy się osobno. `usedWords` wyłączonej kategorii zostaje, więc po ponownym włączeniu cykl jest kontynuowany.
 
 ### 3.6 Role
 
@@ -398,7 +400,7 @@ Uruchamiana po odczycie ze storage i migracji wersji. Nie kasuje graczy po cichu
 | # | Sytuacja | Zachowanie | Test |
 |---|---|---|---|
 | E1 | Ubywa graczy poniżej progu dla `k` (7→5→4) | `k` spada trwale 3→2→1. Dodanie graczy nie podnosi `k` | T13 |
-| E2 | 3–4 graczy | `maxImpostors = 1`, suwak ma jedną wartość | T12 |
+| E2 | 3–4 graczy | `maxImpostors = 1`, licznik ma jedną wartość | T12 |
 | E3 | Imiona różniące się wielkością liter, spacjami, NFC/NFD, ogonkami (ś/s, ł/l) | `duplicate` | T09 |
 | E4 | Imię z samych spacji lub znaków sterujących | `empty` | T10 |
 | E5 | 20 polskich liter / 21 znaków / emoji | 20 punktów kodowych OK, 21 to `tooLong`. Emoji złożone liczy się jako kilka punktów kodowych (akceptowalne) | T11 |
@@ -520,19 +522,10 @@ Fixtury: gracze `a, b, c, …` (id = mała litera, imię = wielka). Bank `BANK`:
   Wynik: `k = 1`, bez `xx`, obce id usunięte, `NaN` zamienione na 0, duplikat id usunięty, `round = null`.
 - **T48** (niemutowalność) Każda publiczna funkcja z sekcji 2 wywołana na zamrożonym wejściu nie rzuca `TypeError` i zwraca nowy obiekt (`!==` wejścia) przy zmianie stanu.
 
-## 6. Pytania do właściciela
+## 6. Decyzje właściciela
 
-> **Rozstrzygnięte 2026-12-15:** właściciel przyjął wszystkie trzy rekomendacje. Q1: pełne głosowanie z samymi „Pomiń” → wygrywają Impostorzy (+3), koniec przed czasem bez wskazań → `noVotes`. Q2: punkty zerowane tylko ręcznie przyciskiem „Zeruj punkty” na ekranie głównym (z potwierdzeniem). Q3: runda w toku jest zapisywana i wznawiana, odkryta karta wraca zablokowana.
-
-1. **Pełne głosowanie, w którym wszyscy wybrali „Pomiń”.** Decyzja nr 1 dotyczy tylko „Wyników głosowania” (koniec przed czasem). Proponuję:
-   - koniec przed czasem bez żadnego wskazania (także po samych „Pomiń”) → tylko ujawnienie, 0 pkt;
-   - pełne głosowanie z samymi „Pomiń” → wygrywają Impostorzy (+3), jak w v1, bo nikt ich nie wskazał.
-
-   Alternatywa to traktować oba przypadki jako „tylko ujawnienie”. **Rekomendacja: jak w v1** (Impostor, którego nikt nie oskarżył, wygrywa).
-2. **Kiedy zerować punkty.** Proponuję:
-   - punkty zostają po „Następnej rundzie”, „Menu” i restarcie aplikacji;
-   - usunięcie gracza kasuje tylko jego punkty, nowy gracz startuje od 0;
-   - zerowanie wszystkich tylko ręcznie, przyciskiem „Zeruj punkty” na ekranie głównym (z potwierdzeniem).
-
-   Wymaga to dodania przycisku do makiety ekranu głównego (2.1/etap 5). Alternatywa to automatyczne zerowanie po „Menu”, ale wtedy zmiana ustawień między rundami kasowałaby wynik wieczoru. **Rekomendacja: ręczny reset.**
-3. **Czy zapisywać rundę w toku.** Android potrafi zamknąć aplikację w tle (np. przy połączeniu telefonicznym w czasie dyskusji). Stan rundy jest w pełni serializowalny, a `seen` ustawia się przy odkryciu, więc wznowienie nie pozwala ponownie zajrzeć w kartę. **Rekomendacja: zapisywać `round` i wznawiać na tym ekranie** (otwarta karta wraca jako zablokowana). Alternatywa (jak v1): po restarcie zawsze ekran główny, a runda przepada.
+- **Q1. Same „Pomiń” (2026-12-15).** W pełnym głosowaniu bez żadnego wskazania wygrywają Impostorzy (+1), bo nikt ich nie wskazał. Koniec przed czasem bez wskazań to `noVotes`: tylko ujawnienie, 0 pkt.
+- **Q2. Zerowanie punktów (2026-12-15).** Punkty zostają po „Następnej rundzie”, „Menu” i restarcie aplikacji. Usunięcie gracza kasuje tylko jego punkty. Wszystkich zeruje wyłącznie przycisk „Zeruj punkty” na ekranie głównym, z potwierdzeniem.
+- **Q3. Runda w toku (2026-12-15).** Jest zapisywana i wznawiana na tym samym ekranie, a karta odkryta w chwili zamknięcia wraca zablokowana.
+- **Punktacja (2026-12-17).** 1 punkt za każdą wygraną, niezależnie od roli.
+- **Topka (2026-12-17).** Tyle miejsc, ilu Impostorów. Remis na granicy wyklucza całą remisującą grupę, a wolnych miejsc nie dopełniamy.

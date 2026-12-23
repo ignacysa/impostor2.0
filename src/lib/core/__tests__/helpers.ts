@@ -1,5 +1,5 @@
 // Test helpers (no vitest imports, so this file is also type-checked by the strict core tsconfig).
-// Contract: docs/plan/02-logika.md, section 2 ("Pomocnik testowy") and section 5.
+// Contract: docs/logika.md, section 2 ("Pomocnik testowy") and section 5.
 import type { Rng } from '../random';
 
 export type SequenceRng = Rng & {

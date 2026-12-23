@@ -1,4 +1,4 @@
-// T17 (startRound part), T19–T28, T30, T31: docs/plan/02-logika.md, section 5 ("Start rundy", "Karty", "Hasła").
+// T17 (startRound part), T19–T28, T30, T31: docs/logika.md, section 5 ("Start rundy", "Karty", "Hasła").
 import { describe, expect, it } from 'vitest';
 import { createSeededRng } from '../random';
 import {

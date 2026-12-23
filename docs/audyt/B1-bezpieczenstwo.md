@@ -2,6 +2,19 @@
 
 Data: 2026-12-15. Zakres: `.github/workflows/*.yml`, `scripts/ci/*.sh`, `scripts/version-from-tag.mjs`, projekt Android (`build.gradle`, manifesty, `capacitor.config.ts`, `MainActivity.java`), aplikacja web (`index.html`, `src/**`, zbudowany `dist/`), zależności i historia gita. Raport bez zmian w kodzie; poprawki idą do B6.
 
+## Stan w wersji 2.0.0
+
+| ID | Stan |
+|---|---|
+| S1 | ✅ poprawione: klucz ma tylko osobny job `sign`, przy tagu i po zatwierdzeniu właściciela |
+| S2 | ✅ zabezpiecza to zatwierdzenie w środowisku `release`; osobna reguła tagów jest opcjonalna |
+| S4 | ✅ poprawione w `release.yml`; `ci.yml` świadomie bez zmian (token tylko do odczytu) |
+| S6, S7, S9 | ✅ poprawione |
+| S3, S5, S10 | odłożone: niska waga lub informacyjne, nie dotyczą działania gry |
+| S8 | odłożone: czeka na decyzję właściciela o przenoszeniu danych na nowy telefon |
+
+Reszta dokumentu to raport z dnia audytu. Opisuje kod sprzed poprawek.
+
 ## Podsumowanie
 
 Sama aplikacja jest w dobrym stanie. Nie wykonuje zapytań sieciowych, nie ma uprawnienia `INTERNET` ani ruchu bez szyfrowania. Nie używa `{@html}`, `eval` ani `Math.random`, a dane ze storage przechodzą przez staranną walidację odporną na prototype pollution. Skrypty CI poprawnie obchodzą się z sekretami w logach: nie ma `set -x` ani haseł w wierszu poleceń, keystore ląduje w `$RUNNER_TEMP` z `umask 077` i jest sprzątany przez `trap`, a wyrażenia `${{ }}` nie trafiają do `run:`. **Jedyny poważny problem to model zaufania w `release.yml`.** Sekrety podpisu dostaje każdy build: z dowolnej gałęzi i z `workflow_dispatch`, nie tylko z tagu. Ten build uruchamia `scripts/ci/*.sh`, a te pliki sesje Claude mogą zmieniać celowo (workflow tylko je wywołuje). W efekcie każdy z prawem zapisu do repo, także sesja Claude albo przejęty token, może wypchnąć gałąź ze zmienionym skryptem i wyprowadzić keystore z hasłami. Do tego nie ma reguły chroniącej tagi `v*`. To przeczy decyzji z 2026-12-15 („klucz nie przechodzi przez sesje Claude”). Trzeba to naprawić **przed wpisaniem sekretów** albo zaraz po nim. Pozostałe uwagi są niskie lub informacyjne: hardening łańcucha dostaw i opcjonalny CSP.
@@ -52,9 +65,8 @@ Sama aplikacja jest w dobrym stanie. Nie wykonuje zapytań sieciowych, nie ma up
 - `git log --all` (30 commitów): brak plików keystore, kluczy, `.env` i `google-services.json`. Przeszukanie diffów nie znalazło kluczy prywatnych, tokenów GitHub/AWS ani wartości haseł.
 - `docs/wydawanie.md`: `keytool` pyta o hasło interaktywnie (nie ma go w historii powłoki), klucz tworzony poza repo.
 
-## Stan poprawek (2026-12-15)
+## Jak poprawiono S1, S2 i S4
 
-- **S1, decyzja właściciela: wariant porządny.** Job `apk` buduje zawsze niepodpisany APK i nie dostaje sekretów (`scripts/ci/build-apk.sh`, `check-apk.sh`; usunięty `check-secrets.sh`). Podpis robi nowy job `sign`: tylko przy tagu, w środowisku `release` (tagi `v*`, zatwierdzenie właściciela), bez checkoutu kodu repo, cały kod dotykający klucza jest w workflow. Nowy workflow czeka w `docs/ci/release.yml` na przeniesienie przez właściciela. Instrukcja środowiska: `docs/wydawanie.md`, sekcja 1.
-- **S2:** zabezpieczeniem jest zatwierdzenie w środowisku `release`. Reguła tagów nie zatrzyma sesji Claude, bo ta wypycha jako właściciel (admin, który ma obejście reguł). Reguła zostaje opcjonalna, na wypadek współpracowników.
-- **S4:** `persist-credentials: false` w obu checkoutach `release.yml` (w `docs/ci/release.yml`). `ci.yml` bez zmian, bo ma tylko token do odczytu i nie ma sekretów.
-- **S3, S5–S10:** otwarte, do B6 albo świadomie odłożone.
+- **S1, decyzja właściciela: wariant porządny.** Job `apk` buduje zawsze niepodpisany APK i nie dostaje sekretów. Podpis robi job `sign`: tylko przy tagu, w środowisku `release` (tagi `v*`, zatwierdzenie właściciela), bez checkoutu kodu repo. Cały kod dotykający klucza jest w workflow. Konfiguracja środowiska: [wydawanie.md](../wydawanie.md), sekcja 1.
+- **S2:** reguła tagów nie zatrzyma sesji Claude, bo ta wypycha jako właściciel (admin z obejściem reguł). Zostaje opcjonalna, na wypadek współpracowników.
+- **S4:** `persist-credentials: false` w obu checkoutach `release.yml`.

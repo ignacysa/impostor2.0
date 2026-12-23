@@ -1,4 +1,4 @@
-// T08–T12: docs/plan/02-logika.md, section 5 ("Gracze i ustawienia").
+// T08–T12: docs/logika.md, section 5 ("Gracze i ustawienia").
 import { describe, expect, it } from 'vitest';
 import { clampImpostorCount, MAX_NAME_LENGTH, maxImpostors, nameKey, normalizeName, validateName } from '../players';
 import type { Player } from '../types';

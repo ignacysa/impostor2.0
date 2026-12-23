@@ -1,5 +1,5 @@
 <script lang="ts">
-  // Draw screen (02-projekt-gry.md "Ekran 2"): every player's card face down in a two-column grid.
+  // Draw screen (docs/ekrany.md "Losowanie"): every player's card face down in a two-column grid.
   // Tap a card → it opens enlarged in CardReveal; tap again (or Android back) → it closes and is locked.
   // Privacy: grid cards never get a face; only CardReveal receives the face, and only while it is open.
   import Button from '../components/Button.svelte';

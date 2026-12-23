@@ -1,12 +1,12 @@
 // Domain types: Player, Role, Settings, Round, Ballot, Outcome, Session, Result<T, E>...
-// Contract: docs/plan/02-logika.md, section 1.1. All state is plain, readonly, JSON-serializable data.
+// Contract: docs/logika.md, section 1.1. All state is plain, readonly, JSON-serializable data.
 // GameError and GameErrorCode live in errors.ts.
 
 declare const brand: unique symbol;
 /** Nominal type: a `T` that can only be produced by an explicit cast (`'a' as PlayerId`). */
 export type Brand<T, B extends string> = T & { readonly [brand]: B };
 
-/** Assigned by the state layer (crypto.randomUUID). */
+/** Assigned by the state layer (128 random bits, hex). */
 export type PlayerId = Brand<string, 'PlayerId'>;
 /** Equals `Category.id` from data/words.ts (the generator emits it already branded). */
 export type CategoryId = Brand<string, 'CategoryId'>;

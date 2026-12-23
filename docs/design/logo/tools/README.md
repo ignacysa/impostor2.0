@@ -13,7 +13,7 @@ node render.mjs     # podglądy PNG (do folderu roboczego)
 
 ## svg2vd.mjs: ikona Androida
 
-Zamienia `icon-foreground.svg` na Android VectorDrawable (etap 3, S3). Obsługuje dokładnie to, czego używa ten plik: klasy CSS, `<g>`, `<use>`, ścieżki M/L/Q/Z, okręgi i transformacje.
+Zamienia `icon-foreground.svg` na Android VectorDrawable. Obsługuje dokładnie to, czego używa ten plik: klasy CSS, `<g>`, `<use>`, ścieżki M/L/Q/Z, okręgi i transformacje.
 
 ```
 node svg2vd.mjs ../icon-foreground.svg ../../../../android/app/src/main/res/drawable/ic_launcher_foreground.xml /tmp/flat.svg

@@ -1,5 +1,5 @@
 // Player names (normalizeName, nameKey, validateName) and impostor count limits.
-// Contract: docs/plan/02-logika.md, sections 2 and 3.2–3.3.
+// Contract: docs/logika.md, sections 2 and 3.2–3.3.
 import type { NameError, Player, Result } from './types';
 
 /** Maximum name length in Unicode code points (after NFC, so "ą" counts as 1). */

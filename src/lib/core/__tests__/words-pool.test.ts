@@ -1,4 +1,4 @@
-// T28–T32: docs/plan/02-logika.md, section 5 ("Hasła").
+// T28–T32: docs/logika.md, section 5 ("Hasła").
 // startRound (round.ts) comes in stage P3, so "rounds" here run the word part of its algorithm
 // (section 3.4, RNG #1 and #2) on top of words-pool.ts: drawRound() below.
 import { describe, expect, it } from 'vitest';

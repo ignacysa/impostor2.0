@@ -1,6 +1,6 @@
 // GameError and its codes: rule violations the UI should have prevented (wrong phase, self vote,
 // revealing a card twice...). Invalid user input (names) is reported through Result instead.
-// Contract: docs/plan/02-logika.md, sections 0 and 1.1.
+// Contract: docs/logika.md, sections 0 and 1.1.
 
 export type GameErrorCode =
   | 'wrongPhase'

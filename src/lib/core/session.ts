@@ -1,5 +1,5 @@
 // Session state machine: the only place composing the phase transitions (play, reveal, vote, nextRound...).
-// Contract: docs/plan/02-logika.md, sections 1.2, 2 and 3.11.
+// Contract: docs/logika.md, sections 1.2, 2 and 3.11.
 // Every transition checks the phase first and throws GameError('wrongPhase') outside the table in 1.2.
 import { GameError } from './errors';
 import { clampImpostorCount, maxImpostors, normalizeName, validateName } from './players';

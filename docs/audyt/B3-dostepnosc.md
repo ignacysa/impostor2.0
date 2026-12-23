@@ -1,8 +1,10 @@
 # B3: audyt dostępności
 
-Data: 2026-12-15. Zakres: zadanie B3 z [07-audyt.md](../plan/07-audyt.md). Audyt obejmował tylko raport, kod się nie zmienił.
+Data: 2026-12-15. Zakres: zadanie B3 z planu etapu 7 (`git show v2.0.0:docs/plan/07-audyt.md`). Audyt obejmował tylko raport, kod się nie zmienił.
 Metoda: build produkcyjny (`npm run build` + `vite preview`) i Chromium z Playwright 1.63 w widoku 360×800, `deviceScaleFactor` 1, pion, `isMobile`, `hasTouch`. Rozegrałem pełną rundę z 4–5 graczami. Użyłem `locator.ariaSnapshot()` i drzewa AX przez CDP (`Accessibility.getFullAXTree`), pomiarów `getBoundingClientRect` i `document.getAnimations()`. Kontrast liczyłem wzorem WCAG 2.x z wartości tokenów.
-Zrzuty ekranu leżą poza repo: `/tmp/claude-0/s/457466776164/scratchpad/a11y/shots/`.
+Zrzuty ekranu i skrypty pomiarowe nie zostały zachowane.
+
+**Stan w wersji 2.0.0:** wszystkie uwagi D1–D14 poprawione (szczegóły na końcu). Raport niżej opisuje kod sprzed poprawek.
 
 ## Podsumowanie i werdykt
 
@@ -191,16 +193,6 @@ Przy 200% jedyny cel poniżej progu to pole imienia, 34×52 px (D4).
 - **Ruch:** tokeny w `@media (prefers-reduced-motion: reduce)` skracają czasy i zerują `--lift-scale`/`--press-scale`. Obrót karty jest zastąpiony przenikaniem: zmierzone `fade-in on span.side front dur=150 props=opacity` zamiast `flip … props=transform`. Rozdanie kart i wejście głosującego przechodzą na samo przenikanie, a wyniki na `fade` bez opóźnienia. Wyjątki opisuje D14.
 - **Brak zapytań sieciowych** w czasie całej rundy (wszystkie żądania do `localhost:4173`).
 
-## Zrzuty (poza repo)
-
-`/tmp/claude-0/s/457466776164/scratchpad/a11y/shots/`:
-- 100%: `main-players-100.png`, `draw-100.png`, `reveal-100.png`, `draw-locked-100.png`, `confirm-100.png`, `voting-100.png`, `voting-selected-100.png`, `results-100.png`
-- 130%: `main-130.png`, `draw-130.png`, `reveal-word-130.png`, `reveal-impostor-130.png`, `draw-locked-130.png`, `confirm-130.png`, `voting-130.png`, `results-130.png`
-- 200%: `main-200.png`, `draw-200.png`, `draw-200-viewport.png`, `dbg-draw-200.png`, `reveal-word-200.png`, `reveal-impostor-200.png`, `draw-locked-200.png`, `confirm-200.png`, `voting-200.png`, `results-200.png`
-- fokus: `focus-tile.png`, `focus-input.png`, `focus-reveal-keyboard.png`
-
-Skrypty pomiarowe: `/tmp/claude-0/s/457466776164/scratchpad/a11y/{round,fontscale,contrast,motion,extra}.js`, surowe wyniki w `…/a11y/out/`.
-
 ## Stan poprawek (2026-12-15, B6)
 
-Poprawione wszystkie uwagi D1–D14. Weryfikacja orchestratora na buildzie produkcyjnym (z CSP), 360×800, czcionka 100/130/200%: pełna runda z 5 graczami (w tym „Anna-Maria Kowalska”), brak przewijania w bok, brak błędów konsoli i zapytań sieciowych, fokus na nagłówku po każdej zmianie ekranu. Przy 100% wygląd bez zmian. Kompromisy: przy dużej czcionce imiona graczy, imiona na kartach i hasło na karcie zostają mniej więcej w rozmiarze ze 100%, bo ogranicza je szerokość ekranu. Kategorie przechodzą w jedną kolumnę od ok. 110%. **Do sprawdzenia na telefonie:** prawdziwe powiększenie czcionki Androida (`textZoom`) i TalkBack.
+Poprawione wszystkie uwagi D1–D14. Weryfikacja na buildzie produkcyjnym (z CSP), 360×800, czcionka 100/130/200%: pełna runda z 5 graczami (w tym „Anna-Maria Kowalska”), brak przewijania w bok, brak błędów konsoli i zapytań sieciowych, fokus na nagłówku po każdej zmianie ekranu. Przy 100% wygląd bez zmian. Kompromisy: przy dużej czcionce imiona graczy, imiona na kartach i hasło na karcie zostają mniej więcej w rozmiarze ze 100%, bo ogranicza je szerokość ekranu. Kategorie przechodzą w jedną kolumnę od ok. 110%. **Do sprawdzenia na telefonie:** prawdziwe powiększenie czcionki Androida (`textZoom`) i TalkBack.

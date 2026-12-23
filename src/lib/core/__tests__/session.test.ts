@@ -1,4 +1,4 @@
-// T13–T18, T43–T48: docs/plan/02-logika.md, section 5 ("Gracze i ustawienia", "Start rundy", "Przepływ sesji").
+// T13–T18, T43–T48: docs/logika.md, section 5 ("Gracze i ustawienia", "Start rundy", "Przepływ sesji").
 // T17 (startRound part: check order, no RNG use) is in round.test.ts; this file covers startBlockers and play.
 import { describe, expect, it } from 'vitest';
 import { createSeededRng } from '../random';

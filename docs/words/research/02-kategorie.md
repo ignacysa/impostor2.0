@@ -1,6 +1,6 @@
 # Faza A2: zestaw kategorii
 
-Data: 2026-12-14. Zakres: plan `docs/plan/02a-hasla.md`, faza A, część 2. Ten dokument uzupełnia `01-kryteria.md` (A1) i trzyma się jego reguł: jeden typ haseł w kategorii, globalna unikalność pisowni, 10–12 kategorii po ok. 50 haseł, rozkład 40/40/20.
+Data: 2026-12-14. Zakres: plan etapu 2a, faza A, część 2. Aktualny opis bazy: [README.md](../README.md). Ten dokument uzupełnia `01-kryteria.md` (A1) i trzyma się jego reguł: jeden typ haseł w kategorii, globalna unikalność pisowni, 10–12 kategorii po ok. 50 haseł, rozkład 40/40/20.
 Numery w nawiasach kwadratowych, np. [3], odsyłają do źródeł na końcu.
 
 ## 0. Co mówią podobne gry (w skrócie)
@@ -144,7 +144,7 @@ Skrót: **zostaw** / **usuń** / **przenieś**. Hasła niewymienione zostają.
 
 ## Decyzje do fazy B
 
-> **Rozstrzygnięte 2026-12-15** (szczegóły w [02a-hasla.md](../../plan/02a-hasla.md)): 12 kategorii; Muzyka do rezerwy; prawdziwe osoby ≤ 40%; bez alkoholu; bez Rosji; ubrania poza bazą.
+> **Rozstrzygnięte 2026-12-15** (aktualne zasady w [README.md](../README.md)): 12 kategorii; Muzyka do rezerwy; prawdziwe osoby ≤ 40%; bez alkoholu; bez Rosji; ubrania poza bazą.
 
 1. Zestaw 12 kategorii z pkt 2.1, ewentualnie wersja z 10 kategoriami (bez Pojazdów i Okazji).
 2. Muzyka idzie do rezerwy, a jej legendy trafiają do Postaci. Czy właściciel się zgadza?

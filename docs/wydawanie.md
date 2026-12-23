@@ -61,7 +61,7 @@ base64 -i impostor-release.jks | pbcopy
 
 **Nie dodawaj tych sekretów w „Secrets and variables → Actions” (sekrety repozytorium).** Stamtąd dostałby je każdy build na każdej gałęzi.
 
-Wpisując wartość, **nie naciskaj Enter na końcu**: pole sekretu dopisze wtedy znak nowej linii, który staje się częścią hasła (tak dwa razy padł podpis `v0.1.0-rc.1`). Od następnego wydania workflow sam obcina wszystko od pierwszego znaku nowej linii, ale lepiej go nie wpisywać.
+Wpisując wartość, **nie naciskaj Enter na końcu**: pole sekretu dopisze wtedy znak nowej linii, który staje się częścią hasła (tak dwa razy padł podpis `v0.1.0-rc.1`). Workflow sam obcina teraz wszystko od pierwszego znaku nowej linii, ale lepiej go nie wpisywać.
 
 Po wpisaniu sekretów wyczyść schowek (skopiuj cokolwiek innego).
 

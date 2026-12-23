@@ -1,5 +1,5 @@
 // Outcome resolution, points and win conditions (POINTS, CHAOS_CHANCE, resolveRound, applyDeltas).
-// Contract: docs/plan/02-logika.md, sections 2 and 3.10.
+// Contract: docs/logika.md, sections 2 and 3.10.
 import { GameError } from './errors';
 import type { Outcome, PlayerId, ResultsRound, Role, RoundBase, RoundResult, Session, VotingRound } from './types';
 import { computeTopka, isVotingComplete, tallyVotes } from './voting';

@@ -1,5 +1,5 @@
 // Round start: word and role draw (startRound, assignRoles), cards and reveal lock, transition to voting.
-// Contract: docs/plan/02-logika.md, sections 2 and 3.4–3.7.
+// Contract: docs/logika.md, sections 2 and 3.4–3.7.
 import { GameError } from './errors';
 import { clampImpostorCount } from './players';
 import { chance, pick, shuffle, type Rng } from './random';
