@@ -501,7 +501,7 @@
     },
     {
       "text": "Radio",
-      "reason": "v2: zawiera się w vehicles:Radiowóz (reguła 2.1); do decyzji orchestratora, bo raport przypisuje Radio do home"
+      "reason": "v2: zawiera się w vehicles:Radiowóz (reguła 2.1); do decyzji Claude'a, bo raport przypisuje Radio do home"
     },
     {
       "text": "Wałek do ciasta",

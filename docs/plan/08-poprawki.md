@@ -6,15 +6,15 @@ Zakres zlecony przez właściciela 2026-12-17. Odpowiedzi na pytania doprecyzowu
 
 | # | Zadanie | Pliki | Wykonawca | Status |
 |---|---|---|---|---|
-| Z1 | 1 punkt za każdą wygraną (Gracze, Impostorzy, Jester) | `core/scoring.ts`, testy, `Results.svelte`, `02-logika.md` | orchestrator (drobna zmiana) | ✅ |
-| Z2 | Topka ma zawsze `k` miejsc (tyle, ilu Impostorów); remis na granicy wyklucza całą remisującą grupę; bez dopełniania graczami z 0 głosów | `core/voting.ts` (`computeTopka`, nowe `tiedAtBoundary`), testy T33/T37/T38, `Results.svelte` (wiersz o remisie, legenda „topka: k miejsc”), `02-logika.md` 3.9–3.10 | orchestrator | ✅ |
-| Z3 | Usunięcie zdania „Tu pojawią się kolejne opcje.” z „Opcji dodatkowych” | `Main.svelte` | orchestrator | ✅ |
-| Z4 | Tekst „Jesteś Impostorem” w kolorze roli Impostora (`--role-impostor`), hasło Jestera w kolorze roli Jestera (`--role-jester`) | `PlayingCard.svelte`, `PlayingCard.test.ts` | orchestrator | ✅ |
+| Z1 | 1 punkt za każdą wygraną (Gracze, Impostorzy, Jester) | `core/scoring.ts`, testy, `Results.svelte`, `02-logika.md` | Claude (drobna zmiana) | ✅ |
+| Z2 | Topka ma zawsze `k` miejsc (tyle, ilu Impostorów); remis na granicy wyklucza całą remisującą grupę; bez dopełniania graczami z 0 głosów | `core/voting.ts` (`computeTopka`, nowe `tiedAtBoundary`), testy T33/T37/T38, `Results.svelte` (wiersz o remisie, legenda „topka: k miejsc”), `02-logika.md` 3.9–3.10 | Claude | ✅ |
+| Z3 | Usunięcie zdania „Tu pojawią się kolejne opcje.” z „Opcji dodatkowych” | `Main.svelte` | Claude | ✅ |
+| Z4 | Tekst „Jesteś Impostorem” w kolorze roli Impostora (`--role-impostor`), hasło Jestera w kolorze roli Jestera (`--role-jester`) | `PlayingCard.svelte`, `PlayingCard.test.ts` | Claude | ✅ |
 | Z5 | Audyt kategorii i haseł, decyzja o zestawie kategorii, cele liczbowe do ok. 1000 haseł | `docs/words/audited/*.json`, `docs/words/research/03-audyt-v2.md` | agent audytu | ✅ 14 kategorii, 15 haseł odrzuconych, 7 przeniesionych |
 | Z6 | Generowanie haseł do ok. 1000 według raportu Z5 (równolegle, rozłączne pliki kategorii) | `docs/words/audited/<id>.json` | 6 agentów generatorów | ✅ +366 haseł |
-| Z7 | Audyt krzyżowy nowej bazy (unikalność globalna, checklista 01-kryteria §6, zasada ikon) i `npm run build:words` | `docs/words/audited/*.json`, `src/lib/data/words.ts`, `scripts/build-words.mjs` | orchestrator | ✅ 993 hasła, 0 duplikatów; odrzucone Remik (4. gra karciana) i Gry komputerowe (hiperonim) |
-| Z8 | Ikony kategorii: sylwetki SVG 24×24 w stylu drzeworytu, na kafelkach kategorii, na awersie karty i na wynikach; ikona nie przedstawia żadnego hasła swojej kategorii | `components/category-icons.ts`, `CategoryIcon.svelte`, `CategoryTile`, `PlayingCard`, `Results` | agent UI + orchestrator | ✅ 14 ikon; przy 16 px słabiej czytelne kości i globus |
-| Z9 | Weryfikacja: `npm test`, `npm run check`, budżet JS, Playwright 360×800 | — | orchestrator | ✅ 169 testów, check 0/0, 52,7 KB gzip, przejście z remisem bez błędów i zapytań sieciowych |
+| Z7 | Audyt krzyżowy nowej bazy (unikalność globalna, checklista 01-kryteria §6, zasada ikon) i `npm run build:words` | `docs/words/audited/*.json`, `src/lib/data/words.ts`, `scripts/build-words.mjs` | Claude | ✅ 993 hasła, 0 duplikatów; odrzucone Remik (4. gra karciana) i Gry komputerowe (hiperonim) |
+| Z8 | Ikony kategorii: sylwetki SVG 24×24 w stylu drzeworytu, na kafelkach kategorii, na awersie karty i na wynikach; ikona nie przedstawia żadnego hasła swojej kategorii | `components/category-icons.ts`, `CategoryIcon.svelte`, `CategoryTile`, `PlayingCard`, `Results` | agent UI + Claude | ✅ 14 ikon; przy 16 px słabiej czytelne kości i globus |
+| Z9 | Weryfikacja: `npm test`, `npm run check`, budżet JS, Playwright 360×800 | — | Claude | ✅ 169 testów, check 0/0, 52,7 KB gzip, przejście z remisem bez błędów i zapytań sieciowych |
 
 ## Decyzje (2026-12-17)
 
@@ -22,7 +22,7 @@ Zakres zlecony przez właściciela 2026-12-17. Odpowiedzi na pytania doprecyzowu
 - **Remis na granicy topki:** nikt z remisujących nie wchodzi do topki, miejsca zostają puste.
 - **Mniej głosowanych niż miejsc:** wolne miejsca zostają puste, gracze z 0 głosami nie trafiają do topki.
 - **Ikony:** ikony kategorii (nie osobne ikony haseł).
-- **Baza haseł:** audyt kategorii i ich liczba według uznania orchestratora, cel ok. 1000 haseł.
+- **Baza haseł:** audyt kategorii i ich liczba według uznania Claude'a, cel ok. 1000 haseł.
 
 ## Skutki uboczne do wiadomości właściciela
 

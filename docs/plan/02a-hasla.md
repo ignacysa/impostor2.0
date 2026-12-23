@@ -21,15 +21,15 @@ Z v1 (rozbudowane): Jedzenie i picie · Zwierzęta · Miejsca · Przedmioty · Z
 Kandydaci na nowe: Postacie (bajki, książki, popkultura) · Polska i polskie klimaty · Święta i wydarzenia · Hobby i czynności.
 Wycofane z v1: „Supermoce” (za mało dobrych haseł) i „SGGW” (wewnętrzne żarty, patrz pytanie 2).
 
-## Przebieg (orchestrator)
+## Przebieg
 
 | Faza | Co | Agenci | Równolegle |
 |---|---|---|---|
 | **A. Research** | Jak dobierają hasła podobne gry (Spyfall, Undercover, Codenames, polskie gry imprezowe). Które kategorie się sprawdzają, a które nie. Wnioski: kryteria i finalna lista kategorii | 2× `general-purpose` z WebSearch: (1) mechanika i kryteria, (2) przegląd kategorii i list | tak |
-| **B. Decyzja** | Właściciel zatwierdza kategorie i kryteria | orchestrator + właściciel | — |
+| **B. Decyzja** | Właściciel zatwierdza kategorie i kryteria | Claude + właściciel | — |
 | **C. Generowanie** | Po ~70 kandydatów na kategorię (z zapasem na odsiew), z poziomem trudności. Hasła z v1 jako baza startowa | 4× `general-purpose`, każdy 2–3 kategorie na rozłącznych plikach roboczych | tak (maks. 4) |
 | **D. Audyt** | Duplikaty w kategorii i między nimi, pisownia PL, długość, zbyt bliskie pary, niejednoznaczność, ocena trudności, zgodność z kryteriami. Odsiew do ~50–55 na kategorię | 1× audytor (`general-purpose`), potem drugi audytor na wynikach pierwszego (świeże oko) | kolejno |
-| **E. Przegląd właściciela** | Interaktywna strona z listą haseł: zostaw, usuń, zmień kategorię lub trudność. Decyzje wracają do bazy | orchestrator (artefakt) + właściciel | — |
+| **E. Przegląd właściciela** | Interaktywna strona z listą haseł: zostaw, usuń, zmień kategorię lub trudność. Decyzje wracają do bazy | Claude (artefakt) + właściciel | — |
 | **F. Integracja** | Zapis do `src/lib/data/words.ts` + testy: liczności, unikalność, długość, brak pustych | `unit-testing:test-automator` | — |
 
 Pliki robocze faz C–D trzymamy w `docs/words/` (JSON per kategoria), żeby było widać historię zmian.

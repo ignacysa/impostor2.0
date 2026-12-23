@@ -104,52 +104,6 @@ Wtyczki z marketplace [wshobson/agents](https://github.com/wshobson/agents) (`cl
 
 Celowo pominięte: wtyczki chmurowe, backendowe i k8s (np. `cicd-automation`, który zawiera głównie agentów Terraform i Kubernetes). Workflow release APK piszemy ręcznie.
 
-## Zasada orchestratora
-
-W tym projekcie **główna sesja Claude Code działa jako orchestrator**. Planuje etapy, deleguje pracę do wyspecjalizowanych agentów, łączy wyniki i weryfikuje je. Właściciel projektu z góry zgodził się, żeby w trakcie realizacji orchestrator uruchamiał agentów, także kilku naraz. Nie pyta o to przy każdym zadaniu.
-
-### Cykl pracy nad etapem
-
-1. **Plan:** orchestrator rozpisuje etap w `docs/plan/` na zadania. Każde zadanie ma zakres plików, zależności, kryteria akceptacji i przypisanego agenta. Plan zatwierdza właściciel, zanim ruszy realizacja.
-2. **Realizacja:** orchestrator uruchamia agentów według planu. Zadania niezależne idą równolegle, zależne po kolei.
-3. **Weryfikacja:** po kodowaniu wchodzą agenci audytu i testów. Orchestrator sam uruchamia `npm test` i `npm run check` i czyta diff. Nie przyjmuje raportu agenta na słowo.
-4. **Domknięcie:** orchestrator aktualizuje status w `docs/plan/ROADMAP.md` i raportuje właścicielowi, co zrobiono, co sprawdzono, a co zostało otwarte. Commit i push robi po akceptacji.
-
-### Dobór agentów
-
-Orchestrator sam dobiera agenta do zadania. Agenci z wtyczek mają `subagent_type` w formacie `wtyczka:agent`.
-
-| Rodzaj zadania | Agent |
-|---|---|
-| Rozpoznanie kodu, szukanie w repo | `Explore` |
-| Projekt techniczny etapu, podział na zadania | `Plan` |
-| Logika gry i typy w `core/` | `javascript-typescript:typescript-pro` |
-| Ekrany i komponenty Svelte | `frontend-mobile-development:frontend-developer` |
-| Capacitor, Android, APK | `frontend-mobile-development:mobile-developer` |
-| Testy Vitest | `unit-testing:test-automator` |
-| Diagnoza błędu | `unit-testing:debugger` |
-| Wygląd, tokeny, animacje | `ui-design:ui-designer`, `ui-design:design-system-architect` |
-| Dostępność | `ui-design:accessibility-expert` |
-| Audyt kodu po etapie | skill `/code-review` lub `/simplify`; `security-review` przed release |
-| Podgląd UI w widoku mobilnym | Playwright (zrzuty 360×800) |
-| Zadanie spoza tabeli | `general-purpose` |
-
-### Zasady delegowania
-
-- **Pełny brief:** agent startuje bez kontekstu rozmowy. Brief zawiera cel, pliki, które wolno zmieniać, kryteria akceptacji, format raportu i przypomnienie: *Svelte 5 z runes, TypeScript strict, nie React*. Agent ma też przestrzegać zasad z tego pliku.
-- **Równoległość bez konfliktów:** agenci pracujący jednocześnie mają **rozłączne zbiory plików**. Jeśli dwa zadania muszą zmienić te same pliki, idą po kolei albo w osobnych worktree (`isolation: "worktree"`), a orchestrator scala wyniki.
-- **Limit:** najwyżej **6 agentów naraz**. Agenci myślą w chmurze, lokalnie obciążają komputer (6 rdzeni, 8 GB RAM) głównie poleceniami w terminalu. Dlatego naraz najwyżej **2 agentów z ciężkimi poleceniami** (`npm install`/`ci`, `build`, Playwright). Pozostali to zadania „lekkie” (pisanie plików, research, audyt).
-- **Kolejność typowa:** najpierw `core` i jego testy, potem UI, które z nich korzysta, na końcu audyt.
-- **Większe etapy:** gdy etap wymaga wielu agentów w kilku fazach (np. kodowanie, potem weryfikacja każdego wyniku), orchestrator może użyć narzędzia Workflow. Zapowiada to w jednym zdaniu przed startem.
-- **Drobne poprawki** (literówka, jedna linia) orchestrator robi sam, bez delegowania.
-- **Gdy agentów z wtyczek nie ma w sesji** (np. Claude Code uruchomiono poza folderem projektu, a wtyczki są w zakresie projektu), orchestrator uruchamia `general-purpose` i każe mu najpierw wczytać plik agenta z `~/.claude/plugins/cache/claude-code-workflows/<wtyczka>/<wersja>/agents/<agent>.md` oraz potrzebne `skills/*/SKILL.md`. Najlepiej jednak uruchamiać Claude Code w folderze projektu.
-
-### Dobór wtyczek i narzędzi
-
-- Gdy do zadania brakuje specjalisty, orchestrator szuka go w marketplace `claude-code-workflows` (wshobson/agents) albo wśród innych zainstalowanych narzędzi.
-- **Przed instalacją nowej wtyczki** orchestrator sprawdza jej zawartość. Wtyczki z hookami lub serwerami MCP wymagają wyraźnej zgody właściciela, bo obciążają komputer. Instaluje tylko w zakresie projektu (`--scope project`) i dopisuje wpis do „Dziennika decyzji”.
-- Zbędne wtyczki wyłączamy, zamiast trzymać je „na zapas”.
-
 ## Definicja „gotowe” dla zmiany
 
 1. `npm test` i `npm run check` przechodzą.
@@ -166,11 +120,9 @@ Orchestrator sam dobiera agenta do zadania. Agenci z wtyczek mają `subagent_typ
 - **2026-12-14:** Styl karciany zaakceptowany: stół z orzecha, karton, Texturina + Alegreya Sans, logo trzech błaznów (`docs/design/`).
 - **2026-12-14:** Ekrany: Główny → Losowanie (karty w 2 kolumnach, odkrycie raz, potem blokada) → Głosowanie (zasady v1, tablica głosów ukryta) → Wyniki. Szczegóły w `docs/plan/02-projekt-gry.md`.
 - **2026-12-14:** Gracze: min. 3, bez górnego limitu. Baza haseł ≥ 500 w ~10 kategoriach, bez 18+ i bez SGGW (`docs/plan/02a-hasla.md`).
-- **2026-12-14:** Zasada orchestratora: główna sesja planuje etapy w `docs/plan/` i deleguje realizację do agentów, maksymalnie 4 równolegle, na rozłącznych plikach.
 - **2026-12-15:** Kategorie (faza B etapu 2a): 12 kategorii, Muzyka do rezerwy (legendy do Postaci), prawdziwe osoby w Postaciach ≤ 40%, bez alkoholu, bez Rosji, ubrania poza bazą.
 - **2026-12-15:** Logika (`02-logika.md`, Q1–Q3): pełne głosowanie z samymi „Pomiń” → wygrywają Impostorzy; punkty zerowane tylko ręcznie („Zeruj punkty”); runda w toku zapisywana i wznawiana, odkryta karta wraca zablokowana.
 - **2026-12-15:** Scaffolding (`docs/plan/03-scaffolding.md`): Node 26 LTS, TypeScript 6.0 (do wydania TS 7.1, które wspiera svelte-check), appId `io.github.ignacysa.impostor`, nazwa aplikacji „Impostor”.
-- **2026-12-15:** Limit równoległych agentów podniesiony z 4 do 6, w tym najwyżej 2 z ciężkimi poleceniami lokalnymi (install, build, Playwright).
 - **2026-12-15:** Hasła Chleb, Lis i Klucze zostają w bazie. Ikony kategorii Jedzenie (bochenek chleba), Zwierzęta (głowa lisa) i W domu (stary klucz) trzeba zmienić, bo podpowiadają hasło Impostorowi. Zasada: ikona kategorii nie może przedstawiać żadnego hasła z tej kategorii.
 - **2026-12-15:** Baza haseł przyjęta po audycie D1 (644 hasła). Audyt D2 i przegląd właściciela (faza E) pominięte na rzecz prototypu, można do nich wrócić. Bez hazardu (jak alkohol). Źródło haseł: `docs/words/audited/*.json` → `npm run build:words` → `src/lib/data/words.ts`.
 - **2026-12-15:** Etap 6 (`docs/plan/06-android.md`): keystore tworzy właściciel na swoim komputerze i sam wpisuje sekrety, klucz nie przechodzi przez sesje Claude. Pierwsze wydanie testowe `v0.1.0-rc.1` (prerelease), `v2.0.0` po etapie 7. APK budowany w CI przy tagu oraz przy zmianach Androida na gałęziach.
@@ -178,3 +130,4 @@ Orchestrator sam dobiera agenta do zadania. Agenci z wtyczek mają `subagent_typ
 - **2026-12-17:** Etap 8 (`docs/plan/08-poprawki.md`): 1 punkt za każdą wygraną (Gracze, Impostorzy, Jester). Topka ma zawsze tyle miejsc, ilu jest Impostorów; remis na granicy wyklucza całą remisującą grupę, gracze bez głosów nie wchodzą. Skutek: Jester wygrywa już tylko razem z Impostorami.
 - **2026-12-17:** Baza haseł po audycie v2 (`docs/words/research/03-audyt-v2.md`): 14 kategorii (nowe: Technologia i internet, Hobby i zabawy), 993 hasła. Hasło nie może zawierać innego hasła z bazy (poza tytułami i nazwami własnymi). Bez krajów kojarzonych z trwającą wojną lub polityką (jak Rosja). Nowe motywy ikon kategorii (sztućce, łapa, domek, teczka, puchar, maska, prezent, żarówka, kości); ikony rysowane w `src/components/category-icons.ts`.
 - **2026-12-22:** Test właściciela na telefonie (`v0.1.0-rc.2`) bez zgłoszonych błędów. `v2.0.0` wychodzi z tym samym kodem gry. Nowe funkcje dopiero po wydaniu, jako osobny etap z planem.
+- **2026-12-23:** Na prośbę właściciela usunięte zasady planowania etapów i delegowania pracy do agentów (sekcja, wpisy w dzienniku, wzmianki w `docs/`). Wtyczki z wshobson/agents zostają.

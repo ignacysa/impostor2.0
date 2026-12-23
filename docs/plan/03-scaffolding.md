@@ -27,12 +27,12 @@ Wersje zapisujemy dokładnie (`save-exact`), a `package-lock.json` commitujemy.
 
 | # | Zadanie | Pliki | Zależy od | Agent |
 |---|---|---|---|---|
-| S0 | Instalacja Node 26 przez Homebrew, kontrola `node -v` i `npm -v` | system | — | orchestrator |
+| S0 | Instalacja Node 26 przez Homebrew, kontrola `node -v` i `npm -v` | system | — | Claude |
 | S1 | Szkielet Vite + Svelte 5 + TS. **Wszystkie** zależności instalowane od razu (także Capacitor i fontsource), żeby kolejne zadania nie ruszały `package.json`. Struktura katalogów z CLAUDE.md (puste moduły z komentarzem, czym będą). `tsconfig` z `strict`, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`. Skrypty `dev`, `build`, `preview`, `test`, `check`. Vitest z jednym testem dymnym w `src/lib/core`. Uzupełnienie sekcji „Polecenia” w CLAUDE.md | `package.json`, lock, `vite.config.ts`, `tsconfig*.json`, `index.html`, `src/main.ts`, `src/App.svelte`, `src/lib/**`, `.nvmrc`, `.gitignore`, `CLAUDE.md` (tylko „Polecenia”) | S0 | `frontend-developer` |
 | S2 | Style bazowe: `tokens.css` z `docs/design/` → `src/styles/`, reset, czcionki lokalne (WOFF2, latin + latin-ext), `safe-area-inset-*`, tło stołu. `App.svelte` pokazuje logo i nazwę gry jako ekran-zaślepkę | `src/styles/**`, `src/assets/**`, `src/App.svelte` | S1 | `ui-designer` |
 | S3 | Capacitor: `capacitor.config.ts` (appId, nazwa, `webDir: dist`), `npx cap add android`, ikona z `docs/design/logo/icon-foreground.svg`, tylko orientacja pionowa, **usunięte uprawnienie `INTERNET`**. Bez budowania APK lokalnie, bo nie ma Android SDK | `capacitor.config.ts`, `android/**` | S1 | `mobile-developer` |
 | S4 | CI: workflow `ci.yml` na push i PR (`npm ci → test → check → build` + kontrola budżetu ≤ 60 KB gzip JS). Release APK to etap 6 | `.github/workflows/ci.yml`, `scripts/check-bundle.mjs` | S1 | `general-purpose` |
-| S5 | Weryfikacja: orchestrator sam uruchamia `npm test`, `npm run check` i `npm run build`, sprawdza rozmiar bundla, grep po `http` w `dist/` (brak zapytań sieciowych), zrzut 360×800 przez Playwright, czyta diff | — | S2–S4 | orchestrator |
+| S5 | Weryfikacja: Claude sam uruchamia `npm test`, `npm run check` i `npm run build`, sprawdza rozmiar bundla, grep po `http` w `dist/` (brak zapytań sieciowych), zrzut 360×800 przez Playwright, czyta diff | — | S2–S4 | Claude |
 
 S2, S3 i S4 idą równolegle, bo mają rozłączne pliki. Wspólny jest tylko `App.svelte`, który zmienia wyłącznie S2.
 
@@ -56,7 +56,7 @@ Wtyczek wshobson nie ma w tej sesji (brak cache), więc zgodnie z CLAUDE.md agen
 
 ## Wynik (2026-12-15)
 
-Wszystkie kryteria spełnione, zweryfikowane przez orchestratora od czystego `npm ci`: test dymny, `check` 0/0, build OK, JS startowy 11,7 KB gzip, `check:bundle` bez zewnętrznych hostów, `cap sync android` OK, manifest bez `INTERNET`, zrzut 360×800 zgodny ze STYLE.md.
+Wszystkie kryteria spełnione, zweryfikowane przez Claude'a od czystego `npm ci`: test dymny, `check` 0/0, build OK, JS startowy 11,7 KB gzip, `check:bundle` bez zewnętrznych hostów, `cap sync android` OK, manifest bez `INTERNET`, zrzut 360×800 zgodny ze STYLE.md.
 
 Odstępstwa i dług:
 - Czcionki: gotowe podzbiory Fontsource latin + latin-ext (264 KB woff2, pierwszy ekran ok. 127 KB) zamiast własnego podzbioru PL (~70 KB). Texturina jako 3 pliki statyczne (600/700/800), nie zmienny krój.

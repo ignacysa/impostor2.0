@@ -20,7 +20,7 @@ Pełna rozgrywka na jednym telefonie: ekran główny (gracze, ustawienia, katego
 | F4 | P5 | Ekran główny: gracze (dodaj/usuń, walidacja imion), liczba Impostorów, Jester, Chaos, kategorie (wszystkie/żadna), punkty i „Zeruj punkty”, blokady startu, GRAJ | `src/screens/Main.svelte` | frontend-developer |
 | F4 | P6 | Ekran losowania: siatka kart 2 kolumny, odkrycie raz i blokada, ekran przejściowy bez przecieku, „Zostały N karty”, przejście do głosowania | `src/screens/Draw.svelte` | frontend-developer |
 | F4 | P7 | Głosowanie (kolejni głosujący, limit k, „Pomiń”, „Wyniki głosowania”) i Wyniki (role, hasło, zwycięzca, punkty, następna runda, menu) | `src/screens/Voting.svelte`, `src/screens/Results.svelte` | frontend-developer |
-| F5 | P8 | Weryfikacja: `npm test`, `npm run check`, `npm run build`, `check:bundle`; przejście całej rozgrywki w Playwright 360×800 (3 i 6 graczy, Jester, Chaos, wznowienie po przeładowaniu); `/code-review` | — | orchestrator + test-automator |
+| F5 | P8 | Weryfikacja: `npm test`, `npm run check`, `npm run build`, `check:bundle`; przejście całej rozgrywki w Playwright 360×800 (3 i 6 graczy, Jester, Chaos, wznowienie po przeładowaniu); `/code-review` | — | Claude + test-automator |
 
 Zależności: P3 po P1 (typy). P4 po P3. P5–P7 po P2 i P4, równolegle (rozłączne pliki). P2 biegnie od F1 do F3.
 

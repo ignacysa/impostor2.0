@@ -159,7 +159,7 @@ Ikona dla `tech` (żarówka) i dla `hobbies` (kości) pochodzi z rezerwy w 02-ka
 - Limity: ≤ 3 hasła z wąskiego klastra (bliskie rodzeństwo), ≤ 15% kategorii z szerokiej podgrupy, prototypów (poziom 1 „z automatu”) najwyżej kilka.
 - **Hasła odrzucone w D1** (tablice `rejected`) nie wracają, chyba że wiersz kategorii niżej wymienia je jako „do przywrócenia”. Takie hasło odpadło tylko z powodu limitu, który przy większym celu już nie obowiązuje.
 - **Zakazy globalne:** alkohol, hazard (kasyno, lotto, poker, zdrapki), 18+, wulgaryzmy, narkotyki, religia jako temat (kościół, księża, święci, nabożeństwa), śmierć i żałoba (cmentarz, pogrzeb), wojna i przemoc jako temat, politycy i polityka, Rosja, SGGW, ubrania i buty, marki (wyjątki opisano w kategoriach), świeże memy i trendy młodsze niż 5 lat, hiperonimy (Ptak, Owoc, Sport) i warianty (Pizza hawajska).
-- **Kolizje między generatorami pracującymi równolegle:** słowa wskazane niżej jako „należy do X” dopisuje tylko generator kategorii X. Orchestrator i tak sprawdzi unikalność w Z7.
+- **Kolizje między generatorami pracującymi równolegle:** słowa wskazane niżej jako „należy do X” dopisuje tylko generator kategorii X. Claude i tak sprawdzi unikalność w Z7.
 
 | Kategoria | Dopisać | Dopisać wg poziomu 1/2/3 |
 |---|---|---|
@@ -264,7 +264,7 @@ Poziom 1 to rzeczy codzienne dla 50-latka (np. SMS, Wi-Fi, selfie). Poziom 3 to 
 Marki gier i zabawek najwyżej 3 (np. Monopoly, Lego).
 - *Zakazane:* hazard (Poker, Oczko, Ruletka, Bingo, Zdrapki), Kości i gry w kości (ikona), dyscypliny ze Sportu (Bilard, Rzutki, Paintball, Ping-pong, Kręgle, Nordic walking), Escape room i Plac zabaw (places), Fotografia (Fotograf), Ogrodnictwo i Działkowanie (Ogrodnik, Działka), Taniec (Tancerz), Pieczenie (Piekarz, Piekarnik), Głuchy telefon (zawiera Telefon), Zabawa w dom, Jazda konna (Jeździectwo), Jazda na łyżwach (Łyżwiarstwo, Lodowisko), Sanki (Sanie), Biwakowanie (Kemping), instrumenty i gra na instrumentach (rezerwa Muzyka), hiperonimy (Gry planszowe, Planszówki, Zabawki), Gra w kapsle (odrzucona w D1, test 17-latka), Robienie na drutach razem z Szydełkowaniem (bliźniaki, wybierz jedno), Rysowanie razem z Malowaniem (wybierz jedno), Puszczanie latawca razem z Latawcem (wybierz jedną formę).
 
-## 6. Dla orchestratora
+## 6. Dalsze kroki
 
 - `scripts/build-words.mjs` ma stałą `ORDER` z 12 id. **Dopisz `hobbies` i `tech`**, inaczej nowe kategorie nie trafią do `words.ts`. Proponowana kolejność: po `occasions`. Testy liczności kategorii (jeśli liczą 12) trzeba zaktualizować.
 - Ikony do narysowania (Z8): 7 nowych motywów i 2 dla nowych kategorii, według tabeli w pkt 4.

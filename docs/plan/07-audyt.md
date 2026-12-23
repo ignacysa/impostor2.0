@@ -20,7 +20,7 @@ Grę można bez obaw dać znajomym jako `v2.0.0`:
 | B5 | **Ikona `monochrome`.** Warstwa sylwetki logo dla ikon motywowych Androida 13+ | `android/app/src/main/res/mipmap-anydpi-v26/*`, `res/drawable/*` | — | `frontend-mobile-development:mobile-developer` |
 | B6 | **Poprawki z audytów i otwartych spraw.** Uwagi z B1–B3. `normalizeSession`: Jester zgodny z `settings.jester`, imię ze storage przycięte do 20 znaków. Opcjonalnie numer rundy (decyzja 1) z migracją storage v1 → v2 i testem migracji | `src/lib/**`, `src/screens/**` | B1–B3 | `javascript-typescript:typescript-pro` (core), `frontend-mobile-development:frontend-developer` (UI) |
 | B7 | **Test właściciela na telefonie** (A6 z etapu 6) na `v0.1.0-rc.N`. Lista kontrolna w `docs/wydawanie.md`. Zgłoszone błędy wracają do B6, potem kolejny `rc` | — | sekrety, B6 | właściciel |
-| B8 | **Wydanie v2.0.0.** `CHANGELOG.md`, README, wpis w dzienniku decyzji, tag `v2.0.0`. Kontrola: wersja +1 instaluje się na `rc` bez utraty danych | `CHANGELOG.md`, `README.md`, `docs/plan/ROADMAP.md` | B7 | orchestrator |
+| B8 | **Wydanie v2.0.0.** `CHANGELOG.md`, README, wpis w dzienniku decyzji, tag `v2.0.0`. Kontrola: wersja +1 instaluje się na `rc` bez utraty danych | `CHANGELOG.md`, `README.md`, `docs/plan/ROADMAP.md` | B7 | Claude |
 
 **Kolejność:**
 - B1, B2, B3, B4 i B5 idą równolegle na rozłącznych plikach. B1 i B2 tylko czytają; B3 zmienia pliki dopiero po B4, jeśli zahacza o `CategoryTile`.
