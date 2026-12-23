@@ -1,6 +1,6 @@
 # Faza A1: kryteria dobrego hasła i dobrej kategorii
 
-Data: 2026-12-14. Zakres: mechanika i kryteria (plan: `docs/plan/02a-hasla.md`, faza A, część 1).
+Data: 2026-12-14. Zakres: mechanika i kryteria (plan etapu 2a, faza A, część 1; aktualny opis bazy: [README.md](../README.md)).
 Źródła są na końcu. Numery w nawiasach kwadratowych, np. [3], to odnośniki do nich.
 
 ## 0. Najważniejsza różnica względem gier wzorcowych

@@ -1,6 +1,6 @@
 <script lang="ts">
   // Main (setup) screen: players, Impostor count, categories, GRAJ, extra options.
-  // Spec: docs/plan/02-projekt-gry.md "Ekran 1: główny", mockup docs/design/canvas/ScreenMain.dc.html.
+  // Spec: docs/ekrany.md "Ekran główny", mockup docs/design/canvas/ScreenMain.dc.html.
   import { tick } from 'svelte';
   import logoUrl from '../assets/logo.svg';
   import Button from '../components/Button.svelte';

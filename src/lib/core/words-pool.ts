@@ -1,6 +1,6 @@
 // Category availability and word drawing without repeats (drawWord, pruneUsedWords).
 // The word bank comes in as a parameter; core never imports data/words.ts.
-// Contract: docs/plan/02-logika.md, sections 2 and 3.5.
+// Contract: docs/logika.md, sections 2 and 3.5.
 import { GameError } from './errors';
 import { randomInt, type Rng } from './random';
 import type { CategoryId, Settings, UsedWords, WordBank, WordBankCategory } from './types';

@@ -1,5 +1,7 @@
 # B2: audyt poprawności (2026-12-15)
 
+**Stan w wersji 2.0.0:** wszystkie trzy uwagi poprawione. P1 i P2: dotknięcia są ignorowane przez 400 ms po zmianie głosującego, odkryciu karty i wejściu na losowanie. P3: `MainActivity` wyłącza miniaturę w ostatnich aplikacjach. Tabela niżej opisuje kod sprzed poprawek.
+
 Przegląd całego `src/` (`/code-review high src`). Logika `core/` jest zgodna ze specyfikacją. Wszystkie trzy problemy dotyczą interakcji na telefonie.
 
 | ID | Waga | Miejsce | Problem | Poprawka |

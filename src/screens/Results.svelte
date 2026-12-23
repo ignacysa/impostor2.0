@@ -1,6 +1,6 @@
 <script lang="ts">
   // Results screen: the word and category revealed, the outcome banner, the ranked table (votes, role,
-  // topka, points) and the way on: next round or menu. Rules: docs/plan/02-logika.md 3.9–3.10.
+  // topka, points) and the way on: next round or menu. Rules: docs/logika.md 3.9–3.10.
   import Button from '../components/Button.svelte';
   import CategoryIcon from '../components/CategoryIcon.svelte';
   import Icon from '../components/Icon.svelte';

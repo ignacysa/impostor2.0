@@ -1,6 +1,6 @@
 // RNG: Rng type, createCryptoRng (crypto.getRandomValues), createSeededRng (mulberry32, tests only),
 // randomInt, chance, shuffle (Fisher–Yates), pick. The only source of randomness in the app (no other RNG, ever).
-// Contract: docs/plan/02-logika.md, sections 2 and 3.1.
+// Contract: docs/logika.md, sections 2 and 3.1.
 
 /** Returns an integer from [0, 2^32). The only stateful input of core. */
 export type Rng = () => number;

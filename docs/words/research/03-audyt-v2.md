@@ -1,7 +1,9 @@
 # Audyt v2: zestaw kategorii i cel ok. 1000 haseł
 
-Data: 2026-12-17. Zadanie Z5 z `docs/plan/08-poprawki.md`. Źródło prawdy: `docs/words/audited/*.json`.
+Data: 2026-12-17. Zadanie Z5 z planu etapu 8. Źródło prawdy: `docs/words/audited/*.json`.
 Kryteria: `01-kryteria.md` (checklista §6, rubryka §3, zakazane pary §4). Granice kategorii: `02-kategorie.md` (zmiany w pkt 3 niżej).
+
+**Stan w wersji 2.0.0:** wdrożone, w bazie są **993** hasła (cel 999 minus brak dobrych kandydatów w Sporcie i Pojazdach). Raport niżej opisuje stan z dnia audytu.
 
 **Wynik w skrócie:** 14 kategorii (12 dotychczasowych + **Technologia i internet** i **Hobby i zabawy**). Po audycie jest **629 haseł** (644 − 15 odrzuconych). Cel to **999**, więc generatorzy dopisują **370**. Zmieniono 7 motywów ikon.
 
@@ -263,14 +265,3 @@ Poziom 1 to rzeczy codzienne dla 50-latka (np. SMS, Wi-Fi, selfie). Poziom 3 to 
 
 Marki gier i zabawek najwyżej 3 (np. Monopoly, Lego).
 - *Zakazane:* hazard (Poker, Oczko, Ruletka, Bingo, Zdrapki), Kości i gry w kości (ikona), dyscypliny ze Sportu (Bilard, Rzutki, Paintball, Ping-pong, Kręgle, Nordic walking), Escape room i Plac zabaw (places), Fotografia (Fotograf), Ogrodnictwo i Działkowanie (Ogrodnik, Działka), Taniec (Tancerz), Pieczenie (Piekarz, Piekarnik), Głuchy telefon (zawiera Telefon), Zabawa w dom, Jazda konna (Jeździectwo), Jazda na łyżwach (Łyżwiarstwo, Lodowisko), Sanki (Sanie), Biwakowanie (Kemping), instrumenty i gra na instrumentach (rezerwa Muzyka), hiperonimy (Gry planszowe, Planszówki, Zabawki), Gra w kapsle (odrzucona w D1, test 17-latka), Robienie na drutach razem z Szydełkowaniem (bliźniaki, wybierz jedno), Rysowanie razem z Malowaniem (wybierz jedno), Puszczanie latawca razem z Latawcem (wybierz jedną formę).
-
-## 6. Dla orchestratora
-
-- `scripts/build-words.mjs` ma stałą `ORDER` z 12 id. **Dopisz `hobbies` i `tech`**, inaczej nowe kategorie nie trafią do `words.ts`. Proponowana kolejność: po `occasions`. Testy liczności kategorii (jeśli liczą 12) trzeba zaktualizować.
-- Ikony do narysowania (Z8): 7 nowych motywów i 2 dla nowych kategorii, według tabeli w pkt 4.
-- Dziennik decyzji w CLAUDE.md (po akceptacji właściciela):
-  - 14 kategorii i cel 999,
-  - nowe motywy ikon,
-  - reguła z pkt 2.1 (hasło nie może zawierać innego hasła z bazy),
-  - wykluczenie krajów kojarzonych z wojną,
-  - nowa kolejność pierwszeństwa (pkt 3.4).

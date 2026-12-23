@@ -1,4 +1,4 @@
-// T37–T42: docs/plan/02-logika.md, section 5 ("Rozstrzygnięcie i punkty"). T43 is in session.test.ts.
+// T37–T42: docs/logika.md, section 5 ("Rozstrzygnięcie i punkty"). T43 is in session.test.ts.
 import { describe, expect, it } from 'vitest';
 import { applyDeltas, CHAOS_CHANCE, POINTS, resolveOutcome, resolveRound, scoreDeltas } from '../scoring';
 import { finishVotingEarly } from '../session';

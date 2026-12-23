@@ -1,6 +1,6 @@
 # Impostor 2.0: przewodnik stylu
 
-Tokeny: [`tokens.css`](tokens.css) (jedyne źródło prawdy, aplikacja importuje je jako `src/styles/tokens.css`). Logo i emblemat błaznów: `docs/design/logo/` (osobne zadanie 1.2).
+Opis wyglądu wersji 2.0.0. Tokeny: [`tokens.css`](tokens.css) (źródło prawdy; `src/styles/tokens.css` to kopia z tymi samymi wartościami, zmieniaj oba pliki razem). Logo i emblemat błaznów: `docs/design/logo/`. Zachowanie ekranów: [ekrany.md](../ekrany.md).
 
 ## 1. Nastrój
 
@@ -17,7 +17,7 @@ Gra wygląda jak talia kart rozłożona na ciemnym stole w karczmie. Wszystko, c
 - Fraktura ani pismo gotyckie w tekście ciągłym i w haśle.
 - Gradienty „glossy”, neon, czysta biel (#fff) i czysta czerń (#000).
 - Animowane filtry, rozmycia (`backdrop-filter`) i animacja `box-shadow`.
-- Różne układy lub kolory dużych powierzchni zależne od roli, bo to zdradza rolę osobom obok (patrz 5.3).
+- Różne układy lub kolory dużych powierzchni zależne od roli, bo to zdradza rolę osobom obok. Kolor roli mają tylko pieczątka i tekst hasła (patrz 5.3).
 - Ikony z gotowych zestawów w stylu Material. Ikony rysujemy w stylu drzeworytu (patrz 8).
 
 ## 2. Paleta
@@ -90,8 +90,8 @@ Motyw arlekina (romby: bordo, musztarda, las, śliwka) to wyłącznie dekoracja:
 
 | Rola | Krój | Licencja | Pliki |
 |---|---|---|---|
-| Display: tytuły, nagłówki kart, **hasło**, imię w „podaj telefon” | **Texturina** (Guillermo Torres, Omnibus-Type) | SIL OFL 1.1 | 1 plik zmienny, `wght` przycięty do 500–800, `opsz` przypięty do 36 |
-| Tekst i UI: treść, przyciski, listy, tabele | **Alegreya Sans** (Juan Pablo del Peral, HT Fonts) | SIL OFL 1.1 | 400, 500, 700 (3 pliki statyczne) |
+| Display: tytuły, nagłówki kart, **hasło**, imiona na kartach | **Texturina** (Guillermo Torres, Omnibus-Type) | SIL OFL 1.1 | 600, 700, 800 (pliki statyczne) |
+| Tekst i UI: treść, przyciski, listy, tabele | **Alegreya Sans** (Juan Pablo del Peral, HT Fonts) | SIL OFL 1.1 | 400, 500, 700 (pliki statyczne) |
 
 **Dlaczego.** Texturina to krój inspirowany średniowieczną teksturą, ale zaprojektowany jako czytelny. Ma średniowieczny charakter bez fraktury i przy 44 px „Źdźbło”, „Gęślarz” czy „Łąka” czyta się od razu. Alegreya Sans to humanistyczny bezszeryfowy krój o kaligraficznym rodowodzie, który pasuje do Textury i ma kapitaliki (`smcp`, `c2sc`) oraz cyfry tabelaryczne (`tnum`, `lnum`).
 
@@ -101,16 +101,16 @@ Motyw arlekina (romby: bordo, musztarda, las, śliwka) to wyłącznie dekoracja:
 - **IM Fell English** i **Uncial Antiqua** mają polskie znaki, mimo że metadane podają tylko `latin`. Odpadły przez czytelność i styl.
 - **MedievalSharp** jest za cienki do hasła.
 
-**Pliki i podzbiór.** W `src/styles/fonts.css` używamy `@font-face` z `font-display: swap` i lokalnymi plikami WOFF2. Podzbiór to Basic Latin, `ÓóĄąĆćĘęŁłŃńŚśŹźŻż`, `«»·„”’–—…•` i NBSP. Zachowujemy cechy `kern liga locl ccmp mark mkmk case lnum tnum smcp c2sc`. Zmierzone rozmiary po podzbiorze (WOFF1): Texturina ok. 27 KB, każda Alegreya Sans ok. 23 KB. W WOFF2 łącznie wyjdzie szacunkowo ok. 70 KB. Czcionki nie wliczają się do budżetu JS. Do `docs/` lub `src/assets/fonts/` dołączamy plik `OFL.txt` obu rodzin.
+**Pliki i podzbiór.** `src/styles/fonts.css` używa `@font-face` z `font-display: swap` i lokalnych plików WOFF2 z pakietów `@fontsource`. Każda waga ma podzbiór `latin` i `latin-ext`, a `unicode-range` wczytuje drugi dopiero przy polskich znakach. Razem to ok. 264 KB. Czcionki nie wliczają się do budżetu JS. Własny, mniejszy podzbiór PL (ok. 70 KB) jest odłożony.
 
 **Skala dla 360×800** (rem przy root = 16 px; układ musi przetrwać systemowe powiększenie tekstu 130%):
 
 | Token | px | Krój / waga | Użycie |
 |---|---|---|---|
-| `--fs-secret` | 44 | Texturina 800, lh 1.1 | hasło ≤ 10 znaków |
-| `--fs-secret-m` | 34 | Texturina 800 | hasło 11–14 znaków |
-| `--fs-secret-s` | 28 | Texturina 800, może się łamać | 15+ znaków lub kilka słów |
-| `--fs-display` | 48 | Texturina 700 | imię na ekranie „podaj telefon” (≤ 2 linie, przy dłuższym 36) |
+| `--fs-secret` | 44 | Texturina 800, lh 1.1 | hasło do 9 znaków |
+| `--fs-secret-m` | 34 | Texturina 800 | hasło do 18 znaków, najdłuższe słowo do 11 |
+| `--fs-secret-s` | 28 | Texturina 800, może się łamać | najdłuższe słowo do 14 znaków (przy dłuższym 22 px) |
+| `--fs-display` | 48 | Texturina 700 | zapasowy, dziś nieużywany |
 | `--fs-h1` | 36 | Texturina 700 | wyniki, tytuł ekranu startowego |
 | `--fs-h2` | 28 | Texturina 600 | tytuły ekranów |
 | `--fs-h3` | 22 | Texturina 600 | kategoria na karcie, sekcje |
@@ -121,111 +121,90 @@ Motyw arlekina (romby: bordo, musztarda, las, śliwka) to wyłącznie dekoracja:
 
 Zasady:
 - Texturiny nie używamy poniżej 18 px. Małe etykiety to kapitaliki Alegreya Sans.
-- Dobór rozmiaru hasła zależy od długości ciągu (`[...word].length`). Hasło ma `text-wrap: balance`, nie dzielimy go łącznikiem, a `overflow-wrap: anywhere` zostaje tylko jako ostateczność.
+- Rozmiar hasła dobiera `secretSize` w `src/components/card.ts` według długości całego tekstu i najdłuższego słowa. Rozmiar jest też ograniczony szerokością karty (`cqi`), więc duża czcionka systemowa nie łamie słów. Hasło ma `text-wrap: balance`, a `overflow-wrap: break-word` zostaje tylko jako ostateczność.
 - Liczby w tabelach i licznikach mają `font-variant-numeric: lining-nums tabular-nums`.
 - Tekst ciągły w Alegreya Sans ma domyślnie cyfry nautyczne. W UI włączamy `lining-nums` globalnie.
 
 ## 4. Faktura papieru i grubość karty
 
-| Kryterium | A: kafelek WebP z kanałem alfa (zalecane) | B: SVG `feTurbulence` jako data-URI |
-|---|---|---|
-| Koszt w runtime | dekodowanie raz, potem tekstura GPU | rasteryzacja filtra przy każdym nowym rozmiarze i skali warstwy. Przy `rotateY` w czasie obrotu i DPR 3 grozi to przycięciem na słabym telefonie |
-| Rozmiar | 256×256 px, szum + włókna, ok. 3–6 KB | ok. 0.4 KB |
-| Kontrola wyglądu | pełna (można dorysować włókna i plamki) | sam szum, wygląd zależy od silnika |
-| Spójność między WebView | identyczna | różnice w implementacjach filtrów |
+**Stół** ma słoje i winietę z samych gradientów CSS (`src/styles/base.css`), na nieruchomej warstwie pod treścią. **Karton** to gładki kolor `--c-paper`, bez faktury.
 
-**Decyzja: A.** Generujemy kafelek **raz, offline** (np. z `feTurbulence` wyrenderowanego do PNG, z ręcznie dodanymi włóknami), zapisujemy jako `src/assets/paper-grain.webp` (alfa, ciemne drobinki, krycie ≤ 6%) i nakładamy tak:
-
-```css
-background: var(--tex-paper) 0 0 / var(--tex-paper-size) repeat, var(--c-paper);
-```
-
-Bez `background-blend-mode` i bez filtrów. Opcjonalnie analogiczny kafelek słojów drewna `wood-grain.webp` dla stołu plus statyczny `radial-gradient` winiety (`--c-table` → `--c-table-edge` na brzegach).
+Fakturę kartonu odłożyliśmy. Jeśli wróci, ma to być mały kafelek WebP z kanałem alfa (krycie ≤ 6%), a nie filtr SVG `feTurbulence`, bo filtr przelicza się przy obrocie karty i zacina słabe telefony. Komentarz w `src/styles/tokens.css` mówi, jak go podłączyć.
 
 **Grubość i ramka karty:**
 - **Krawędź:** `--shadow-card` to trzy twarde linie 1 px pod spodem (karton → ciemniejszy karton → brąz) plus miękki cień na stół. Cień leży na **statycznym gnieździe karty**, nie na obracanych ściankach, bo przy obrocie cień nie może się obracać.
 - **Narożniki:** `--r-card` 14 px (ok. 4.5% szerokości, jak w tarocie).
-- **Ramka ornamentalna:** wewnętrzna linia 1.5 px `--c-ink-soft` w odległości `--card-frame-inset` (10 px) od krawędzi i druga, cienka linia 1 px `--c-gold-dark` 4 px dalej. W czterech rogach mały fleuron SVG w `--c-gold-dark`.
-- **Talia** (np. na ekranie „podaj telefon”): `--shadow-card-stack` imituje kilka kart pod spodem.
+- **Ramka ornamentalna:** linia 1.5 px `--c-ink-soft` w odległości `--card-frame-inset` (10 px) od krawędzi i cienka linia 1 px `--c-gold-dark` 3 px dalej.
 
 ## 5. Anatomia karty
 
-### 5.1 Proporcje (360×800)
-Karta ma proporcje **7:12** (tarot), szerokość `--card-w = min(82vw, 62dvh·7/12, 340px)`, czyli ok. 295×506 px na 360×800. Układ ekranu „Karty” od góry:
-1. Pasek górny: safe-top + 56 px, z tekstem „Karta 3 z 6” i imieniem gracza.
-2. Karta wyśrodkowana.
-3. Pasek akcji: 88 px + safe-bottom, z jednym przyciskiem głównym 56 px.
+### 5.1 Rozmiary
+- **Siatka losowania:** 2 kolumny, wysokość karty `--card-grid-h` (domyślnie 188 px).
+- **Karta odkryta:** nakładka na środku ekranu, proporcje **7:12** (tarot), szerokość `--card-w = min(82vw, 62dvh·7/12, 340px)`. Nad kartą jest imię gracza, pod nią podpowiedź „Kliknij ponownie, aby zakryć i zablokować kartę”. Przy dużej czcionce karta może urosnąć w dół, żeby nic na siebie nie nachodziło.
 
-### 5.2 Rewers (wspólny dla wszystkich)
-Pole w kolorze bordo z siatką rombów arlekina (romby `--c-oxblood-deep`, linie złote z kryciem 40%). Wzór jest statycznym SVG `<pattern>` (ok. 2 KB, bez filtrów). Na nim podwójna ramka kartonowa i pośrodku kartonowy medalion o średnicy 55% szerokości karty z **emblematem trzech błaznów** w kolorze atramentu. Rewers jest identyczny dla każdego gracza i każdej rundy.
+### 5.2 Rewers
+Pole w kolorze bordo z siatką rombów (złote linie z kryciem 40%, gradienty CSS). Na nim ramka kartonowa, medalion z **emblematem trzech błaznów** i tabliczka z **imieniem gracza**. Wzór jest taki sam dla każdej roli.
 
-### 5.3 Awers: układ izomorficzny
-Każda rola ma **ten sam układ, te same powierzchnie i tę samą długość tekstów w strefach**. Osoba obok nie może rozpoznać roli po kolorze ani kształcie z 2 metrów.
+**Karta zablokowana** leży płasko i ciemno (`--c-table-raised`), z bordową pieczęcią, stemplem „Zobaczono” i imieniem. Nie da się jej pomylić z nieodkrytą.
 
-| Strefa (wysokość) | Zawartość |
+### 5.3 Awers
+Każda rola ma **ten sam układ i te same powierzchnie**:
+
+| Strefa | Zawartość |
 |---|---|
-| Nagłówek (≈ 20%) | etykieta „KATEGORIA” (label, sepia) + nazwa kategorii (h3, atrament) |
+| Nagłówek | etykieta „KATEGORIA” + ikona i nazwa kategorii |
 | Separator | linia z rombem, gold-dark |
-| Środek (≈ 45%) | etykieta „TWOJE HASŁO” + **hasło** (secret, atrament, wyśrodkowane) |
-| Dół (≈ 25%) | **pieczątka roli** + jedna linia podpowiedzi (body 15–17 px, sepia) |
-| Narożniki | mały emblemat błazna, taki sam dla wszystkich ról (żadnych „pipów” roli) |
+| Środek | etykieta „TWOJE HASŁO” + **hasło** |
+| Dół | **pieczątka roli** + jedna linia podpowiedzi |
+| Narożnik | mały emblemat błazna, taki sam dla wszystkich ról |
 
-- **Gracz:** w środku jest hasło, pieczątka „GRACZ” w kolorze lasu.
-- **Impostor:** w strefie hasła jest napis „Jesteś Impostorem” w tym samym kroju, rozmiarze i **kolorze atramentu**. Pieczątka „IMPOSTOR” jest bordowa. Podpowiedź: „Nie znasz hasła. Udawaj, że znasz.”
-- **Jester:** pieczątka „JESTER” w kolorze śliwki z drobnym wzorem arlekina wewnątrz ramki pieczątki. Treść strefy hasła zależy od zasad v1 (pytanie otwarte).
-- **Chaos:** gdy tryb jest aktywny, karta dostaje identyczny dla **wszystkich** graczy znacznik „Tryb Chaosu” w nagłówku (kolor żaru), więc nie zdradza ról.
+| Rola | Środek | Podpowiedź |
+|---|---|---|
+| Gracz | hasło, atrament | „Podaj skojarzenie, ale nie zdradź hasła.” |
+| Impostor | „Jesteś Impostorem”, `--role-impostor` | „Nie znasz hasła. Udawaj, że znasz.” |
+| Jester | hasło, `--role-jester` | „Znasz hasło. Daj się wskazać jako Impostor.” |
+| Chaos | identycznie jak Impostor, bez żadnego znacznika | jak Impostor |
 
-**Pieczątka roli:** tekst kapitalikami Alegreya Sans 700, 17 px, w kolorze roli, obramowanie 2 px w kolorze roli, `--r-xs`, obrót −3°, ikona roli 20 px. Jest konturowa, nie wypełniona, bo mała powierzchnia koloru słabiej widać z daleka.
+Kolor hasła zależny od roli to decyzja właściciela z 2026-12-17.
+
+**Pieczątka roli:** kapitaliki Alegreya Sans 700, 17 px, tekst i obramowanie 2 px w kolorze roli, `--r-xs`, obrót −3°. Jest konturowa, bez ikony i bez wypełnienia.
 
 ### 5.4 Obrót karty
-- **Struktura:** rodzic ma `perspective: var(--card-perspective)`, a `.card__inner` ma `transform-style: preserve-3d`. Dwie ścianki leżą `position:absolute; inset:0` z `backface-visibility:hidden` i `-webkit-backface-visibility:hidden`. Awers ma `rotateY(180deg)`.
-- **Odkrycie:** `--dur-flip` 480 ms, `--ease-card`. Keyframes: 0% `rotateY(0) scale(1)` → 50% `rotateY(90deg) scale(var(--lift-scale))` → 100% `rotateY(180deg) scale(1)`. Ciężki karton startuje powoli i ląduje pewnie.
-- **Zakrycie:** `--dur-flip-hide` 320 ms (szybciej niż odkrycie, bo chowamy).
-- Po zakończeniu (`animationend` plus zapasowy timeout) można zdjąć 3D i pokazać awers płasko, bo niektóre WebView rozmywają tekst w warstwie 3D.
+- **Struktura:** rodzic ma `perspective: var(--card-perspective)`, a wnętrze `transform-style: preserve-3d`. Dwie ścianki mają `backface-visibility: hidden`, awers `rotateY(180deg)`.
+- **Odkrycie:** `--dur-flip` 480 ms, `--ease-card`, z lekkim uniesieniem (`--lift-scale`) w połowie obrotu.
+- **Zakrycie:** `--dur-flip-hide` 320 ms (szybciej niż odkrycie, bo chowamy). Animuje się sam rewers.
+- Po odkryciu 3D jest zdejmowane i awers leży płasko, bo niektóre WebView rozmywają tekst w warstwie 3D.
 
-### 5.5 Prywatność: „podaj telefon: <imię>”
-1. Awers jest **montowany w DOM dopiero przy starcie odkrycia** i **odmontowany po zakończeniu zakrycia**. Hasło nie istnieje w DOM, gdy karta leży rewersem do góry.
-2. Ekran przejściowy jest pełnoekranową, nieprzezroczystą warstwą (`--z-overlay`) na kolorze stołu. Pokazuje tylko: „Podaj telefon”, imię następnego gracza (display 48 px), talię rewersem do góry (`--shadow-card-stack`) i przycisk „Jestem <imię>”. Przejście na ten ekran startuje **wyłącznie ze stanu rewersu**, jako przenikanie `opacity`.
-3. Przycisk „wstecz” Androida podczas odkrytej karty **zakrywa ją**, nie nawiguje. Cofnięcie z ekranu przejściowego wraca do rewersu poprzedniej karty, nigdy do awersu.
-4. Gdy aplikacja traci widoczność (`visibilitychange` lub `pause` Capacitora), karta zakrywa się natychmiast, bez animacji, a warstwa `--z-privacy` przykrywa ekran. Zalecamy też `FLAG_SECURE`, żeby miniatura w „ostatnich aplikacjach” nie pokazała hasła (pytanie otwarte).
-5. Odkrycie wymaga świadomego, dwuetapowego działania: „Jestem <imię>” → rewers → „Odkryj kartę”.
+### 5.5 Prywatność
+Zasady i zachowanie opisuje [ekrany.md](../ekrany.md), sekcja „Prywatność kart”. Dla wyglądu ważne są dwie: awers jest w DOM tylko, gdy karta jest odkryta, a animacja zakrycia nigdy go nie pokazuje.
 
 ## 6. Komponenty
 
 Wszystkie cele dotyku mają co najmniej `--touch-min` (48 px). Akcje główne i wiersze list mają `--touch-comfort` (56 px). Odstęp między sąsiednimi celami wynosi co najmniej 8 px. Ekrany mają `padding` z `--screen-pad-x` + `--safe-left/right`. Paski górny i dolny dodają `--safe-top` i `--safe-bottom`.
 
-- **Przycisk główny („pieczęć”):** tło bordo, tekst kartonowy, Alegreya Sans 700 19 px wersalikami (`--ls-button`), wysokość 56 px, `--r-md`. Na stole ma złoty rant 1.5 px `--c-gold-light`. Pod licem jest fizyczna krawędź `--btn-edge-h` 4 px w `--c-oxblood-deep` (pseudo-element) i `--shadow-face-highlight`. Wciśnięcie to `translateY(var(--btn-edge-h)) scale(var(--press-scale))` w `--dur-instant`. Animujemy tylko `transform`, a cień się nie zmienia, bo lico zasłania krawędź. Na ekranie jest jeden przycisk główny.
-- **Przycisk drugorzędny („kartonik”):** tło `--c-paper` z fakturą, tekst atramentowy, krawędź `--shadow-btn-secondary`, ta sama mechanika wciśnięcia. Na kartonie wariant **„stempel konturowy”**: przezroczysty, obramowanie 2 px atramentem.
+- **Przycisk główny („pieczęć”):** tło bordo, tekst kartonowy, Alegreya Sans 700 19 px wersalikami, wysokość co najmniej 56 px, `--r-md`. Na stole ma złoty rant 1.5 px `--c-gold-light`. Pod licem jest fizyczna krawędź `--btn-edge-h` 4 px w `--c-oxblood-deep` (pseudo-element) i `--shadow-face-highlight`. Wciśnięcie to `translateY(var(--btn-edge-h)) scale(var(--press-scale))` w `--dur-instant`. Animujemy tylko `transform`, a cień się nie zmienia, bo lico zasłania krawędź. Na ekranie jest jeden przycisk główny.
+- **Przycisk drugorzędny („kartonik”):** tło `--c-paper`, tekst atramentowy, krawędź `--shadow-btn-secondary`, ta sama mechanika wciśnięcia. Na kartonie wariant **„stempel konturowy”**: przezroczysty, obramowanie 2 px atramentem.
 - **Przycisk tekstowy:** podkreślony, złoty na stole lub bordowy na kartonie, z polem dotyku 48 px.
-- **Żetony graczy (lista):** `--c-paper-shade`, `--r-sm`, wysokość 48 px. Na początku medalion z inicjałem (koło 32 px, atrament na złocie), dalej imię (body-lg 500). Na końcu przycisk „×” z polem 48×48 i `aria-label="Usuń <imię>"`. Dodanie i usunięcie żetonu to `opacity` + `translateY(4px)`, `--dur-fast`.
+- **Żetony graczy (lista):** `--c-paper-shade`, `--r-sm`, wysokość 48 px. Na początku medalion z inicjałem (koło 30 px, atrament na złocie), dalej imię (body-lg 500). Na końcu przycisk „×” z polem 48×48 i `aria-label="Usuń <imię>"`. Pod imieniem są punkty, gdy ktoś już je ma.
 - **Przełącznik ustawień:** cały wiersz jest celem (min. 56 px), z tytułem (body-lg 500) i opisem (body, sepia). Tor ma 52×32: „wył.” to tor `--c-paper-shade` z obramowaniem `--c-ink-faint`, „wł.” to tor `--c-forest`, a dla Chaosu `--c-ember`. Gałka jest kartonowa i przesuwa się `translateX`, `--dur-fast`. Element ma `role="switch"` i `aria-checked`. Stan pokazuje też etykieta „wł./wył.”, nie tylko kolor.
-- **Żetony głosu:** monety 64 px (`--token-size`) w kolorze musztardy, z inicjałami atramentem, cienkim wewnętrznym pierścieniem `--c-gold-dark` i `--shadow-inset` dla pustego slotu. Wybór to bordowa „pieczęć” wciśnięta w monetę: `scale(1.15→1)`, `--ease-stamp`, `--dur-stamp`. Głosowanie jest tajne, więc przy podawaniu telefonu obowiązują zasady z 5.5.
-- **Tabela wyników:** arkusz kartonu (`--shadow-sheet`, `--r-md`). Nagłówek to Texturina 22 px. Wiersze mają 48 px i naprzemiennie `paper` / `paper-shade`. Punkty: Alegreya Sans 700 z `tabular-nums`, wyrównane do prawej. Zwycięzca ma koronę i złoty pasek z lewej (4 px `--c-gold-dark`). Rola ujawniona po rundzie to mała pieczątka w kolorze roli.
-- **Pola tekstowe:** tło kartonowe, obramowanie 2 px `--c-ink-faint`, `--r-sm`, wysokość 56 px, placeholder w kolorze `--c-ink-soft` (nie popiół). Focus według zasady z sekcji 2.
+- **Żetony głosu:** monety 64 px (`--token-size`) w kolorze musztardy, z inicjałem atramentem i cienkim wewnętrznym pierścieniem `--c-gold-dark`, pod monetą imię. Wybór to jaśniejsza moneta z bordową „pieczęcią” ze znakiem ✓, która wpada z `--ease-stamp`, `--dur-stamp`. Oddane głosy są ukryte do wyników.
+- **Tabela wyników:** arkusz kartonu (`--shadow-sheet`, `--r-md`). Nagłówek to Texturina 22 px. Wiersze mają 48 px i naprzemiennie `paper` / `paper-shade`. Punkty: Alegreya Sans 700 z `tabular-nums`, wyrównane do prawej. Gracz w topce ma koronę i złoty pasek z lewej (4 px `--c-gold-dark`). Rola ujawniona po rundzie to mała pieczątka w kolorze roli.
+- **Pola tekstowe:** tło kartonowe, obramowanie 2 px `--c-ink-faint`, `--r-sm`, wysokość 52 px, placeholder w kolorze `--c-ink-soft` (nie popiół). Focus według zasady z sekcji 2.
 
 ## 7. Ruch
 
 1. **Ruch ma wagę:** karton jest ciężki. Elementy wchodzą z `--ease-out`, wychodzą z `--ease-in`. Sprężyste przestrzelenie (`--ease-stamp`) mają tylko pieczęcie i żetony.
 2. **Tylko `transform` i `opacity`.** Nie animujemy `box-shadow`, `filter`, `background`, `width/height` ani `top/left`.
 3. **Czasy:** reakcja na dotyk 90 ms, małe zmiany 150 ms, przejścia ekranów 220–320 ms, obrót karty 480 / 320 ms. Nic dłuższego niż 500 ms.
-4. **Przejścia ekranów:** przenikanie i przesunięcie o 12–16 px. Bez przesuwania całych ekranów w bok, żeby nie mignęła treść poprzedniego.
-5. **Nie blokujemy:** dotyk w trakcie animacji kończy ją od razu w stanie docelowym. Wyjątek to zakrycie karty, które zawsze kończy się zakryciem.
+4. **Wejście treści:** ekrany podmieniają się od razu, a animują się ich elementy: karty przy rozdaniu, nowy głosujący, wiersze wyników. Bez przesuwania całych ekranów w bok, żeby nie mignęła treść poprzedniego.
+5. **Ochrona przed podwójnym stuknięciem:** przez 400 ms po rozdaniu kart, odkryciu karty i zmianie głosującego dotknięcia są ignorowane.
 
-**`prefers-reduced-motion: reduce`** (Android: „Usuń animacje”): tokeny w `tokens.css` skracają czasy i zerują przestrzelenie oraz uniesienie. Komponent karty dodatkowo **zamienia obrót na przenikanie** ścianek (`opacity`, 150 ms) bez `rotateY`. Przejścia ekranów to samo przenikanie 120 ms. Zasady prywatności z 5.5 obowiązują bez zmian.
+**`prefers-reduced-motion: reduce`** (Android: „Usuń animacje”): tokeny w `tokens.css` skracają czasy i zerują przestrzelenie oraz uniesienie. Komponent karty dodatkowo **zamienia obrót na przenikanie** ścianek (`opacity`, 150 ms) bez `rotateY`. Pozostałe wejścia to samo przenikanie 120 ms. Zasady prywatności z 5.5 obowiązują bez zmian.
 
 ## 8. Ikonografia
 
 - Inline SVG, `viewBox="0 0 24 24"` i `fill="currentColor"`. **Styl drzeworytu:** sylwetki wypełnione z „nacięciami” (negatywne linie 1.5–2 px), lekko nieregularne krawędzie, kreskowanie zamiast gradientów, jeden kolor.
-- Rozmiary to `--icon-sm` 20, `--icon-md` 24 i `--icon-lg` 32. Emblematy (rewers, ekran startowy) mają 48–120 px i pochodzą z zadania 1.2.
-- Zestaw startowy: dodaj gracza, usuń (×), wstecz, ustawienia (zwój), zasady (księga), odkryj (oko), zakryj (zamknięte oko), karta, głos (pieczęć), wynik (korona), czas (klepsydra), Gracz (kaptur), Impostor (maska), Jester (czapka z dzwoneczkami), Chaos (wir/kości).
+- Rozmiary to `--icon-sm` 20, `--icon-md` 24 i `--icon-lg` 32. Emblemat błaznów i logo to osobne pliki w `src/assets/`.
+- Ikony interfejsu (`src/components/Icon.svelte`): wstecz, ✓, ×, korona, −, +. Ikony 14 kategorii: `src/components/category-icons.ts`. Ikona kategorii nie może przedstawiać żadnego hasła z tej kategorii, bo podpowiadałaby Impostorowi.
 - Ikony dekoracyjne mają `aria-hidden="true"`. Przycisk z samą ikoną ma `aria-label` po polsku. Ikona nigdy nie jest jedynym nośnikiem stanu ani roli.
 - Ścieżki upraszczamy ręcznie: zaokrąglone do 1 miejsca po przecinku, bez metadanych edytora, docelowo poniżej 1 KB na ikonę.
-
-## Pytania otwarte do właściciela
-
-1. **Jester w v1:** czy Jester widzi hasło, czy (jak Impostor) tylko kategorię? Od tego zależy treść środka jego karty.
-2. **Chaos w v1:** co dokładnie zmienia tryb Chaosu? Od tego zależy, czy znacznik na karcie jest potrzebny i czy może być wspólny dla wszystkich.
-3. **`FLAG_SECURE`:** blokuje zrzuty ekranu i miniaturę w „ostatnich”. Czy blokować zawsze, czy tylko na ekranie kart?
-4. **Odkrywanie:** zostajemy przy dwóch stuknięciach („Jestem X” → „Odkryj”), czy wolisz „przytrzymaj, by podejrzeć” (karta widoczna tylko podczas trzymania palca)?
-5. **Stół:** ciemny orzech (zalecany) czy ciemnobordowe sukno? Paleta zakłada orzech.
-6. **Wordmark:** czy napis „Impostor 2.0” w logo (zadanie 1.2) ma być złożony Texturiną dla spójności, czy rysowany ręcznie?

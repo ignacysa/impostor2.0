@@ -11,6 +11,9 @@ Thumbs.db
 # Claude Code (lokalne ustawienia)
 .claude/settings.local.json
 
+# oh-my-claudecode (lokalny stan)
+.omc/
+
 # Build and test outputs
 coverage/
 .vite/

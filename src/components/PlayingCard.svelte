@@ -71,7 +71,7 @@
 
   let { name, face, status, size = 'grid', onclick }: Props = $props();
 
-  // Privacy (STYLE.md 5.5, 02-projekt-gry.md): no face content in the DOM unless revealed.
+  // Privacy (docs/ekrany.md "Prywatność kart"): no face content in the DOM unless revealed.
   const shown = $derived(status === 'revealed' && face ? showFace(face) : null);
   const locked = $derived(status === 'locked');
   const longName = $derived([...name].length > 8);

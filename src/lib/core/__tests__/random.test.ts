@@ -1,4 +1,4 @@
-// T01–T07: docs/plan/02-logika.md, section 5 ("RNG").
+// T01–T07: docs/logika.md, section 5 ("RNG").
 import { describe, expect, it } from 'vitest';
 import { chance, createCryptoRng, createSeededRng, pick, randomInt, shuffle, type Rng } from '../random';
 import { deepFreeze, seq } from './helpers';

@@ -1,8 +1,8 @@
 /*
  * Impostor 2.0 — design tokens (single source of truth).
  * Spec and rationale: docs/design/STYLE.md
- * Will be imported by the app as src/styles/tokens.css. @font-face rules live
- * in src/styles/fonts.css (local WOFF2, Latin + Polish subset), not here.
+ * The app uses a copy with the same values: src/styles/tokens.css. Keep both in sync.
+ * @font-face rules live in src/styles/fonts.css (local WOFF2, latin + latin-ext).
  *
  * Surfaces: the app background is the dark walnut "table"; content sits on
  * "paper" (card stock). Text colour depends on the surface:
@@ -184,7 +184,7 @@
   /* Debossed / stamped-in look for wells, inputs, empty token slots */
   --shadow-inset: inset 0 2px 3px rgb(42 26 16 / 0.25);
 
-  /* ---------- Textures (files to be added with the app) ---------- */
+  /* ---------- Textures (postponed, the files do not exist: STYLE.md 4) ---------- */
   --tex-paper: url("/assets/paper-grain.webp");   /* alpha grain, tiles */
   --tex-paper-size: 128px;
   --tex-wood: url("/assets/wood-grain.webp");     /* optional, alpha grain */

@@ -3,7 +3,7 @@
 //   node scripts/build-words.mjs
 import { readFileSync, writeFileSync } from 'node:fs';
 
-// Category order = display order in the app (docs/words/research/02-kategorie.md, 2.1).
+// Category order = display order in the app (docs/words/README.md).
 const ORDER = ['food', 'animals', 'places', 'home', 'jobs', 'sports', 'vehicles', 'world', 'poland', 'movies', 'characters', 'occasions', 'tech', 'hobbies'];
 
 const categories = ORDER.map((id) => {

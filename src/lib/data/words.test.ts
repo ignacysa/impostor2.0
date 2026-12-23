@@ -1,4 +1,4 @@
-// Word bank sanity checks (docs/plan/02a-hasla.md): counts, uniqueness, length, levels,
+// Word bank sanity checks (docs/words/README.md): counts, uniqueness, length, levels,
 // and compatibility with core's WordBank (checked at compile time by `npm run check`).
 import { describe, expect, it } from 'vitest';
 import type { WordBank } from '../core/types';

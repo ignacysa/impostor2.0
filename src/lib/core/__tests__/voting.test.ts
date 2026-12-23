@@ -1,4 +1,4 @@
-// T33–T36: docs/plan/02-logika.md, section 5 ("Głosowanie i topka").
+// T33–T36: docs/logika.md, section 5 ("Głosowanie i topka").
 import { describe, expect, it } from 'vitest';
 import { resolveRound } from '../scoring';
 import type { VotingRound } from '../types';
